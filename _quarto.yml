@@ -10,8 +10,20 @@ website:
         text: Home
       - href: about.qmd
         text: About
-      - href: unit-2.qmd
-        text: Unit 2
+
+
+
+  sidebar:
+    style: "floating"
+    search: true
+    contents:
+      - section: "Course Units"
+        contents:
+          - href: Unit-2-CI.qmd
+            text: Unit 1
+          - href: Unit-2.qmd
+            text: Unit 2
+
 
 format:
   html:

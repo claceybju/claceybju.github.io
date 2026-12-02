@@ -54,5 +54,113 @@
     "title": "Unit 2 - Normality, Probability & CLT",
     "section": "Theorem",
     "text": "Theorem\nThe distribution of sample means converges in distribution to a standard normal random variable, as the sample size n \\(\\to \\infty\\). Then, \\[ \\bar{X}_n\n\\;\\xrightarrow{d}\\;\n\\mathcal{Normal}\\] \\[ as \\ n \\to \\infty . \\]\n\nn &lt;- 40      # sample size\nB &lt;- 1000     # number of samples\n\n\nsample_means &lt;- numeric(B)\n\nfor (i in 1:B) {\n  sample_means[i] &lt;- mean(sample(df$Age, size = n, replace = TRUE))\n}\n\n\nplot_ly(\n  x = sample_means,\n  type = \"histogram\",\n  nbinsx = 30,\n  marker = list(color = \"steelblue\")\n) |&gt;\n  layout(\n    title = paste0(\"Histogram of Mean Ages (n = \", n, \")\"),\n    xaxis = list(title = \"Sample Means\"),\n    yaxis = list(title = \"Count\"),\n    bargap = 0.01\n  )\n\n\n\n\n\nOther ways to think about it: \\[ As \\ n \\to \\infty ,\\]\n\\[ \\frac{\\bar{X}_n - \\mu_x}{\\sigma_x / \\sqrt{n}}\n\\;\\xrightarrow{d}\\;\n\\mathcal{N}(0,1) \\]\nOR \\[ \\bar{X}_n \\approx \\mathcal{N}\\!\\left(\\mu_x,\\; \\frac{\\sigma_x^2}{n}\\right) \\]\nCLT Simulator"
+  },
+  {
+    "objectID": "Unit-2-CI.html",
+    "href": "Unit-2-CI.html",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "",
+    "text": "Data Import: Nursing Salary Data\nEmployee\nDepartment\nDeptScale\nStatus\nStatusNom\nStressLevel\nHighestDegreeEarned\nYearsofExperienceasof2016\n2012HourlyWage\n2013HourlyWage\n2014HourlyWage\n2015HourlyWage\n2016HourlyWage\n\n\n\n\n31952\nStaff Dev\n0\nFT\n1\n0\nBachelor\n9\n25.54\n25.56\n25.72\n26.80\n27.62\n\n\n33540\nStaff Dev\n0\nFT\n1\n0\nMaster\n13\n27.71\n28.31\n29.37\n29.85\n30.05\n\n\n38274\nStaff Dev\n0\nFT\n1\n0\nDiploma\n11\n24.14\n24.58\n24.74\n26.14\n27.06\n\n\n32490\nStaff Dev\n0\nFT\n1\n0\nAssociate\n10\n25.09\n25.11\n25.17\n26.37\n27.53\n\n\n34803\nStaff Dev\n0\nFT\n1\n0\nBachelor\n10\n25.84\n26.16\n27.08\n27.34\n29.02\n\n\n32915\nStaff Dev\n0\nFT\n1\n0\nAssociate\n27\n29.08\n29.14\n29.30\n29.70\n30.62\n\n\n37771\nStaff Dev\n0\nFT\n1\n0\nAssociate\n16\n26.08\n26.44\n26.44\n26.76\n27.10\n\n\n35608\nStaff Dev\n0\nFT\n1\n0\nAssociate\n7\n23.92\n24.60\n24.86\n25.10\n25.34\n\n\n37052\nInf Cont\n0\nFT\n1\n0\nBachelor\n15\n26.67\n26.96\n26.97\n27.07\n27.08\n\n\n38169\nInf Cont\n0\nFT\n1\n0\nAssociate\n26\n28.56\n28.59\n29.28\n29.77\n30.63",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 1"
+    ]
+  },
+  {
+    "objectID": "Unit-2-CI.html#proportions",
+    "href": "Unit-2-CI.html#proportions",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "Proportions",
+    "text": "Proportions\n\nPoint Estimate\n\nWhat is the best point estimate for the population proportion?\n\n\n# Sample Mean\npe = length(which(NursesWages$HighestDegreeEarned == \"Master\"))/nrow(NursesWages)\n\nThe best point estimate for the proportion of all nurses with Master degrees in 2016 is the sample proportion, \\(\\hat{p}\\) = 0.105, from the 286 nurses randomly sampled.\n\n\nMargin of Error\n\nWhat is the appropriate Margin of Error for \\(\\hat{p}\\)?\n\nWhat is the most likely spread of \\(\\hat{p}\\)’s relative to \\(p\\)?\n\n\nRecall - Normal Approximation of the Binomial\nConsider the distribution of \\(\\hat{p}\\):\n\\[ \\hat{p} \\sim N\\!\\left(p,\\; \\frac{p(1-p)}{n}\\right)\\]\nFor \\(p=0.6\\),\n\n\n\n\n\n\nMore generally, for any \\(p\\), \\[Z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}} \\sim N(0,1)\\]\n\n\n\n\n\n\nSince, \\[ -z_{\\alpha/2} &lt; Z &lt; z_{\\alpha/2} \\]\n\\[ -z_{\\alpha/2} &lt; \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}} &lt; z_{\\alpha/2} \\]\n\\[ -z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt; \\hat{p} - p  &lt; z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\n\\[ -\\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt;  - p  &lt; -\\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\n\\[ \\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt;  p  &lt; \\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\nThus, \\[ MoE = z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} \\]\n\n\n\nConfidence Interval\n\\[ \\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} &lt;  p  &lt; \\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} \\]\n\\[ \\hat{p}-MoE &lt;  p  &lt; \\hat{p} + MoE \\]\n\n\nExample:\nCheck Assumptions:\n\nnrow(NursesWages)*pe \n\n[1] 30\n\nnrow(NursesWages)*(1-pe) \n\n[1] 256\n\n\nMargin of Error for our sample of 286 nurses is approximaterly,\n\nalpha = .05\nMoE = -qnorm(alpha/2)*sqrt(pe*(1-pe)/nrow(NursesWages))\nMoE\n\n[1] 0.03551237\n\n\nConfidence Interval\n\nUB = pe + MoE\nLB = pe - MoE\n\nWith 95% confidence, the actual percentage of nurses with master degrees is between 6.94% and 14.04% in 2016.",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 1"
+    ]
+  },
+  {
+    "objectID": "Unit-2-CI.html#means",
+    "href": "Unit-2-CI.html#means",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "Means",
+    "text": "Means\n\nPoint Estimate\nWhat is the best point estimate for the population mean?\n\n# Sample Mean\npe = mean(NursesWages$`2016HourlyWage`)\n\nThe best point estimate for all hourly wages of nurses in 2016 is the sample mean of $27.32 from the 286 nurses randomly sampled.",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 1"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html",
+    "href": "Unit-2.html",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "",
+    "text": "Bus Number\nMaintenance\nAge\nMiles\nType\nBus-Mfg\nPassenger\n\n\n\n\n135\n329\n7\n853\nDiesel\nBluebird\n55 Passenger\n\n\n120\n503\n10\n883\nDiesel\nKeiser\n42 Passenger\n\n\n200\n505\n10\n822\nDiesel\nBluebird\n55 Passenger\n\n\n40\n466\n10\n865\nGasoline\nBluebird\n55 Passenger\n\n\n427\n359\n7\n751\nGasoline\nKeiser\n55 Passenger\n\n\n759\n546\n8\n870\nDiesel\nKeiser\n55 Passenger",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html#empirical-rule-689599.7-rule",
+    "href": "Unit-2.html#empirical-rule-689599.7-rule",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Empirical Rule (68‑95‑99.7 Rule)",
+    "text": "Empirical Rule (68‑95‑99.7 Rule)\nFor bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n\n95% fall within 2 standard deviations\n\n99.7% fall within 3 standard deviations",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html#normality",
+    "href": "Unit-2.html#normality",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Normality",
+    "text": "Normality\n\n\n\n\n\n\nMean:\n\n\n[1] 450.2875\n\n\nStandard Deviation:\n\n\n[1] 53.68596\n\n\nNormal Curve with Mu and Sigma:\n\n\n\n\n\n\n\nHistogram with Normal Curve:\n\n\n\n\n\n\n\n\nQQ-Plot\n\nx &lt;- df$Age\n\nqqnorm(x)\nqqline(x, col = \"red\")",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html#continuous",
+    "href": "Unit-2.html#continuous",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Continuous",
+    "text": "Continuous\n\n\n\n\n\n\nR Function:\n\n?pnorm\n\npnorm(2, 0, 1)\n\n[1] 0.9772499\n\npnorm(-2, 0, 1)\n\n[1] 0.02275013\n\npnorm(2, 0, 1) - pnorm(-2, 0, 1)\n\n[1] 0.9544997",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html#discrete",
+    "href": "Unit-2.html#discrete",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Discrete",
+    "text": "Discrete\n\nSlider for p\n\n\n\n\n\n\n\n\nComparison to Normal\nCheck \\[ np \\ge 5\\] and \\[ n(1-p) \\ge 5\\]",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
+  },
+  {
+    "objectID": "Unit-2.html#theorem",
+    "href": "Unit-2.html#theorem",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Theorem",
+    "text": "Theorem\nThe distribution of sample means converges in distribution to a standard normal random variable, as the sample size n \\(\\to \\infty\\). Then, \\[ \\bar{X}_n\n\\;\\xrightarrow{d}\\;\n\\mathcal{Normal}\\] \\[ as \\ n \\to \\infty . \\]\n\nn &lt;- 40      # sample size\nB &lt;- 1000     # number of samples\n\n\nsample_means &lt;- numeric(B)\n\nfor (i in 1:B) {\n  sample_means[i] &lt;- mean(sample(df$Age, size = n, replace = TRUE))\n}\n\n\nplot_ly(\n  x = sample_means,\n  type = \"histogram\",\n  nbinsx = 30,\n  marker = list(color = \"steelblue\")\n) |&gt;\n  layout(\n    title = paste0(\"Histogram of Mean Ages (n = \", n, \")\"),\n    xaxis = list(title = \"Sample Means\"),\n    yaxis = list(title = \"Count\"),\n    bargap = 0.01\n  )\n\n\n\n\n\nOther ways to think about it: \\[ As \\ n \\to \\infty ,\\]\n\\[ \\frac{\\bar{X}_n - \\mu_x}{\\sigma_x / \\sqrt{n}}\n\\;\\xrightarrow{d}\\;\n\\mathcal{N}(0,1) \\]\nOR \\[ \\bar{X}_n \\approx \\mathcal{N}\\!\\left(\\mu_x,\\; \\frac{\\sigma_x^2}{n}\\right) \\]\nCLT Simulator",
+    "crumbs": [
+      "Home",
+      "Course Units",
+      "Unit 2"
+    ]
   }
 ]
