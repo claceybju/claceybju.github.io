@@ -3,7 +3,7 @@ project:
   output-dir: docs
 
 website:
-  title: "claceybju.github.io"
+  title: "Ma 340"
   navbar:
     left:
       - href: index.qmd

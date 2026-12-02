@@ -2,15 +2,15 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "claceybju.github.io",
+    "title": "Applied Statistics",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "Welcome to the first draft of the websie for my Applied Statistics course. This site is a work in progress, and I will be adding more content as the semester progresses."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "About this site"
+    "text": "I am Charles Lacey, the professor for this course. I have been teaching at Bob Jones University since 2019, and I have been teaching statistics since 2017. I have a MS in Statistical Computing from the University of Central Florida, and am currently pursuing a PhD in Data Science from National Unversity."
   }
 ]

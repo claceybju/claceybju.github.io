@@ -2,4 +2,4 @@
 title: "About"
 ---
 
-About this site
+I am Charles Lacey, the professor for this course. I have been teaching at Bob Jones University since 2019. I have a MS in Statistical Computing from the University of Central Florida, and am currently pursuing a PhD in Data Science from National University. 
