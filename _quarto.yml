@@ -8,8 +8,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
-      - Unit 2.qmd
+      - href: about.qmd
+        text: About
+      - href: unit-2.qmd
+        text: Unit 2
 
 format:
   html:
@@ -18,6 +20,3 @@ format:
       - brand
     css: styles.css
     toc: true
-
-
-
