@@ -11,6 +11,48 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I am Charles Lacey, the professor for this course. I have been teaching at Bob Jones University since 2019, and I have been teaching statistics since 2017. I have a MS in Statistical Computing from the University of Central Florida, and am currently pursuing a PhD in Data Science from National Unversity."
+    "text": "I am Charles Lacey, the professor for this course. I have been teaching at Bob Jones University since 2019. I have a MS in Statistical Computing from the University of Central Florida, and am currently pursuing a PhD in Data Science from National University."
+  },
+  {
+    "objectID": "Unit 2.html",
+    "href": "Unit 2.html",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "",
+    "text": "Bus Number\nMaintenance\nAge\nMiles\nType\nBus-Mfg\nPassenger\n\n\n\n\n135\n329\n7\n853\nDiesel\nBluebird\n55 Passenger\n\n\n120\n503\n10\n883\nDiesel\nKeiser\n42 Passenger\n\n\n200\n505\n10\n822\nDiesel\nBluebird\n55 Passenger\n\n\n40\n466\n10\n865\nGasoline\nBluebird\n55 Passenger\n\n\n427\n359\n7\n751\nGasoline\nKeiser\n55 Passenger\n\n\n759\n546\n8\n870\nDiesel\nKeiser\n55 Passenger"
+  },
+  {
+    "objectID": "Unit 2.html#empirical-rule-689599.7-rule",
+    "href": "Unit 2.html#empirical-rule-689599.7-rule",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Empirical Rule (68‑95‑99.7 Rule)",
+    "text": "Empirical Rule (68‑95‑99.7 Rule)\nFor bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n\n95% fall within 2 standard deviations\n\n99.7% fall within 3 standard deviations"
+  },
+  {
+    "objectID": "Unit 2.html#normality",
+    "href": "Unit 2.html#normality",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Normality",
+    "text": "Normality\n\n\n\n\n\n\nMean:\n\n\n[1] 450.2875\n\n\nStandard Deviation:\n\n\n[1] 53.68596\n\n\nNormal Curve with Mu and Sigma:\n\n\n\n\n\n\n\nHistogram with Normal Curve:\n\n\n\n\n\n\n\n\nQQ-Plot\n\nx &lt;- df$Age\n\nqqnorm(x)\nqqline(x, col = \"red\")"
+  },
+  {
+    "objectID": "Unit 2.html#continuous",
+    "href": "Unit 2.html#continuous",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Continuous",
+    "text": "Continuous\n\n\n\n\n\n\nR Function:\n\n?pnorm\n\npnorm(2, 0, 1)\n\n[1] 0.9772499\n\npnorm(-2, 0, 1)\n\n[1] 0.02275013\n\npnorm(2, 0, 1) - pnorm(-2, 0, 1)\n\n[1] 0.9544997"
+  },
+  {
+    "objectID": "Unit 2.html#discrete",
+    "href": "Unit 2.html#discrete",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Discrete",
+    "text": "Discrete\n\nSlider for p\n\n\n\n\n\n\n\n\nComparison to Normal\nCheck \\[ np \\ge 5\\] and \\[ n(1-p) \\ge 5\\]"
+  },
+  {
+    "objectID": "Unit 2.html#theorem",
+    "href": "Unit 2.html#theorem",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Theorem",
+    "text": "Theorem\nThe distribution of sample means converges in distribution to a standard normal random variable, as the sample size n \\(\\to \\infty\\). Then, \\[ \\bar{X}_n\n\\;\\xrightarrow{d}\\;\n\\mathcal{Normal}\\] \\[ as \\ n \\to \\infty . \\]\n\nn &lt;- 40      # sample size\nB &lt;- 1000     # number of samples\n\n\nsample_means &lt;- numeric(B)\n\nfor (i in 1:B) {\n  sample_means[i] &lt;- mean(sample(df$Age, size = n, replace = TRUE))\n}\n\n\nplot_ly(\n  x = sample_means,\n  type = \"histogram\",\n  nbinsx = 30,\n  marker = list(color = \"steelblue\")\n) |&gt;\n  layout(\n    title = paste0(\"Histogram of Mean Ages (n = \", n, \")\"),\n    xaxis = list(title = \"Sample Means\"),\n    yaxis = list(title = \"Count\"),\n    bargap = 0.01\n  )\n\n\n\n\n\nOther ways to think about it: \\[ As \\ n \\to \\infty ,\\]\n\\[ \\frac{\\bar{X}_n - \\mu_x}{\\sigma_x / \\sqrt{n}}\n\\;\\xrightarrow{d}\\;\n\\mathcal{N}(0,1) \\]\nOR \\[ \\bar{X}_n \\approx \\mathcal{N}\\!\\left(\\mu_x,\\; \\frac{\\sigma_x^2}{n}\\right) \\]\nCLT Simulator"
   }
 ]

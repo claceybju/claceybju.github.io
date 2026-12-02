@@ -1,0 +1,613 @@
+---
+title: "Unit 2 - Normality, Probability & CLT"
+subtitle: "Ma 340 Applied Statistics"
+author: "Charles Lacey"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true    
+    smooth-scroll: true
+execute:
+  echo: false
+  warning: false
+  message: false
+editor_options:
+  chunk_output_type: inline
+---
+
+```{r}
+# Import Bus Data
+library(tidyverse)
+df = read_csv("Test 1 - Bus Data.csv")
+knitr::kable(head(df))
+```
+
+
+# Review  
+## Empirical Rule (68‑95‑99.7 Rule)  
+For bell‑shaped, uni-modal, symmetric distributions:
+
+- 68% of data fall within 1 standard deviation of the mean  
+- 95% fall within 2 standard deviations  
+- 99.7% fall within 3 standard deviations  
+
+
+```{r}
+#| echo = FALSE
+
+
+# Mostly AI Generated Code. Corrected by the professor. 
+library(plotly)
+
+# Standard normal curve
+x <- seq(-4, 4, length.out = 500)
+y <- dnorm(x)
+
+# Indices for each region
+i1 <- x >= -1 & x <= 1
+i2 <- x >= -2 & x <= 2
+i3 <- x >= -3 & x <= 3
+
+p <- plot_ly() %>%
+  # Curve
+  add_lines(x = x, y = y,
+            name = "Standard Normal", hoverinfo = "skip",
+            line = list(color = "#37474F", width = 2)) %>%
+  
+  # Shade ±1σ (68%)
+  add_polygons(
+    x = c(x[i1], rev(x[i1])),
+    y = c(y[i1], rep(0, sum(i1))),
+    fillcolor = "rgba(33,150,243,0.55)",
+    line = list(color = "transparent"),
+    name = "±1s (68%)",
+    visible = TRUE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±2σ (95%)
+  add_polygons(
+    x = c(x[i2], rev(x[i2])),
+    y = c(y[i2], rep(0, sum(i2))),
+    fillcolor = "rgba(33,150,243,0.35)",
+    line = list(color = "transparent"),
+    name = "±2s (95%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±3σ (99.7%)
+  add_polygons(
+    x = c(x[i3], rev(x[i3])),
+    y = c(y[i3], rep(0, sum(i3))),
+    fillcolor = "rgba(33,150,243,0.20)",
+    line = list(color = "transparent"),
+    name = "±3s (99.7%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  layout(
+    title = "Empirical Rule — Standard Normal",
+    xaxis = list(title = "Z-scores"),
+    yaxis = list(title = "Density"),
+    showlegend = FALSE,   # <-- hides the legend
+    sliders = list(
+      list(
+        active = 0,  # starts at ±1σ
+        currentvalue = list(prefix = "Shaded region: "),
+        pad = list(t = 30),
+        steps = list(
+          list(method = "update",
+               label = "±1s (68%)",
+               args  = list(list(visible = c(TRUE,  TRUE, FALSE, FALSE)),
+                            list(title   = "Empirical Rule — ±1s Shaded"))
+          ),
+          list(method = "update",
+               label = "±2s (95%)",
+               args  = list(list(visible = c(TRUE, FALSE,  TRUE, FALSE)),
+                            list(title   = "Empirical Rule — ±2s Shaded"))
+          ),
+          list(method = "update",
+               label = "±3s (99.7%)",
+               args  = list(list(visible = c(TRUE, FALSE, FALSE,  TRUE)),
+                            list(title   = "Empirical Rule — ±3s Shaded"))
+          ),
+          list(method = "update",
+               label = "All",
+               args  = list(list(visible = c(TRUE,  TRUE,  TRUE,  TRUE)),
+                            list(title   = "Empirical Rule — All Regions Shaded"))
+          ),
+          list(method = "update",
+               label = "None",
+               args  = list(list(visible = c(TRUE, FALSE, FALSE, FALSE)),
+                            list(title   = "Empirical Rule — No Shading"))
+          )
+        )
+      )
+    )
+  )
+
+p
+
+```
+
+
+
+## Normality  
+```{r}
+library(plotly)
+
+plot_ly(
+  data = df,
+  x = ~Maintenance,
+  type = "histogram",
+  nbinsx = 30,
+  marker = list(color = "steelblue")
+) |>
+  layout(
+    title = "Histogram of Maintenance",
+    xaxis = list(title = "Maintenance"),
+    yaxis = list(title = "Count"),
+    bargap = 0.01
+  )
+```
+Mean:
+```{r}
+mu = mean(df$Maintenance)
+mu
+```
+Standard Deviation:
+```{r}
+sigma = sd(df$Maintenance)
+sigma
+```
+
+Normal Curve with Mu and Sigma:
+```{r Normal Curve}
+library(plotly)
+
+# Set parameters
+mu = mu      # mean
+sd = sigma    # standard deviation
+
+# Create x grid and normal density
+x <- seq(mu - 4*sd, mu + 4*sd, length.out = 500)
+y <- dnorm(x, mean = mu, sd = sd)
+
+# Plot
+plot_ly(
+  x = x,
+  y = y,
+  type = "scatter",
+  mode = "lines",
+  line = list(color = "royalblue", width = 2),
+  name = "Normal PDF"
+) |>
+  layout(
+    title = sprintf("Normal Distribution (μ = %.1f, σ = %.1f)", mu, sd),
+    xaxis = list(title = "x"),
+    yaxis = list(title = "Density"),
+    showlegend = FALSE
+  )
+```
+
+#### Histogram with Normal Curve:  
+```{r}
+library(plotly)
+
+x <- df$Maintenance
+mu <- mean(x)
+sd <- sd(x)
+
+# Grid for the normal curve
+x_grid <- seq(min(x, na.rm = TRUE), max(x, na.rm = TRUE), length.out = 500)
+y_pdf  <- dnorm(x_grid, mean = mu, sd = sd)
+
+# Plot: histogram with density normalization + normal curve
+plot_ly() |>
+  add_trace(
+    data = data.frame(x = x),
+    x = ~x,
+    type = "histogram",
+    histnorm = "probability density",   # <--- key: density scale
+    nbinsx = 30,
+    marker = list(color = "rgba(70,130,180,0.55)"),
+    name = "Histogram (density)"
+  ) |>
+  add_trace(
+    x = x_grid, y = y_pdf,
+    type = "scatter", mode = "lines",
+    line = list(color = "tomato", width = 2),
+    name = sprintf("Normal PDF (μ=%.2f, σ=%.2f)", mu, sd)
+  ) |>
+  layout(
+    title = "Histogram of Maintenance with Normal Curve",
+    xaxis = list(title = "Maintenance"),
+    yaxis = list(title = "Density"),
+    bargap = 0.01,
+    legend = list(
+      orientation = "h",   
+      y = -0.15,           
+      x = 0.5,             
+      xanchor = "center",
+      yanchor = "top"
+    ),
+    margin = list(b = 80)
+  )
+```
+#### QQ-Plot  
+
+```{r}
+#| echo: true
+x <- df$Age
+
+qqnorm(x)
+qqline(x, col = "red")
+
+```
+
+```{r}
+#| include: false
+library(ggplot2)
+library(plotly)
+
+df2 <- data.frame(x)
+
+ggplot(df2, aes(sample = x)) +
+  stat_qq(size = 2, color = "#2c7fb8") +
+  stat_qq_line(color = "red", linewidth = 1) +
+  labs(title = "Q–Q Plot of Maintance",
+       x = "Theoretical Quantiles", y = "Sample Quantiles") +
+  theme_minimal(base_size = 14)
+```
+
+
+
+# Probability  
+## Continuous  
+
+```{r}
+# install.packages("plotly") # if needed
+library(plotly)
+
+mu <- 0
+sd <- 1
+
+# Grid for plotting
+x_grid <- seq(mu - 5*sd, mu + 5*sd, length.out = 800)
+y_grid <- dnorm(x_grid, mu, sd)
+
+# Slider values (cutoff x) and probabilities
+x_vals <- seq(mu - 3*sd, mu + 3*sd, by = 0.1)
+p_at_x_vals <- pnorm(x_vals, mu, sd)
+
+# Build frames
+frames <- lapply(seq_along(x_vals), function(i) {
+  x0 <- x_vals[i]
+  idx <- x_grid <= x0
+  list(
+    name = sprintf("x=%.2f", x0),
+    data = list(
+      list(), # density (unchanged)
+      list(x = x_grid[idx], y = y_grid[idx]), # shaded area
+      list( # vertical line with probability
+        x = c(x0, x0),
+        y = c(0, dnorm(x0, mu, sd)),
+        text = sprintf("x = %.2f<br>P(X < x) = %.5f", x0, p_at_x_vals[i]),
+        hoverinfo = "text"
+      ),
+      list(x = c(min(x_grid), x0), y = c(0, 0)) # dummy trace
+    ),
+    traces = c(0, 1, 2, 3)
+  )
+})
+
+# Initial cutoff
+x0 <- x_vals[1]
+idx0 <- x_grid <= x0
+
+fig <- plot_ly() |>
+  # Density curve
+  add_trace(
+    x = x_grid, y = y_grid, type = "scatter", mode = "lines",
+    line = list(color = "black", width = 2),
+    name = "Density f(x)"
+  ) |>
+  # Shaded left-tail area
+  add_trace(
+    x = x_grid[idx0], y = y_grid[idx0], type = "scatter", mode = "lines",
+    fill = "tozeroy", fillcolor = "rgba(30,144,255,0.35)",
+    line = list(color = "rgba(30,144,255,0.7)", width = 1.5),
+    name = "Left-tail area"
+  ) |>
+  # Vertical cutoff line
+  add_trace(
+    x = c(x0, x0), y = c(0, dnorm(x0, mu, sd)),
+    type = "scatter", mode = "lines",
+    line = list(color = "blue", dash = "dash", width = 2),
+    name = "Cutoff x",
+    text = sprintf("x = %.2f<br>P(X < x) = %.5f", x0, pnorm(x0, mu, sd)),
+    hoverinfo = "text"
+  ) |>
+  # Dummy trace
+  add_trace(
+    x = c(min(x_grid), x0), y = c(0, 0),
+    type = "scatter", mode = "lines",
+    line = list(color = "rgba(0,0,0,0)"),
+    showlegend = FALSE, hoverinfo = "skip"
+  ) |>
+  layout(
+    title = sprintf(
+      "Normal Density N(μ=%.1f, σ=%.1f) — Left-tail P(X < x)",
+      mu, sd
+    ),
+    xaxis = list(title = "x"),
+    yaxis = list(title = "f(x)", rangemode = "tozero"),
+    sliders = list(list(
+      currentvalue = list(prefix = ""),
+      steps = lapply(seq_along(x_vals), function(i) {
+        list(
+          method = "animate",
+          label = sprintf("x=%.2f | P=%.5f", x_vals[i], p_at_x_vals[i]),
+          args = list(
+            list(sprintf("x=%.2f", x_vals[i])),
+            list(mode = "immediate",
+                 frame = list(duration = 0),
+                 transition = list(duration = 0))
+          )
+        )
+      })
+    ))
+  ) |>
+  animation_opts(frame = 0, transition = 0, redraw = TRUE) |>
+  config(displaylogo = FALSE)
+
+fig <- plotly_build(fig)
+fig$x$frames <- frames
+fig
+```
+
+R Function:
+```{r}
+#| echo: true
+?pnorm
+
+pnorm(2, 0, 1)
+pnorm(-2, 0, 1)
+pnorm(2, 0, 1) - pnorm(-2, 0, 1)
+
+```
+
+
+
+## Discrete  
+```{r Binomial Distribution}
+#| include: false
+# install.packages("plotly") # uncomment if needed
+library(plotly)
+
+# Parameters
+n <- 20   # number of trials
+p <- 0.95  # probability of success
+
+# Data
+x <- 0:n
+prob <- dbinom(x, size = n, prob = p)
+df <- data.frame(x, prob)
+
+# Interactive bar chart
+plot_ly(
+  df,
+  x = ~x, y = ~prob,
+  type = "bar",
+  marker = list(color = "steelblue")
+) |>
+  layout(
+    title = paste0("Binomial Distribution (n = ", n, ", p = ", p, ")"),
+    xaxis = list(title = "Number of Successes (x)"),
+    yaxis = list(title = "Probability P(X = x)")
+  )
+```
+
+#### Slider for p  
+```{r Binomial with Slider}
+library(plotly)
+
+n <- 20
+p_vals <- seq(0.1, 0.9, by = 0.1)
+
+frames <- lapply(p_vals, function(p) {
+  x <- 0:n
+  prob <- dbinom(x, n, p)
+  list(
+    name = paste0("p=", p),
+    data = list(list(x = x, y = prob))
+  )
+})
+
+# Initial
+x0 <- 0:n
+y0 <- dbinom(x0, n, p_vals[1])
+
+fig <- plot_ly(x = ~x0, y = ~y0, type = "bar", marker = list(color = "steelblue"))
+
+fig <- fig |>
+  layout(
+    title = paste0("Binomial PMF with p Slider (n = ", n, ")"),
+    xaxis = list(title = "x"),
+    yaxis = list(title = "P(X = x)"),
+    sliders = list(list(
+      currentvalue = list(prefix = "p = "),
+      steps = lapply(seq_along(p_vals), function(i) {
+        list(method = "animate",
+             label = as.character(p_vals[i]),
+             args = list(list(paste0("p=", p_vals[i])), list(mode = "immediate")))
+      })
+    ))
+  ) |>
+  animation_opts(frame = 0, transition = 0, redraw = TRUE) |>
+  animation_slider(hide = TRUE) 
+
+
+fig <- fig |>
+  plotly_build()
+
+# Attach frames
+fig$x$frames <- frames
+fig
+```
+
+
+
+
+
+#### Comparison to Normal  
+Check $$ np \ge 5$$ and $$ n(1-p) \ge 5$$
+
+```{r}
+library(plotly)
+
+n <- 50
+p <- 0.3
+
+x <- 0:n
+pmf <- dbinom(x, n, p)
+
+mu <- n * p
+sigma <- sqrt(n * p * (1 - p))
+
+# For a fair comparison, use a continuity correction across each integer bin.
+# Approximate bar height via normal CDF differences around each integer.
+approx_pmf <- pnorm(x + 0.5, mean = mu, sd = sigma) - pnorm(x - 0.5, mean = mu, sd = sigma)
+
+df_example <- data.frame(x, pmf, approx_pmf)
+
+plot_ly() |>
+  add_bars(data = df_example, x = ~x, y = ~pmf,
+           name = "Binomial PMF", marker = list(color = "steelblue")) |>
+  add_trace(data = df_example, x = ~x, y = ~approx_pmf,
+            type = "scatter", mode = "lines",
+            line = list(color = "orange", width = 3),
+            marker = list(size = 6, color = "orange"),
+            name = "Normal approx (with CC)",
+            hovertemplate = "x=%{x}<br>Approx P=%{y:.4f}<extra></extra>") |>
+  layout(
+    title = paste0("Binomial vs Normal Approximation (n = ", n, ", p = ", p, ")"),
+    xaxis = list(title = "x"),
+    yaxis = list(title = "Probability"),
+    barmode = "overlay",
+    legend = list(
+      orientation = "h",   
+      y = -0.15,           
+      x = 0.5,             
+      xanchor = "center",
+      yanchor = "top"
+    ),
+    margin = list(b = 80)
+  )
+
+```
+
+# Central Limit Theorem  
+Bus Ages  
+```{r}
+library(tidyverse)
+df = read_csv("Test 1 - Bus Data.csv")
+
+plot_ly(
+  data = df,
+  x = ~Age,
+  type = "histogram",
+  nbinsx = 15,
+  marker = list(color = "steelblue")
+) |>
+  layout(
+    title = "Histogram of Age",
+    xaxis = list(title = "Age"),
+    yaxis = list(title = "Count"),
+    bargap = 0.01
+  )
+```
+
+```{r}
+#plot_ly(x = df$Age, type = "histogram", nbinsx = 20)
+#hist(df$Age, breaks = 17)
+```
+```{r}
+#| include: false 
+z_score <- function(x) {
+  mu <- mean(x)
+  sigma <- sd(x)
+  z <- (x - mu) / sigma
+  return(z)
+}
+
+
+plot_ly(
+  x = z_score(df$Age),
+  type = "histogram",
+  nbinsx = 30,
+  marker = list(color = "steelblue")
+) |>
+  layout(
+    title = "Histogram of Age Z-scores",
+    xaxis = list(title = "Z"),
+    yaxis = list(title = "Count"),
+    bargap = 0.01
+  )
+```
+
+
+## Theorem  
+The distribution of sample means converges in distribution to a standard normal random variable, as the sample size n $\to \infty$. Then, 
+$$ \bar{X}_n
+\;\xrightarrow{d}\;
+\mathcal{Normal}$$ $$ as \ n \to \infty . $$
+
+```{r}
+#| echo: true
+n <- 40      # sample size
+B <- 1000     # number of samples
+
+
+sample_means <- numeric(B)
+
+for (i in 1:B) {
+  sample_means[i] <- mean(sample(df$Age, size = n, replace = TRUE))
+}
+
+
+plot_ly(
+  x = sample_means,
+  type = "histogram",
+  nbinsx = 30,
+  marker = list(color = "steelblue")
+) |>
+  layout(
+    title = paste0("Histogram of Mean Ages (n = ", n, ")"),
+    xaxis = list(title = "Sample Means"),
+    yaxis = list(title = "Count"),
+    bargap = 0.01
+  )
+
+```
+
+Other ways to think about it: 
+$$ As \ n \to \infty ,$$  
+$$ \frac{\bar{X}_n - \mu_x}{\sigma_x / \sqrt{n}}
+\;\xrightarrow{d}\;
+\mathcal{N}(0,1) $$  
+OR 
+$$ \bar{X}_n \approx \mathcal{N}\!\left(\mu_x,\; \frac{\sigma_x^2}{n}\right) $$
+
+
+[CLT Simulator](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CLT.htm)  
+
+
+
