@@ -1,0 +1,191 @@
+---
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    theme: night
+    logo: AS Color LogoLarge cropped.png
+    css: styles.css
+    scrollable: true
+---
+
+## Syllabus 
+
+### *Be familiar with...*
+
+- *Office Info*
+- *Textbook(s)*
+- *Technology*
+- *Types of Assignments*
+- *EXP Requirements*
+- *Late Policy*
+- *Integrity & AI Policy*
+
+::: {.notes}
+The syllabus is on Canvas. I expect them to read it themselves. I verbally mention details from the topics on this slide as they come to mind, but I don't try to cover everything. 
+:::
+
+
+## Statistical Thinking 
+
+::: {.quote-panel}
+ **“Statistical thinking will one day be as necessary a qualification for efficient citizenship as the ability to read and write.”**
+
+ &nbsp;&nbsp;&nbsp;&nbsp; <small> — H. G. Wells, as paraphrased by Samuel S. Wilks</small>
+:::
+
+
+::: {.source-note}
+Source: Wilks, S. S. (1951). “Undergraduate Statistical Education.” *Journal of the American Statistical Association*, 46(253), 1–18.
+:::
+
+## Why Use Statistics? 
+
+#### Consider a scenario:
+<small>For a small town, estimate the average salary of all households in the town.</small>
+
+. . . 
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-width: 12
+#| fig-height: 6
+
+library(plotly)
+
+set.seed(340)
+
+# Generate a population of 1,000 households with positively related salaries.
+n_households <- 1000
+his_salary <- round(rlnorm(n_households, log(52000), 0.42), -2)
+her_salary <- round(
+  exp(0.55 * log(his_salary) +
+      0.45 * log(48000) +
+      rnorm(n_households, mean = 0, sd = 0.30)),
+  -2
+)
+
+households <- data.frame(
+  household = seq_len(n_households),
+  his_salary = his_salary,
+  her_salary = her_salary
+)
+
+# Draw a simple random sample of 100 households from the population.
+sample_households <- households[sample(seq_len(n_households), 100), ]
+
+plot_ly() |>
+  add_markers(
+    data = households,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Population (N = 1,000)",
+    visible = "legendonly",
+    marker = list(
+      color = "#8A959B",
+      size = 6,
+      opacity = 0.42
+    ),
+    text = ~paste0(
+      "Household ", household,
+      "<br>His salary: $", format(his_salary, big.mark = ","),
+      "<br>Her salary: $", format(her_salary, big.mark = ",")
+    ),
+    hoverinfo = "text"
+  ) |>
+  add_markers(
+    data = sample_households,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Random sample (n = 100)",
+    marker = list(
+      color = "#1479D7",
+      size = 8,
+      opacity = 0.82,
+      line = list(color = "white", width = 0.5)
+    ),
+    text = ~paste0(
+      "Household ", household,
+      "<br>His salary: $", format(his_salary, big.mark = ","),
+      "<br>Her salary: $", format(her_salary, big.mark = ",")
+    ),
+    hoverinfo = "text"
+  ) |>
+  layout(
+    xaxis = list(
+      title = "His Salary",
+      tickprefix = "$",
+      tickformat = ",.0f",
+      rangemode = "tozero"
+    ),
+    yaxis = list(
+      title = "Her Salary",
+      tickprefix = "$",
+      tickformat = ",.0f",
+      rangemode = "tozero"
+    ),
+    legend = list(
+      orientation = "h",
+      x = 0,
+      y = 1.08
+    ),
+    margin = list(l = 80, r = 30, b = 70, t = 25),
+    hovermode = "closest"
+  ) 
+```
+
+
+
+## Definition: *Sample* 
+
+1. A small amount of a food or other commodity, especially one given to a prospective customer.
+2. A small part or quantity intended to show what the whole is like.
+3. A portion drawn from a population, the study of which is intended to lead to statistical estimates of the attributes of the whole population.
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+## Definition: *Population* 
+
+1. All the inhabitants of a particular town, area, or country.
+2. A finite or infinite collection of items under consideration.
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+## Definition: *Random* 
+
+1. Odd, unusual, or unexpected.  
+
+. . . 
+
+2. An unknown, unspecified, or odd person.  
+
+. . . 
+
+3. Lacking a definite plan, purpose, or pattern.  
+
+. . . 
+
+4. Governed by or involving equal chances for each item.  
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+. . . 
+
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 30%;"}
+Triola, Section 1.3
+:::
+
+
+

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>Ma 340 – quarto-slide-deck</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-422092a5e00d6ffa3175d97bbb8f7ab9.css">
+  <link rel="stylesheet" href="styles.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+  <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+  <script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+
+  <script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+  <script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+  <link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+  <script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+  <link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+  <script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+</head>
+<body class="quarto-dark">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="syllabus" class="slide level2">
+<h2>Syllabus</h2>
+<h3 id="be-familiar-with"><em>Be familiar with…</em></h3>
+<ul>
+<li><em>Office Info</em></li>
+<li><em>Textbook(s)</em></li>
+<li><em>Technology</em></li>
+<li><em>Types of Assignments</em></li>
+<li><em>EXP Requirements</em></li>
+<li><em>Late Policy</em></li>
+<li><em>Integrity &amp; AI Policy</em></li>
+</ul>
+<aside class="notes">
+<p>The syllabus is on Canvas. I expect them to read it themselves. I verbally mention details from the topics on this slide as they come to mind, but I don’t try to cover everything.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="statistical-thinking" class="slide level2">
+<h2>Statistical Thinking</h2>
+<div class="quote-panel">
+<p><strong>“Statistical thinking will one day be as necessary a qualification for efficient citizenship as the ability to read and write.”</strong></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; <small> — H. G. Wells, as paraphrased by Samuel S. Wilks</small></p>
+</div>
+<div class="source-note">
+<p>Source: Wilks, S. S. (1951). “Undergraduate Statistical Education.” <em>Journal of the American Statistical Association</em>, 46(253), 1–18.</p>
+</div>
+</section>
+<section id="why-use-statistics" class="slide level2">
+<h2>Why Use Statistics?</h2>
+<h4 id="consider-a-scenario">Consider a scenario:</h4>
+<p><small>For a small town, estimate the average salary of all households in the town.</small></p>
+<div class="fragment">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-59db3070e3bf1c06fd66" style="width:1152px;height:576px;"></div>
+<script type="application/json" data-for="htmlwidget-59db3070e3bf1c06fd66">{"x":{"visdat":{"3e906d5c793f":["function () ","plotlyVisDat"],"3e903c33762e":["function () ","data"],"3e905bab5d1a":["function () ","data"]},"cur_data":"3e905bab5d1a","attrs":{"3e903c33762e":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"markers","name":"Population (N = 1,000)","visible":"legendonly","marker":{"color":"#8A959B","size":6,"opacity":0.41999999999999998},"text":{},"hoverinfo":"text","inherit":true},"3e905bab5d1a":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"markers","name":"Random sample (n = 100)","marker":{"color":"#1479D7","size":8,"opacity":0.81999999999999995,"line":{"color":"white","width":0.5}},"text":{},"hoverinfo":"text","inherit":true}},"layout":{"margin":{"b":70,"l":80,"t":25,"r":30},"xaxis":{"domain":[0,1],"automargin":true,"title":"His Salary","tickprefix":"$","tickformat":",.0f","rangemode":"tozero"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Her Salary","tickprefix":"$","tickformat":",.0f","rangemode":"tozero"},"legend":{"orientation":"h","x":0,"y":1.0800000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[48700,31400,35800,79400,67300,79400,61900,23800,29500,64700,48300,56500,53200,30800,57300,57000,42300,73200,26300,36800,81200,51800,38200,55600,94600,47700,85700,93800,67300,76900,38500,55500,75000,90700,76700,54000,26000,39700,56400,66200,72100,61500,34400,50300,31800,69500,34500,50600,25700,115300,29100,99500,23700,60600,49600,57700,53500,64800,39100,67800,48700,45100,54900,48800,23900,129900,64000,65100,38400,90600,28300,49500,49900,27800,66300,105100,54500,68800,50700,113000,49800,94300,63600,62600,65700,22400,43800,33400,39100,24900,31100,45900,25100,22700,87900,16100,36500,39200,36500,56600,70200,39500,67000,30500,56300,74400,43400,43900,25000,135000,47100,46000,47500,46400,39800,94600,43700,40600,39600,56400,65000,62700,64700,41100,48200,49500,41400,32600,47400,21800,42600,33900,49700,79300,89500,44300,40900,148900,53800,31300,118900,34000,55400,75800,66700,61200,60000,97500,85900,21000,67800,55400,62000,53900,51300,26600,44200,30000,54600,128400,67400,54400,61300,101400,42000,72400,65400,37000,76200,100700,48400,51000,53700,61300,61200,49300,69000,55000,29900,60500,28600,56800,36800,42100,104100,60500,74700,49200,50300,49300,43300,45100,39100,55700,29100,41200,79500,51000,82900,92700,66700,45700,30200,77600,61700,69800,82200,52900,72300,34800,31300,26000,84500,43800,36700,30500,59900,80100,65600,45000,100300,22200,73500,61700,38800,106900,59100,64500,39100,49900,87800,39200,76000,50400,145100,35000,32300,32800,44300,20700,104300,67800,79100,103200,39900,21600,61400,38600,75800,56300,39800,136300,47100,66800,48800,95300,37100,62600,43300,23000,79300,51900,35800,44400,50200,84700,47900,84100,69000,54600,47500,50400,52500,45300,67700,35600,44800,60900,38700,59700,59400,30500,23600,125900,28300,50400,28900,56400,45200,63400,86900,57900,45100,64100,27600,57300,91200,60300,61700,68200,79700,40300,40200,90400,55200,63400,76100,49200,37500,57200,67500,49400,53900,67600,61500,96200,34900,67300,57700,68600,41400,72500,58900,40300,59900,70800,23900,65300,52700,34700,57600,60400,71400,117300,40700,57800,27400,46400,49600,67200,69900,25500,50400,56000,68000,61600,50800,42800,24000,53000,96200,71400,34700,104300,98100,49500,52700,67200,96800,37800,55800,52600,40900,23300,30300,64600,69000,45200,52100,35900,114200,40200,73700,35600,40800,24200,41800,35000,46100,51000,41500,54400,32400,54500,26000,27300,42200,90300,52100,67400,35600,62800,46500,38600,96300,54300,43200,39900,63800,45300,98600,47700,120800,50100,78000,64000,17300,39200,83700,26700,55400,31800,32000,43500,43700,58400,28100,24700,60000,62400,40200,39800,55100,54700,31500,50300,69100,70100,42900,56100,34900,77500,38300,41900,60400,35300,47600,33800,80300,34000,80500,33900,34500,50700,45400,43300,25400,50800,21200,39800,72700,46600,61600,123600,25800,72500,44900,57500,63900,46300,55500,75500,37800,39700,89600,65000,63000,29900,39200,35100,70200,37500,45300,101400,50100,93500,88400,48700,62100,95800,46800,39900,31800,45800,37300,78500,39700,36100,61300,70300,61000,50100,80300,74000,27700,36600,197900,103900,67700,46100,96300,97700,74200,36300,100400,36600,39200,33200,55600,77800,33800,63700,130800,78100,58000,112400,52400,51800,34600,14300,30000,45600,46100,41900,84400,61200,43400,54900,54100,36500,61100,29200,42600,63400,96200,67800,48200,36500,32000,55900,51500,62200,84200,55400,78000,102100,35900,50800,43200,57100,25400,69000,45100,60300,73300,38700,71900,40300,25500,28700,62100,72000,45700,53400,55200,41200,29800,91900,64200,58200,57800,32600,69400,44200,78500,57900,32600,26600,22600,90800,86000,57200,61600,71000,79900,44300,86700,49100,46400,68000,54300,31200,15700,88400,58900,45500,55200,59200,74500,70200,82900,55400,55400,75400,47800,27900,107800,120200,44000,63600,61700,33300,57100,27100,31700,102800,78700,73500,43200,104700,65400,118600,98400,47700,84700,47600,58000,40600,94600,41800,68100,36800,25300,50200,128100,110500,60600,40900,31800,51800,29000,38000,96100,34100,34200,33600,77200,33200,48200,71200,49200,46100,54400,58400,64000,35900,30700,49800,91000,41900,21400,85300,56700,73900,57800,52600,41400,51500,60100,40500,26500,39900,32400,38600,76100,57700,54200,27300,32300,86000,45100,21500,47000,19600,76900,17900,65400,23800,40800,96100,53500,33100,57600,49700,32200,78000,31100,56000,83100,26700,41800,45500,52700,37000,127300,77700,62200,89000,35000,54400,48200,65000,33800,45600,69500,47400,43800,50500,46500,72900,35100,55700,50900,55500,88200,147600,26100,80100,97500,62200,28500,36700,55700,61800,40100,46300,49000,94100,44800,76300,66700,31800,55800,24400,44400,51700,71200,23400,83000,54700,67100,28900,55800,31100,75400,63700,62100,63000,53400,33700,42400,57200,45100,37700,39100,106200,64300,66500,82700,37000,55800,61500,99000,56600,78500,68200,30600,48800,62500,53300,44700,46600,59700,29200,158300,63400,20900,35200,28000,32000,41700,27200,88700,95400,58100,22700,99500,62200,37400,78100,66300,78800,50000,88800,49300,38700,46700,46100,99800,70600,41700,37200,58700,77200,110800,28600,42700,66800,31700,39900,58800,57700,33700,117600,36100,61800,52400,37900,64000,30100,37800,101600,38100,26800,43700,31200,65500,33300,60300,51100,91500,45600,76800,48100,105800,31400,71600,71200,63700,58400,53400,67100,33900,54800,31700,36500,65300,152700,67000,27900,51600,53400,82700,39900,48100,45300,26600,65500,56300,63400,48500,85100,44500,30100,47700,31600,47200,114500,68000,81300,52300,36000,22200,46900,89500,41500,138900,41800,48900,65300,27600,121000,52500,68700,41800,58300,33600,73400,51800,32900,83900,67200,53100,25000,79900,36400,135200,29400,76300,55000,53200,57800,38100,34600,154500,68600,104900,46300,85200,83400,28300,37800,35000,43100,38700,41000,58400,28500,68100,73100,53400,36500,33000,57700,45800,91400,45200,33100,53600,35400,37000,36500,54800,30000,39600,52300,34300,42500,77400,42600,72800,27300,42700,61700,43100,49200,53500,22100,32800,25400,78400,89900,48200,63700,44200,27200,42600,50900,74500,30600,47700,26900,25000,61800,53100,114600,64700,36400,28500,45300,60600,106300,77500,69600,33300,85500,46100,80900,27900,53300,43300,159200,34200,106100,30800,66200,40400,44600,34900,73400],"y":[55200,20800,39200,58800,74400,53400,74400,41400,35600,54900,44000,57600,35000,36500,29800,56800,39400,35000,36200,35200,84300,62900,38200,64500,74400,56900,53000,101100,52900,67000,57700,43100,62000,67500,81100,61500,32600,40800,42900,81400,80100,41400,30800,57000,63500,62900,43000,46500,41600,90400,29400,68900,36400,52900,55100,53600,63800,68500,41300,56200,40400,57500,80900,54900,29600,70500,108200,77300,24500,35300,25100,38300,51100,27000,66300,69400,21800,93800,56000,49900,39400,64000,60200,39700,46100,40400,47700,50500,51700,47900,47700,52600,34200,39400,49800,17500,50400,45000,50000,65600,71300,49900,71200,58000,66800,75700,36700,63700,49200,57800,57900,53000,41000,25800,62300,42000,49000,46400,40700,65700,43400,94300,107500,40100,50200,52500,36100,47100,35200,21000,56400,38900,44000,81400,43900,38900,50000,57400,38300,26600,80100,19500,58600,58700,58900,76300,44000,114700,99900,32500,46900,59500,48000,37000,74700,31300,78300,28900,52600,121700,60200,84000,51900,54400,42500,53700,46900,36500,48500,54700,34000,34500,39900,71300,37700,86300,100300,62500,20400,38500,29800,45100,55000,49000,119500,52200,86100,56200,56400,38700,38500,59100,56500,44800,28700,32000,68400,68600,74300,59800,68700,49300,43400,72100,55700,58800,42300,64500,90300,49100,30700,28200,102000,112700,74700,27800,44400,67700,64200,37400,123000,29500,52800,97500,42800,42800,45800,44000,61600,39700,50500,72700,49100,29600,73600,72100,48000,41800,45100,44400,84100,62400,37300,64600,53800,10300,86800,40100,49400,31800,43000,97400,62800,84000,77100,112300,37900,58700,31800,55700,49900,56800,24800,54300,58200,100300,36100,41300,57800,33600,58400,61200,69900,73800,70500,51300,56100,48300,35000,34800,66600,44400,27300,76200,66500,51600,40700,101300,67500,41900,64400,57700,73800,36500,37300,57800,79300,39700,67100,38800,64100,34600,39300,78100,53200,47300,58400,40700,53700,57200,44000,27000,45200,59400,35500,107900,31900,54100,44800,74500,58100,66200,63900,36100,39400,76500,32500,30900,54800,38700,45500,69100,33100,77600,34900,36200,57000,34200,48100,67200,65500,28000,37100,36600,52800,63000,44100,58400,47600,50400,64000,60800,41500,92800,80100,61300,44600,57000,86100,51400,58100,46500,31400,41200,28800,24800,69500,51100,31300,23100,72100,38700,52500,38600,47500,35900,40300,36700,56300,39000,36800,46700,38100,39600,49600,47500,40700,69100,51500,37800,48900,121800,66100,44000,106800,40700,46700,18500,62200,57200,75000,33300,66700,45000,66600,48500,23100,42600,53000,20000,46300,27700,26000,47200,56700,40600,34100,45300,43300,65500,43400,26400,42600,74400,34200,75500,30400,55500,52700,74100,45700,69000,52200,30000,67600,49000,52100,29300,72900,51300,56800,50700,30700,28400,50200,45400,56200,39700,45500,45300,66400,55000,71800,94800,29600,64600,46400,37500,83100,47900,39400,102300,44800,55600,57200,44900,55400,49200,44300,20000,72900,51200,55200,76200,58700,45700,68600,58800,85400,127300,45600,47200,44400,43700,48800,85900,41500,49800,30200,48000,49900,73500,91300,72300,27700,33900,106900,70800,42400,58200,53300,165200,51800,49000,59900,47700,56000,23200,45500,74100,31300,54500,106600,35700,99800,63000,36800,39800,25600,17100,87100,32800,29500,42700,46600,45400,39100,49000,55800,26700,60400,32000,35900,76200,92100,49500,39800,73000,55200,46400,64900,49900,65700,51600,44600,65900,55200,36100,33900,57300,46000,87500,63400,54800,30200,57500,48200,61200,25500,21700,43200,53400,29100,45300,47100,33300,34400,101800,50500,41400,52700,56300,80600,21600,70100,46600,57300,36600,22300,59500,76000,41500,66300,47000,64100,39800,65700,70300,39400,56700,55500,22800,20200,55100,57600,56000,72600,24200,79500,86100,45200,63500,45900,55600,55300,30500,118900,66800,62000,65000,69300,36100,62500,41500,37300,38400,46100,89300,36300,37900,46000,84900,89500,57600,39300,73300,45300,26000,65900,64300,69000,40000,40300,49800,106900,75100,41200,51300,29100,48500,46700,35400,80400,30800,48100,25500,69900,57000,34400,39700,43600,27800,58600,39500,45900,53900,33100,45600,78200,25200,32800,87700,58200,22500,42900,53900,46100,49400,43900,32300,24200,44600,50300,30200,65300,52500,53100,20200,50500,88600,32900,31300,43900,29200,50000,17300,32300,46200,54800,47500,51200,28900,92400,29400,18500,130200,24000,37700,75400,28500,82200,70400,58800,20700,72500,59500,49500,109300,33800,38100,58400,41700,41400,39200,52900,65100,23900,38200,51900,45900,66300,64300,50600,41900,77000,73600,33400,55900,92000,61600,35400,37000,20200,49300,55200,46000,75000,85500,76000,52200,50500,29100,48200,27400,52700,43300,45300,28100,46900,50400,84700,40300,40100,31000,49100,25600,41900,57900,64200,33200,71700,76400,53900,42800,60200,69800,62300,37700,71600,54000,52900,80000,110100,85900,86800,45100,61700,28900,51200,54000,41600,45200,38400,28100,59800,42300,23800,45000,28700,16100,37500,30400,63600,70600,37300,31700,48100,37300,35400,64900,95500,50800,60300,48700,100900,58300,44700,37800,73100,55700,45000,30100,49700,70600,67400,32300,100400,57300,48000,27700,70200,62700,31200,97800,28600,52000,54900,33400,33900,25400,41500,68100,40600,45300,35200,44500,40400,50700,61200,40500,60700,35100,43600,30200,124100,26500,41100,37900,32600,33200,112000,53300,84400,74500,33300,33700,70900,73200,49100,33600,42500,46400,66100,32400,70100,37200,18300,54900,64600,67100,41000,69900,36600,20200,34500,23400,35300,117500,41900,76400,53700,44900,30800,31200,48700,47100,76200,33100,57600,50800,25800,94700,61300,43000,59200,47300,35800,97300,53400,80800,83200,98900,40200,33200,45400,26100,108500,62500,77200,65000,49700,46900,55500,32300,55900,60300,62600,43300,32800,74400,19600,34400,28900,56500,40100,44400,55800,35900,64700,44300,24000,41600,38900,50700,76700,73400,48100,43900,67600,40800,46200,45000,82500,56400,21900,67100,39700,65600,133300,63600,66900,44200,42300,78100,25700,48300,28300,24900,38000,42100,61700,61800,41100,55300,65700,27000,50600,56800,75600,25500,56100,27400,50300,46700,72600,68900,48600,56200,53400,56000,59200,56500,73900,63500,45700,51900,43000,69800,36700,80800,57600,87600,26600,51700,73500,72000,44300,41400,54500,47900],"type":"scatter","mode":"markers","name":"Population (N = 1,000)","visible":"legendonly","marker":{"color":"#8A959B","size":6,"opacity":0.41999999999999998,"line":{"color":"rgba(31,119,180,1)"}},"text":["Household 1<br>His salary: $ 48,700<br>Her salary: $ 55,200","Household 2<br>His salary: $ 31,400<br>Her salary: $ 20,800","Household 3<br>His salary: $ 35,800<br>Her salary: $ 39,200","Household 4<br>His salary: $ 79,400<br>Her salary: $ 58,800","Household 5<br>His salary: $ 67,300<br>Her salary: $ 74,400","Household 6<br>His salary: $ 79,400<br>Her salary: $ 53,400","Household 7<br>His salary: $ 61,900<br>Her salary: $ 74,400","Household 8<br>His salary: $ 23,800<br>Her salary: $ 41,400","Household 9<br>His salary: $ 29,500<br>Her salary: $ 35,600","Household 10<br>His salary: $ 64,700<br>Her salary: $ 54,900","Household 11<br>His salary: $ 48,300<br>Her salary: $ 44,000","Household 12<br>His salary: $ 56,500<br>Her salary: $ 57,600","Household 13<br>His salary: $ 53,200<br>Her salary: $ 35,000","Household 14<br>His salary: $ 30,800<br>Her salary: $ 36,500","Household 15<br>His salary: $ 57,300<br>Her salary: $ 29,800","Household 16<br>His salary: $ 57,000<br>Her salary: $ 56,800","Household 17<br>His salary: $ 42,300<br>Her salary: $ 39,400","Household 18<br>His salary: $ 73,200<br>Her salary: $ 35,000","Household 19<br>His salary: $ 26,300<br>Her salary: $ 36,200","Household 20<br>His salary: $ 36,800<br>Her salary: $ 35,200","Household 21<br>His salary: $ 81,200<br>Her salary: $ 84,300","Household 22<br>His salary: $ 51,800<br>Her salary: $ 62,900","Household 23<br>His salary: $ 38,200<br>Her salary: $ 38,200","Household 24<br>His salary: $ 55,600<br>Her salary: $ 64,500","Household 25<br>His salary: $ 94,600<br>Her salary: $ 74,400","Household 26<br>His salary: $ 47,700<br>Her salary: $ 56,900","Household 27<br>His salary: $ 85,700<br>Her salary: $ 53,000","Household 28<br>His salary: $ 93,800<br>Her salary: $101,100","Household 29<br>His salary: $ 67,300<br>Her salary: $ 52,900","Household 30<br>His salary: $ 76,900<br>Her salary: $ 67,000","Household 31<br>His salary: $ 38,500<br>Her salary: $ 57,700","Household 32<br>His salary: $ 55,500<br>Her salary: $ 43,100","Household 33<br>His salary: $ 75,000<br>Her salary: $ 62,000","Household 34<br>His salary: $ 90,700<br>Her salary: $ 67,500","Household 35<br>His salary: $ 76,700<br>Her salary: $ 81,100","Household 36<br>His salary: $ 54,000<br>Her salary: $ 61,500","Household 37<br>His salary: $ 26,000<br>Her salary: $ 32,600","Household 38<br>His salary: $ 39,700<br>Her salary: $ 40,800","Household 39<br>His salary: $ 56,400<br>Her salary: $ 42,900","Household 40<br>His salary: $ 66,200<br>Her salary: $ 81,400","Household 41<br>His salary: $ 72,100<br>Her salary: $ 80,100","Household 42<br>His salary: $ 61,500<br>Her salary: $ 41,400","Household 43<br>His salary: $ 34,400<br>Her salary: $ 30,800","Household 44<br>His salary: $ 50,300<br>Her salary: $ 57,000","Household 45<br>His salary: $ 31,800<br>Her salary: $ 63,500","Household 46<br>His salary: $ 69,500<br>Her salary: $ 62,900","Household 47<br>His salary: $ 34,500<br>Her salary: $ 43,000","Household 48<br>His salary: $ 50,600<br>Her salary: $ 46,500","Household 49<br>His salary: $ 25,700<br>Her salary: $ 41,600","Household 50<br>His salary: $115,300<br>Her salary: $ 90,400","Household 51<br>His salary: $ 29,100<br>Her salary: $ 29,400","Household 52<br>His salary: $ 99,500<br>Her salary: $ 68,900","Household 53<br>His salary: $ 23,700<br>Her salary: $ 36,400","Household 54<br>His salary: $ 60,600<br>Her salary: $ 52,900","Household 55<br>His salary: $ 49,600<br>Her salary: $ 55,100","Household 56<br>His salary: $ 57,700<br>Her salary: $ 53,600","Household 57<br>His salary: $ 53,500<br>Her salary: $ 63,800","Household 58<br>His salary: $ 64,800<br>Her salary: $ 68,500","Household 59<br>His salary: $ 39,100<br>Her salary: $ 41,300","Household 60<br>His salary: $ 67,800<br>Her salary: $ 56,200","Household 61<br>His salary: $ 48,700<br>Her salary: $ 40,400","Household 62<br>His salary: $ 45,100<br>Her salary: $ 57,500","Household 63<br>His salary: $ 54,900<br>Her salary: $ 80,900","Household 64<br>His salary: $ 48,800<br>Her salary: $ 54,900","Household 65<br>His salary: $ 23,900<br>Her salary: $ 29,600","Household 66<br>His salary: $129,900<br>Her salary: $ 70,500","Household 67<br>His salary: $ 64,000<br>Her salary: $108,200","Household 68<br>His salary: $ 65,100<br>Her salary: $ 77,300","Household 69<br>His salary: $ 38,400<br>Her salary: $ 24,500","Household 70<br>His salary: $ 90,600<br>Her salary: $ 35,300","Household 71<br>His salary: $ 28,300<br>Her salary: $ 25,100","Household 72<br>His salary: $ 49,500<br>Her salary: $ 38,300","Household 73<br>His salary: $ 49,900<br>Her salary: $ 51,100","Household 74<br>His salary: $ 27,800<br>Her salary: $ 27,000","Household 75<br>His salary: $ 66,300<br>Her salary: $ 66,300","Household 76<br>His salary: $105,100<br>Her salary: $ 69,400","Household 77<br>His salary: $ 54,500<br>Her salary: $ 21,800","Household 78<br>His salary: $ 68,800<br>Her salary: $ 93,800","Household 79<br>His salary: $ 50,700<br>Her salary: $ 56,000","Household 80<br>His salary: $113,000<br>Her salary: $ 49,900","Household 81<br>His salary: $ 49,800<br>Her salary: $ 39,400","Household 82<br>His salary: $ 94,300<br>Her salary: $ 64,000","Household 83<br>His salary: $ 63,600<br>Her salary: $ 60,200","Household 84<br>His salary: $ 62,600<br>Her salary: $ 39,700","Household 85<br>His salary: $ 65,700<br>Her salary: $ 46,100","Household 86<br>His salary: $ 22,400<br>Her salary: $ 40,400","Household 87<br>His salary: $ 43,800<br>Her salary: $ 47,700","Household 88<br>His salary: $ 33,400<br>Her salary: $ 50,500","Household 89<br>His salary: $ 39,100<br>Her salary: $ 51,700","Household 90<br>His salary: $ 24,900<br>Her salary: $ 47,900","Household 91<br>His salary: $ 31,100<br>Her salary: $ 47,700","Household 92<br>His salary: $ 45,900<br>Her salary: $ 52,600","Household 93<br>His salary: $ 25,100<br>Her salary: $ 34,200","Household 94<br>His salary: $ 22,700<br>Her salary: $ 39,400","Household 95<br>His salary: $ 87,900<br>Her salary: $ 49,800","Household 96<br>His salary: $ 16,100<br>Her salary: $ 17,500","Household 97<br>His salary: $ 36,500<br>Her salary: $ 50,400","Household 98<br>His salary: $ 39,200<br>Her salary: $ 45,000","Household 99<br>His salary: $ 36,500<br>Her salary: $ 50,000","Household 100<br>His salary: $ 56,600<br>Her salary: $ 65,600","Household 101<br>His salary: $ 70,200<br>Her salary: $ 71,300","Household 102<br>His salary: $ 39,500<br>Her salary: $ 49,900","Household 103<br>His salary: $ 67,000<br>Her salary: $ 71,200","Household 104<br>His salary: $ 30,500<br>Her salary: $ 58,000","Household 105<br>His salary: $ 56,300<br>Her salary: $ 66,800","Household 106<br>His salary: $ 74,400<br>Her salary: $ 75,700","Household 107<br>His salary: $ 43,400<br>Her salary: $ 36,700","Household 108<br>His salary: $ 43,900<br>Her salary: $ 63,700","Household 109<br>His salary: $ 25,000<br>Her salary: $ 49,200","Household 110<br>His salary: $135,000<br>Her salary: $ 57,800","Household 111<br>His salary: $ 47,100<br>Her salary: $ 57,900","Household 112<br>His salary: $ 46,000<br>Her salary: $ 53,000","Household 113<br>His salary: $ 47,500<br>Her salary: $ 41,000","Household 114<br>His salary: $ 46,400<br>Her salary: $ 25,800","Household 115<br>His salary: $ 39,800<br>Her salary: $ 62,300","Household 116<br>His salary: $ 94,600<br>Her salary: $ 42,000","Household 117<br>His salary: $ 43,700<br>Her salary: $ 49,000","Household 118<br>His salary: $ 40,600<br>Her salary: $ 46,400","Household 119<br>His salary: $ 39,600<br>Her salary: $ 40,700","Household 120<br>His salary: $ 56,400<br>Her salary: $ 65,700","Household 121<br>His salary: $ 65,000<br>Her salary: $ 43,400","Household 122<br>His salary: $ 62,700<br>Her salary: $ 94,300","Household 123<br>His salary: $ 64,700<br>Her salary: $107,500","Household 124<br>His salary: $ 41,100<br>Her salary: $ 40,100","Household 125<br>His salary: $ 48,200<br>Her salary: $ 50,200","Household 126<br>His salary: $ 49,500<br>Her salary: $ 52,500","Household 127<br>His salary: $ 41,400<br>Her salary: $ 36,100","Household 128<br>His salary: $ 32,600<br>Her salary: $ 47,100","Household 129<br>His salary: $ 47,400<br>Her salary: $ 35,200","Household 130<br>His salary: $ 21,800<br>Her salary: $ 21,000","Household 131<br>His salary: $ 42,600<br>Her salary: $ 56,400","Household 132<br>His salary: $ 33,900<br>Her salary: $ 38,900","Household 133<br>His salary: $ 49,700<br>Her salary: $ 44,000","Household 134<br>His salary: $ 79,300<br>Her salary: $ 81,400","Household 135<br>His salary: $ 89,500<br>Her salary: $ 43,900","Household 136<br>His salary: $ 44,300<br>Her salary: $ 38,900","Household 137<br>His salary: $ 40,900<br>Her salary: $ 50,000","Household 138<br>His salary: $148,900<br>Her salary: $ 57,400","Household 139<br>His salary: $ 53,800<br>Her salary: $ 38,300","Household 140<br>His salary: $ 31,300<br>Her salary: $ 26,600","Household 141<br>His salary: $118,900<br>Her salary: $ 80,100","Household 142<br>His salary: $ 34,000<br>Her salary: $ 19,500","Household 143<br>His salary: $ 55,400<br>Her salary: $ 58,600","Household 144<br>His salary: $ 75,800<br>Her salary: $ 58,700","Household 145<br>His salary: $ 66,700<br>Her salary: $ 58,900","Household 146<br>His salary: $ 61,200<br>Her salary: $ 76,300","Household 147<br>His salary: $ 60,000<br>Her salary: $ 44,000","Household 148<br>His salary: $ 97,500<br>Her salary: $114,700","Household 149<br>His salary: $ 85,900<br>Her salary: $ 99,900","Household 150<br>His salary: $ 21,000<br>Her salary: $ 32,500","Household 151<br>His salary: $ 67,800<br>Her salary: $ 46,900","Household 152<br>His salary: $ 55,400<br>Her salary: $ 59,500","Household 153<br>His salary: $ 62,000<br>Her salary: $ 48,000","Household 154<br>His salary: $ 53,900<br>Her salary: $ 37,000","Household 155<br>His salary: $ 51,300<br>Her salary: $ 74,700","Household 156<br>His salary: $ 26,600<br>Her salary: $ 31,300","Household 157<br>His salary: $ 44,200<br>Her salary: $ 78,300","Household 158<br>His salary: $ 30,000<br>Her salary: $ 28,900","Household 159<br>His salary: $ 54,600<br>Her salary: $ 52,600","Household 160<br>His salary: $128,400<br>Her salary: $121,700","Household 161<br>His salary: $ 67,400<br>Her salary: $ 60,200","Household 162<br>His salary: $ 54,400<br>Her salary: $ 84,000","Household 163<br>His salary: $ 61,300<br>Her salary: $ 51,900","Household 164<br>His salary: $101,400<br>Her salary: $ 54,400","Household 165<br>His salary: $ 42,000<br>Her salary: $ 42,500","Household 166<br>His salary: $ 72,400<br>Her salary: $ 53,700","Household 167<br>His salary: $ 65,400<br>Her salary: $ 46,900","Household 168<br>His salary: $ 37,000<br>Her salary: $ 36,500","Household 169<br>His salary: $ 76,200<br>Her salary: $ 48,500","Household 170<br>His salary: $100,700<br>Her salary: $ 54,700","Household 171<br>His salary: $ 48,400<br>Her salary: $ 34,000","Household 172<br>His salary: $ 51,000<br>Her salary: $ 34,500","Household 173<br>His salary: $ 53,700<br>Her salary: $ 39,900","Household 174<br>His salary: $ 61,300<br>Her salary: $ 71,300","Household 175<br>His salary: $ 61,200<br>Her salary: $ 37,700","Household 176<br>His salary: $ 49,300<br>Her salary: $ 86,300","Household 177<br>His salary: $ 69,000<br>Her salary: $100,300","Household 178<br>His salary: $ 55,000<br>Her salary: $ 62,500","Household 179<br>His salary: $ 29,900<br>Her salary: $ 20,400","Household 180<br>His salary: $ 60,500<br>Her salary: $ 38,500","Household 181<br>His salary: $ 28,600<br>Her salary: $ 29,800","Household 182<br>His salary: $ 56,800<br>Her salary: $ 45,100","Household 183<br>His salary: $ 36,800<br>Her salary: $ 55,000","Household 184<br>His salary: $ 42,100<br>Her salary: $ 49,000","Household 185<br>His salary: $104,100<br>Her salary: $119,500","Household 186<br>His salary: $ 60,500<br>Her salary: $ 52,200","Household 187<br>His salary: $ 74,700<br>Her salary: $ 86,100","Household 188<br>His salary: $ 49,200<br>Her salary: $ 56,200","Household 189<br>His salary: $ 50,300<br>Her salary: $ 56,400","Household 190<br>His salary: $ 49,300<br>Her salary: $ 38,700","Household 191<br>His salary: $ 43,300<br>Her salary: $ 38,500","Household 192<br>His salary: $ 45,100<br>Her salary: $ 59,100","Household 193<br>His salary: $ 39,100<br>Her salary: $ 56,500","Household 194<br>His salary: $ 55,700<br>Her salary: $ 44,800","Household 195<br>His salary: $ 29,100<br>Her salary: $ 28,700","Household 196<br>His salary: $ 41,200<br>Her salary: $ 32,000","Household 197<br>His salary: $ 79,500<br>Her salary: $ 68,400","Household 198<br>His salary: $ 51,000<br>Her salary: $ 68,600","Household 199<br>His salary: $ 82,900<br>Her salary: $ 74,300","Household 200<br>His salary: $ 92,700<br>Her salary: $ 59,800","Household 201<br>His salary: $ 66,700<br>Her salary: $ 68,700","Household 202<br>His salary: $ 45,700<br>Her salary: $ 49,300","Household 203<br>His salary: $ 30,200<br>Her salary: $ 43,400","Household 204<br>His salary: $ 77,600<br>Her salary: $ 72,100","Household 205<br>His salary: $ 61,700<br>Her salary: $ 55,700","Household 206<br>His salary: $ 69,800<br>Her salary: $ 58,800","Household 207<br>His salary: $ 82,200<br>Her salary: $ 42,300","Household 208<br>His salary: $ 52,900<br>Her salary: $ 64,500","Household 209<br>His salary: $ 72,300<br>Her salary: $ 90,300","Household 210<br>His salary: $ 34,800<br>Her salary: $ 49,100","Household 211<br>His salary: $ 31,300<br>Her salary: $ 30,700","Household 212<br>His salary: $ 26,000<br>Her salary: $ 28,200","Household 213<br>His salary: $ 84,500<br>Her salary: $102,000","Household 214<br>His salary: $ 43,800<br>Her salary: $112,700","Household 215<br>His salary: $ 36,700<br>Her salary: $ 74,700","Household 216<br>His salary: $ 30,500<br>Her salary: $ 27,800","Household 217<br>His salary: $ 59,900<br>Her salary: $ 44,400","Household 218<br>His salary: $ 80,100<br>Her salary: $ 67,700","Household 219<br>His salary: $ 65,600<br>Her salary: $ 64,200","Household 220<br>His salary: $ 45,000<br>Her salary: $ 37,400","Household 221<br>His salary: $100,300<br>Her salary: $123,000","Household 222<br>His salary: $ 22,200<br>Her salary: $ 29,500","Household 223<br>His salary: $ 73,500<br>Her salary: $ 52,800","Household 224<br>His salary: $ 61,700<br>Her salary: $ 97,500","Household 225<br>His salary: $ 38,800<br>Her salary: $ 42,800","Household 226<br>His salary: $106,900<br>Her salary: $ 42,800","Household 227<br>His salary: $ 59,100<br>Her salary: $ 45,800","Household 228<br>His salary: $ 64,500<br>Her salary: $ 44,000","Household 229<br>His salary: $ 39,100<br>Her salary: $ 61,600","Household 230<br>His salary: $ 49,900<br>Her salary: $ 39,700","Household 231<br>His salary: $ 87,800<br>Her salary: $ 50,500","Household 232<br>His salary: $ 39,200<br>Her salary: $ 72,700","Household 233<br>His salary: $ 76,000<br>Her salary: $ 49,100","Household 234<br>His salary: $ 50,400<br>Her salary: $ 29,600","Household 235<br>His salary: $145,100<br>Her salary: $ 73,600","Household 236<br>His salary: $ 35,000<br>Her salary: $ 72,100","Household 237<br>His salary: $ 32,300<br>Her salary: $ 48,000","Household 238<br>His salary: $ 32,800<br>Her salary: $ 41,800","Household 239<br>His salary: $ 44,300<br>Her salary: $ 45,100","Household 240<br>His salary: $ 20,700<br>Her salary: $ 44,400","Household 241<br>His salary: $104,300<br>Her salary: $ 84,100","Household 242<br>His salary: $ 67,800<br>Her salary: $ 62,400","Household 243<br>His salary: $ 79,100<br>Her salary: $ 37,300","Household 244<br>His salary: $103,200<br>Her salary: $ 64,600","Household 245<br>His salary: $ 39,900<br>Her salary: $ 53,800","Household 246<br>His salary: $ 21,600<br>Her salary: $ 10,300","Household 247<br>His salary: $ 61,400<br>Her salary: $ 86,800","Household 248<br>His salary: $ 38,600<br>Her salary: $ 40,100","Household 249<br>His salary: $ 75,800<br>Her salary: $ 49,400","Household 250<br>His salary: $ 56,300<br>Her salary: $ 31,800","Household 251<br>His salary: $ 39,800<br>Her salary: $ 43,000","Household 252<br>His salary: $136,300<br>Her salary: $ 97,400","Household 253<br>His salary: $ 47,100<br>Her salary: $ 62,800","Household 254<br>His salary: $ 66,800<br>Her salary: $ 84,000","Household 255<br>His salary: $ 48,800<br>Her salary: $ 77,100","Household 256<br>His salary: $ 95,300<br>Her salary: $112,300","Household 257<br>His salary: $ 37,100<br>Her salary: $ 37,900","Household 258<br>His salary: $ 62,600<br>Her salary: $ 58,700","Household 259<br>His salary: $ 43,300<br>Her salary: $ 31,800","Household 260<br>His salary: $ 23,000<br>Her salary: $ 55,700","Household 261<br>His salary: $ 79,300<br>Her salary: $ 49,900","Household 262<br>His salary: $ 51,900<br>Her salary: $ 56,800","Household 263<br>His salary: $ 35,800<br>Her salary: $ 24,800","Household 264<br>His salary: $ 44,400<br>Her salary: $ 54,300","Household 265<br>His salary: $ 50,200<br>Her salary: $ 58,200","Household 266<br>His salary: $ 84,700<br>Her salary: $100,300","Household 267<br>His salary: $ 47,900<br>Her salary: $ 36,100","Household 268<br>His salary: $ 84,100<br>Her salary: $ 41,300","Household 269<br>His salary: $ 69,000<br>Her salary: $ 57,800","Household 270<br>His salary: $ 54,600<br>Her salary: $ 33,600","Household 271<br>His salary: $ 47,500<br>Her salary: $ 58,400","Household 272<br>His salary: $ 50,400<br>Her salary: $ 61,200","Household 273<br>His salary: $ 52,500<br>Her salary: $ 69,900","Household 274<br>His salary: $ 45,300<br>Her salary: $ 73,800","Household 275<br>His salary: $ 67,700<br>Her salary: $ 70,500","Household 276<br>His salary: $ 35,600<br>Her salary: $ 51,300","Household 277<br>His salary: $ 44,800<br>Her salary: $ 56,100","Household 278<br>His salary: $ 60,900<br>Her salary: $ 48,300","Household 279<br>His salary: $ 38,700<br>Her salary: $ 35,000","Household 280<br>His salary: $ 59,700<br>Her salary: $ 34,800","Household 281<br>His salary: $ 59,400<br>Her salary: $ 66,600","Household 282<br>His salary: $ 30,500<br>Her salary: $ 44,400","Household 283<br>His salary: $ 23,600<br>Her salary: $ 27,300","Household 284<br>His salary: $125,900<br>Her salary: $ 76,200","Household 285<br>His salary: $ 28,300<br>Her salary: $ 66,500","Household 286<br>His salary: $ 50,400<br>Her salary: $ 51,600","Household 287<br>His salary: $ 28,900<br>Her salary: $ 40,700","Household 288<br>His salary: $ 56,400<br>Her salary: $101,300","Household 289<br>His salary: $ 45,200<br>Her salary: $ 67,500","Household 290<br>His salary: $ 63,400<br>Her salary: $ 41,900","Household 291<br>His salary: $ 86,900<br>Her salary: $ 64,400","Household 292<br>His salary: $ 57,900<br>Her salary: $ 57,700","Household 293<br>His salary: $ 45,100<br>Her salary: $ 73,800","Household 294<br>His salary: $ 64,100<br>Her salary: $ 36,500","Household 295<br>His salary: $ 27,600<br>Her salary: $ 37,300","Household 296<br>His salary: $ 57,300<br>Her salary: $ 57,800","Household 297<br>His salary: $ 91,200<br>Her salary: $ 79,300","Household 298<br>His salary: $ 60,300<br>Her salary: $ 39,700","Household 299<br>His salary: $ 61,700<br>Her salary: $ 67,100","Household 300<br>His salary: $ 68,200<br>Her salary: $ 38,800","Household 301<br>His salary: $ 79,700<br>Her salary: $ 64,100","Household 302<br>His salary: $ 40,300<br>Her salary: $ 34,600","Household 303<br>His salary: $ 40,200<br>Her salary: $ 39,300","Household 304<br>His salary: $ 90,400<br>Her salary: $ 78,100","Household 305<br>His salary: $ 55,200<br>Her salary: $ 53,200","Household 306<br>His salary: $ 63,400<br>Her salary: $ 47,300","Household 307<br>His salary: $ 76,100<br>Her salary: $ 58,400","Household 308<br>His salary: $ 49,200<br>Her salary: $ 40,700","Household 309<br>His salary: $ 37,500<br>Her salary: $ 53,700","Household 310<br>His salary: $ 57,200<br>Her salary: $ 57,200","Household 311<br>His salary: $ 67,500<br>Her salary: $ 44,000","Household 312<br>His salary: $ 49,400<br>Her salary: $ 27,000","Household 313<br>His salary: $ 53,900<br>Her salary: $ 45,200","Household 314<br>His salary: $ 67,600<br>Her salary: $ 59,400","Household 315<br>His salary: $ 61,500<br>Her salary: $ 35,500","Household 316<br>His salary: $ 96,200<br>Her salary: $107,900","Household 317<br>His salary: $ 34,900<br>Her salary: $ 31,900","Household 318<br>His salary: $ 67,300<br>Her salary: $ 54,100","Household 319<br>His salary: $ 57,700<br>Her salary: $ 44,800","Household 320<br>His salary: $ 68,600<br>Her salary: $ 74,500","Household 321<br>His salary: $ 41,400<br>Her salary: $ 58,100","Household 322<br>His salary: $ 72,500<br>Her salary: $ 66,200","Household 323<br>His salary: $ 58,900<br>Her salary: $ 63,900","Household 324<br>His salary: $ 40,300<br>Her salary: $ 36,100","Household 325<br>His salary: $ 59,900<br>Her salary: $ 39,400","Household 326<br>His salary: $ 70,800<br>Her salary: $ 76,500","Household 327<br>His salary: $ 23,900<br>Her salary: $ 32,500","Household 328<br>His salary: $ 65,300<br>Her salary: $ 30,900","Household 329<br>His salary: $ 52,700<br>Her salary: $ 54,800","Household 330<br>His salary: $ 34,700<br>Her salary: $ 38,700","Household 331<br>His salary: $ 57,600<br>Her salary: $ 45,500","Household 332<br>His salary: $ 60,400<br>Her salary: $ 69,100","Household 333<br>His salary: $ 71,400<br>Her salary: $ 33,100","Household 334<br>His salary: $117,300<br>Her salary: $ 77,600","Household 335<br>His salary: $ 40,700<br>Her salary: $ 34,900","Household 336<br>His salary: $ 57,800<br>Her salary: $ 36,200","Household 337<br>His salary: $ 27,400<br>Her salary: $ 57,000","Household 338<br>His salary: $ 46,400<br>Her salary: $ 34,200","Household 339<br>His salary: $ 49,600<br>Her salary: $ 48,100","Household 340<br>His salary: $ 67,200<br>Her salary: $ 67,200","Household 341<br>His salary: $ 69,900<br>Her salary: $ 65,500","Household 342<br>His salary: $ 25,500<br>Her salary: $ 28,000","Household 343<br>His salary: $ 50,400<br>Her salary: $ 37,100","Household 344<br>His salary: $ 56,000<br>Her salary: $ 36,600","Household 345<br>His salary: $ 68,000<br>Her salary: $ 52,800","Household 346<br>His salary: $ 61,600<br>Her salary: $ 63,000","Household 347<br>His salary: $ 50,800<br>Her salary: $ 44,100","Household 348<br>His salary: $ 42,800<br>Her salary: $ 58,400","Household 349<br>His salary: $ 24,000<br>Her salary: $ 47,600","Household 350<br>His salary: $ 53,000<br>Her salary: $ 50,400","Household 351<br>His salary: $ 96,200<br>Her salary: $ 64,000","Household 352<br>His salary: $ 71,400<br>Her salary: $ 60,800","Household 353<br>His salary: $ 34,700<br>Her salary: $ 41,500","Household 354<br>His salary: $104,300<br>Her salary: $ 92,800","Household 355<br>His salary: $ 98,100<br>Her salary: $ 80,100","Household 356<br>His salary: $ 49,500<br>Her salary: $ 61,300","Household 357<br>His salary: $ 52,700<br>Her salary: $ 44,600","Household 358<br>His salary: $ 67,200<br>Her salary: $ 57,000","Household 359<br>His salary: $ 96,800<br>Her salary: $ 86,100","Household 360<br>His salary: $ 37,800<br>Her salary: $ 51,400","Household 361<br>His salary: $ 55,800<br>Her salary: $ 58,100","Household 362<br>His salary: $ 52,600<br>Her salary: $ 46,500","Household 363<br>His salary: $ 40,900<br>Her salary: $ 31,400","Household 364<br>His salary: $ 23,300<br>Her salary: $ 41,200","Household 365<br>His salary: $ 30,300<br>Her salary: $ 28,800","Household 366<br>His salary: $ 64,600<br>Her salary: $ 24,800","Household 367<br>His salary: $ 69,000<br>Her salary: $ 69,500","Household 368<br>His salary: $ 45,200<br>Her salary: $ 51,100","Household 369<br>His salary: $ 52,100<br>Her salary: $ 31,300","Household 370<br>His salary: $ 35,900<br>Her salary: $ 23,100","Household 371<br>His salary: $114,200<br>Her salary: $ 72,100","Household 372<br>His salary: $ 40,200<br>Her salary: $ 38,700","Household 373<br>His salary: $ 73,700<br>Her salary: $ 52,500","Household 374<br>His salary: $ 35,600<br>Her salary: $ 38,600","Household 375<br>His salary: $ 40,800<br>Her salary: $ 47,500","Household 376<br>His salary: $ 24,200<br>Her salary: $ 35,900","Household 377<br>His salary: $ 41,800<br>Her salary: $ 40,300","Household 378<br>His salary: $ 35,000<br>Her salary: $ 36,700","Household 379<br>His salary: $ 46,100<br>Her salary: $ 56,300","Household 380<br>His salary: $ 51,000<br>Her salary: $ 39,000","Household 381<br>His salary: $ 41,500<br>Her salary: $ 36,800","Household 382<br>His salary: $ 54,400<br>Her salary: $ 46,700","Household 383<br>His salary: $ 32,400<br>Her salary: $ 38,100","Household 384<br>His salary: $ 54,500<br>Her salary: $ 39,600","Household 385<br>His salary: $ 26,000<br>Her salary: $ 49,600","Household 386<br>His salary: $ 27,300<br>Her salary: $ 47,500","Household 387<br>His salary: $ 42,200<br>Her salary: $ 40,700","Household 388<br>His salary: $ 90,300<br>Her salary: $ 69,100","Household 389<br>His salary: $ 52,100<br>Her salary: $ 51,500","Household 390<br>His salary: $ 67,400<br>Her salary: $ 37,800","Household 391<br>His salary: $ 35,600<br>Her salary: $ 48,900","Household 392<br>His salary: $ 62,800<br>Her salary: $121,800","Household 393<br>His salary: $ 46,500<br>Her salary: $ 66,100","Household 394<br>His salary: $ 38,600<br>Her salary: $ 44,000","Household 395<br>His salary: $ 96,300<br>Her salary: $106,800","Household 396<br>His salary: $ 54,300<br>Her salary: $ 40,700","Household 397<br>His salary: $ 43,200<br>Her salary: $ 46,700","Household 398<br>His salary: $ 39,900<br>Her salary: $ 18,500","Household 399<br>His salary: $ 63,800<br>Her salary: $ 62,200","Household 400<br>His salary: $ 45,300<br>Her salary: $ 57,200","Household 401<br>His salary: $ 98,600<br>Her salary: $ 75,000","Household 402<br>His salary: $ 47,700<br>Her salary: $ 33,300","Household 403<br>His salary: $120,800<br>Her salary: $ 66,700","Household 404<br>His salary: $ 50,100<br>Her salary: $ 45,000","Household 405<br>His salary: $ 78,000<br>Her salary: $ 66,600","Household 406<br>His salary: $ 64,000<br>Her salary: $ 48,500","Household 407<br>His salary: $ 17,300<br>Her salary: $ 23,100","Household 408<br>His salary: $ 39,200<br>Her salary: $ 42,600","Household 409<br>His salary: $ 83,700<br>Her salary: $ 53,000","Household 410<br>His salary: $ 26,700<br>Her salary: $ 20,000","Household 411<br>His salary: $ 55,400<br>Her salary: $ 46,300","Household 412<br>His salary: $ 31,800<br>Her salary: $ 27,700","Household 413<br>His salary: $ 32,000<br>Her salary: $ 26,000","Household 414<br>His salary: $ 43,500<br>Her salary: $ 47,200","Household 415<br>His salary: $ 43,700<br>Her salary: $ 56,700","Household 416<br>His salary: $ 58,400<br>Her salary: $ 40,600","Household 417<br>His salary: $ 28,100<br>Her salary: $ 34,100","Household 418<br>His salary: $ 24,700<br>Her salary: $ 45,300","Household 419<br>His salary: $ 60,000<br>Her salary: $ 43,300","Household 420<br>His salary: $ 62,400<br>Her salary: $ 65,500","Household 421<br>His salary: $ 40,200<br>Her salary: $ 43,400","Household 422<br>His salary: $ 39,800<br>Her salary: $ 26,400","Household 423<br>His salary: $ 55,100<br>Her salary: $ 42,600","Household 424<br>His salary: $ 54,700<br>Her salary: $ 74,400","Household 425<br>His salary: $ 31,500<br>Her salary: $ 34,200","Household 426<br>His salary: $ 50,300<br>Her salary: $ 75,500","Household 427<br>His salary: $ 69,100<br>Her salary: $ 30,400","Household 428<br>His salary: $ 70,100<br>Her salary: $ 55,500","Household 429<br>His salary: $ 42,900<br>Her salary: $ 52,700","Household 430<br>His salary: $ 56,100<br>Her salary: $ 74,100","Household 431<br>His salary: $ 34,900<br>Her salary: $ 45,700","Household 432<br>His salary: $ 77,500<br>Her salary: $ 69,000","Household 433<br>His salary: $ 38,300<br>Her salary: $ 52,200","Household 434<br>His salary: $ 41,900<br>Her salary: $ 30,000","Household 435<br>His salary: $ 60,400<br>Her salary: $ 67,600","Household 436<br>His salary: $ 35,300<br>Her salary: $ 49,000","Household 437<br>His salary: $ 47,600<br>Her salary: $ 52,100","Household 438<br>His salary: $ 33,800<br>Her salary: $ 29,300","Household 439<br>His salary: $ 80,300<br>Her salary: $ 72,900","Household 440<br>His salary: $ 34,000<br>Her salary: $ 51,300","Household 441<br>His salary: $ 80,500<br>Her salary: $ 56,800","Household 442<br>His salary: $ 33,900<br>Her salary: $ 50,700","Household 443<br>His salary: $ 34,500<br>Her salary: $ 30,700","Household 444<br>His salary: $ 50,700<br>Her salary: $ 28,400","Household 445<br>His salary: $ 45,400<br>Her salary: $ 50,200","Household 446<br>His salary: $ 43,300<br>Her salary: $ 45,400","Household 447<br>His salary: $ 25,400<br>Her salary: $ 56,200","Household 448<br>His salary: $ 50,800<br>Her salary: $ 39,700","Household 449<br>His salary: $ 21,200<br>Her salary: $ 45,500","Household 450<br>His salary: $ 39,800<br>Her salary: $ 45,300","Household 451<br>His salary: $ 72,700<br>Her salary: $ 66,400","Household 452<br>His salary: $ 46,600<br>Her salary: $ 55,000","Household 453<br>His salary: $ 61,600<br>Her salary: $ 71,800","Household 454<br>His salary: $123,600<br>Her salary: $ 94,800","Household 455<br>His salary: $ 25,800<br>Her salary: $ 29,600","Household 456<br>His salary: $ 72,500<br>Her salary: $ 64,600","Household 457<br>His salary: $ 44,900<br>Her salary: $ 46,400","Household 458<br>His salary: $ 57,500<br>Her salary: $ 37,500","Household 459<br>His salary: $ 63,900<br>Her salary: $ 83,100","Household 460<br>His salary: $ 46,300<br>Her salary: $ 47,900","Household 461<br>His salary: $ 55,500<br>Her salary: $ 39,400","Household 462<br>His salary: $ 75,500<br>Her salary: $102,300","Household 463<br>His salary: $ 37,800<br>Her salary: $ 44,800","Household 464<br>His salary: $ 39,700<br>Her salary: $ 55,600","Household 465<br>His salary: $ 89,600<br>Her salary: $ 57,200","Household 466<br>His salary: $ 65,000<br>Her salary: $ 44,900","Household 467<br>His salary: $ 63,000<br>Her salary: $ 55,400","Household 468<br>His salary: $ 29,900<br>Her salary: $ 49,200","Household 469<br>His salary: $ 39,200<br>Her salary: $ 44,300","Household 470<br>His salary: $ 35,100<br>Her salary: $ 20,000","Household 471<br>His salary: $ 70,200<br>Her salary: $ 72,900","Household 472<br>His salary: $ 37,500<br>Her salary: $ 51,200","Household 473<br>His salary: $ 45,300<br>Her salary: $ 55,200","Household 474<br>His salary: $101,400<br>Her salary: $ 76,200","Household 475<br>His salary: $ 50,100<br>Her salary: $ 58,700","Household 476<br>His salary: $ 93,500<br>Her salary: $ 45,700","Household 477<br>His salary: $ 88,400<br>Her salary: $ 68,600","Household 478<br>His salary: $ 48,700<br>Her salary: $ 58,800","Household 479<br>His salary: $ 62,100<br>Her salary: $ 85,400","Household 480<br>His salary: $ 95,800<br>Her salary: $127,300","Household 481<br>His salary: $ 46,800<br>Her salary: $ 45,600","Household 482<br>His salary: $ 39,900<br>Her salary: $ 47,200","Household 483<br>His salary: $ 31,800<br>Her salary: $ 44,400","Household 484<br>His salary: $ 45,800<br>Her salary: $ 43,700","Household 485<br>His salary: $ 37,300<br>Her salary: $ 48,800","Household 486<br>His salary: $ 78,500<br>Her salary: $ 85,900","Household 487<br>His salary: $ 39,700<br>Her salary: $ 41,500","Household 488<br>His salary: $ 36,100<br>Her salary: $ 49,800","Household 489<br>His salary: $ 61,300<br>Her salary: $ 30,200","Household 490<br>His salary: $ 70,300<br>Her salary: $ 48,000","Household 491<br>His salary: $ 61,000<br>Her salary: $ 49,900","Household 492<br>His salary: $ 50,100<br>Her salary: $ 73,500","Household 493<br>His salary: $ 80,300<br>Her salary: $ 91,300","Household 494<br>His salary: $ 74,000<br>Her salary: $ 72,300","Household 495<br>His salary: $ 27,700<br>Her salary: $ 27,700","Household 496<br>His salary: $ 36,600<br>Her salary: $ 33,900","Household 497<br>His salary: $197,900<br>Her salary: $106,900","Household 498<br>His salary: $103,900<br>Her salary: $ 70,800","Household 499<br>His salary: $ 67,700<br>Her salary: $ 42,400","Household 500<br>His salary: $ 46,100<br>Her salary: $ 58,200","Household 501<br>His salary: $ 96,300<br>Her salary: $ 53,300","Household 502<br>His salary: $ 97,700<br>Her salary: $165,200","Household 503<br>His salary: $ 74,200<br>Her salary: $ 51,800","Household 504<br>His salary: $ 36,300<br>Her salary: $ 49,000","Household 505<br>His salary: $100,400<br>Her salary: $ 59,900","Household 506<br>His salary: $ 36,600<br>Her salary: $ 47,700","Household 507<br>His salary: $ 39,200<br>Her salary: $ 56,000","Household 508<br>His salary: $ 33,200<br>Her salary: $ 23,200","Household 509<br>His salary: $ 55,600<br>Her salary: $ 45,500","Household 510<br>His salary: $ 77,800<br>Her salary: $ 74,100","Household 511<br>His salary: $ 33,800<br>Her salary: $ 31,300","Household 512<br>His salary: $ 63,700<br>Her salary: $ 54,500","Household 513<br>His salary: $130,800<br>Her salary: $106,600","Household 514<br>His salary: $ 78,100<br>Her salary: $ 35,700","Household 515<br>His salary: $ 58,000<br>Her salary: $ 99,800","Household 516<br>His salary: $112,400<br>Her salary: $ 63,000","Household 517<br>His salary: $ 52,400<br>Her salary: $ 36,800","Household 518<br>His salary: $ 51,800<br>Her salary: $ 39,800","Household 519<br>His salary: $ 34,600<br>Her salary: $ 25,600","Household 520<br>His salary: $ 14,300<br>Her salary: $ 17,100","Household 521<br>His salary: $ 30,000<br>Her salary: $ 87,100","Household 522<br>His salary: $ 45,600<br>Her salary: $ 32,800","Household 523<br>His salary: $ 46,100<br>Her salary: $ 29,500","Household 524<br>His salary: $ 41,900<br>Her salary: $ 42,700","Household 525<br>His salary: $ 84,400<br>Her salary: $ 46,600","Household 526<br>His salary: $ 61,200<br>Her salary: $ 45,400","Household 527<br>His salary: $ 43,400<br>Her salary: $ 39,100","Household 528<br>His salary: $ 54,900<br>Her salary: $ 49,000","Household 529<br>His salary: $ 54,100<br>Her salary: $ 55,800","Household 530<br>His salary: $ 36,500<br>Her salary: $ 26,700","Household 531<br>His salary: $ 61,100<br>Her salary: $ 60,400","Household 532<br>His salary: $ 29,200<br>Her salary: $ 32,000","Household 533<br>His salary: $ 42,600<br>Her salary: $ 35,900","Household 534<br>His salary: $ 63,400<br>Her salary: $ 76,200","Household 535<br>His salary: $ 96,200<br>Her salary: $ 92,100","Household 536<br>His salary: $ 67,800<br>Her salary: $ 49,500","Household 537<br>His salary: $ 48,200<br>Her salary: $ 39,800","Household 538<br>His salary: $ 36,500<br>Her salary: $ 73,000","Household 539<br>His salary: $ 32,000<br>Her salary: $ 55,200","Household 540<br>His salary: $ 55,900<br>Her salary: $ 46,400","Household 541<br>His salary: $ 51,500<br>Her salary: $ 64,900","Household 542<br>His salary: $ 62,200<br>Her salary: $ 49,900","Household 543<br>His salary: $ 84,200<br>Her salary: $ 65,700","Household 544<br>His salary: $ 55,400<br>Her salary: $ 51,600","Household 545<br>His salary: $ 78,000<br>Her salary: $ 44,600","Household 546<br>His salary: $102,100<br>Her salary: $ 65,900","Household 547<br>His salary: $ 35,900<br>Her salary: $ 55,200","Household 548<br>His salary: $ 50,800<br>Her salary: $ 36,100","Household 549<br>His salary: $ 43,200<br>Her salary: $ 33,900","Household 550<br>His salary: $ 57,100<br>Her salary: $ 57,300","Household 551<br>His salary: $ 25,400<br>Her salary: $ 46,000","Household 552<br>His salary: $ 69,000<br>Her salary: $ 87,500","Household 553<br>His salary: $ 45,100<br>Her salary: $ 63,400","Household 554<br>His salary: $ 60,300<br>Her salary: $ 54,800","Household 555<br>His salary: $ 73,300<br>Her salary: $ 30,200","Household 556<br>His salary: $ 38,700<br>Her salary: $ 57,500","Household 557<br>His salary: $ 71,900<br>Her salary: $ 48,200","Household 558<br>His salary: $ 40,300<br>Her salary: $ 61,200","Household 559<br>His salary: $ 25,500<br>Her salary: $ 25,500","Household 560<br>His salary: $ 28,700<br>Her salary: $ 21,700","Household 561<br>His salary: $ 62,100<br>Her salary: $ 43,200","Household 562<br>His salary: $ 72,000<br>Her salary: $ 53,400","Household 563<br>His salary: $ 45,700<br>Her salary: $ 29,100","Household 564<br>His salary: $ 53,400<br>Her salary: $ 45,300","Household 565<br>His salary: $ 55,200<br>Her salary: $ 47,100","Household 566<br>His salary: $ 41,200<br>Her salary: $ 33,300","Household 567<br>His salary: $ 29,800<br>Her salary: $ 34,400","Household 568<br>His salary: $ 91,900<br>Her salary: $101,800","Household 569<br>His salary: $ 64,200<br>Her salary: $ 50,500","Household 570<br>His salary: $ 58,200<br>Her salary: $ 41,400","Household 571<br>His salary: $ 57,800<br>Her salary: $ 52,700","Household 572<br>His salary: $ 32,600<br>Her salary: $ 56,300","Household 573<br>His salary: $ 69,400<br>Her salary: $ 80,600","Household 574<br>His salary: $ 44,200<br>Her salary: $ 21,600","Household 575<br>His salary: $ 78,500<br>Her salary: $ 70,100","Household 576<br>His salary: $ 57,900<br>Her salary: $ 46,600","Household 577<br>His salary: $ 32,600<br>Her salary: $ 57,300","Household 578<br>His salary: $ 26,600<br>Her salary: $ 36,600","Household 579<br>His salary: $ 22,600<br>Her salary: $ 22,300","Household 580<br>His salary: $ 90,800<br>Her salary: $ 59,500","Household 581<br>His salary: $ 86,000<br>Her salary: $ 76,000","Household 582<br>His salary: $ 57,200<br>Her salary: $ 41,500","Household 583<br>His salary: $ 61,600<br>Her salary: $ 66,300","Household 584<br>His salary: $ 71,000<br>Her salary: $ 47,000","Household 585<br>His salary: $ 79,900<br>Her salary: $ 64,100","Household 586<br>His salary: $ 44,300<br>Her salary: $ 39,800","Household 587<br>His salary: $ 86,700<br>Her salary: $ 65,700","Household 588<br>His salary: $ 49,100<br>Her salary: $ 70,300","Household 589<br>His salary: $ 46,400<br>Her salary: $ 39,400","Household 590<br>His salary: $ 68,000<br>Her salary: $ 56,700","Household 591<br>His salary: $ 54,300<br>Her salary: $ 55,500","Household 592<br>His salary: $ 31,200<br>Her salary: $ 22,800","Household 593<br>His salary: $ 15,700<br>Her salary: $ 20,200","Household 594<br>His salary: $ 88,400<br>Her salary: $ 55,100","Household 595<br>His salary: $ 58,900<br>Her salary: $ 57,600","Household 596<br>His salary: $ 45,500<br>Her salary: $ 56,000","Household 597<br>His salary: $ 55,200<br>Her salary: $ 72,600","Household 598<br>His salary: $ 59,200<br>Her salary: $ 24,200","Household 599<br>His salary: $ 74,500<br>Her salary: $ 79,500","Household 600<br>His salary: $ 70,200<br>Her salary: $ 86,100","Household 601<br>His salary: $ 82,900<br>Her salary: $ 45,200","Household 602<br>His salary: $ 55,400<br>Her salary: $ 63,500","Household 603<br>His salary: $ 55,400<br>Her salary: $ 45,900","Household 604<br>His salary: $ 75,400<br>Her salary: $ 55,600","Household 605<br>His salary: $ 47,800<br>Her salary: $ 55,300","Household 606<br>His salary: $ 27,900<br>Her salary: $ 30,500","Household 607<br>His salary: $107,800<br>Her salary: $118,900","Household 608<br>His salary: $120,200<br>Her salary: $ 66,800","Household 609<br>His salary: $ 44,000<br>Her salary: $ 62,000","Household 610<br>His salary: $ 63,600<br>Her salary: $ 65,000","Household 611<br>His salary: $ 61,700<br>Her salary: $ 69,300","Household 612<br>His salary: $ 33,300<br>Her salary: $ 36,100","Household 613<br>His salary: $ 57,100<br>Her salary: $ 62,500","Household 614<br>His salary: $ 27,100<br>Her salary: $ 41,500","Household 615<br>His salary: $ 31,700<br>Her salary: $ 37,300","Household 616<br>His salary: $102,800<br>Her salary: $ 38,400","Household 617<br>His salary: $ 78,700<br>Her salary: $ 46,100","Household 618<br>His salary: $ 73,500<br>Her salary: $ 89,300","Household 619<br>His salary: $ 43,200<br>Her salary: $ 36,300","Household 620<br>His salary: $104,700<br>Her salary: $ 37,900","Household 621<br>His salary: $ 65,400<br>Her salary: $ 46,000","Household 622<br>His salary: $118,600<br>Her salary: $ 84,900","Household 623<br>His salary: $ 98,400<br>Her salary: $ 89,500","Household 624<br>His salary: $ 47,700<br>Her salary: $ 57,600","Household 625<br>His salary: $ 84,700<br>Her salary: $ 39,300","Household 626<br>His salary: $ 47,600<br>Her salary: $ 73,300","Household 627<br>His salary: $ 58,000<br>Her salary: $ 45,300","Household 628<br>His salary: $ 40,600<br>Her salary: $ 26,000","Household 629<br>His salary: $ 94,600<br>Her salary: $ 65,900","Household 630<br>His salary: $ 41,800<br>Her salary: $ 64,300","Household 631<br>His salary: $ 68,100<br>Her salary: $ 69,000","Household 632<br>His salary: $ 36,800<br>Her salary: $ 40,000","Household 633<br>His salary: $ 25,300<br>Her salary: $ 40,300","Household 634<br>His salary: $ 50,200<br>Her salary: $ 49,800","Household 635<br>His salary: $128,100<br>Her salary: $106,900","Household 636<br>His salary: $110,500<br>Her salary: $ 75,100","Household 637<br>His salary: $ 60,600<br>Her salary: $ 41,200","Household 638<br>His salary: $ 40,900<br>Her salary: $ 51,300","Household 639<br>His salary: $ 31,800<br>Her salary: $ 29,100","Household 640<br>His salary: $ 51,800<br>Her salary: $ 48,500","Household 641<br>His salary: $ 29,000<br>Her salary: $ 46,700","Household 642<br>His salary: $ 38,000<br>Her salary: $ 35,400","Household 643<br>His salary: $ 96,100<br>Her salary: $ 80,400","Household 644<br>His salary: $ 34,100<br>Her salary: $ 30,800","Household 645<br>His salary: $ 34,200<br>Her salary: $ 48,100","Household 646<br>His salary: $ 33,600<br>Her salary: $ 25,500","Household 647<br>His salary: $ 77,200<br>Her salary: $ 69,900","Household 648<br>His salary: $ 33,200<br>Her salary: $ 57,000","Household 649<br>His salary: $ 48,200<br>Her salary: $ 34,400","Household 650<br>His salary: $ 71,200<br>Her salary: $ 39,700","Household 651<br>His salary: $ 49,200<br>Her salary: $ 43,600","Household 652<br>His salary: $ 46,100<br>Her salary: $ 27,800","Household 653<br>His salary: $ 54,400<br>Her salary: $ 58,600","Household 654<br>His salary: $ 58,400<br>Her salary: $ 39,500","Household 655<br>His salary: $ 64,000<br>Her salary: $ 45,900","Household 656<br>His salary: $ 35,900<br>Her salary: $ 53,900","Household 657<br>His salary: $ 30,700<br>Her salary: $ 33,100","Household 658<br>His salary: $ 49,800<br>Her salary: $ 45,600","Household 659<br>His salary: $ 91,000<br>Her salary: $ 78,200","Household 660<br>His salary: $ 41,900<br>Her salary: $ 25,200","Household 661<br>His salary: $ 21,400<br>Her salary: $ 32,800","Household 662<br>His salary: $ 85,300<br>Her salary: $ 87,700","Household 663<br>His salary: $ 56,700<br>Her salary: $ 58,200","Household 664<br>His salary: $ 73,900<br>Her salary: $ 22,500","Household 665<br>His salary: $ 57,800<br>Her salary: $ 42,900","Household 666<br>His salary: $ 52,600<br>Her salary: $ 53,900","Household 667<br>His salary: $ 41,400<br>Her salary: $ 46,100","Household 668<br>His salary: $ 51,500<br>Her salary: $ 49,400","Household 669<br>His salary: $ 60,100<br>Her salary: $ 43,900","Household 670<br>His salary: $ 40,500<br>Her salary: $ 32,300","Household 671<br>His salary: $ 26,500<br>Her salary: $ 24,200","Household 672<br>His salary: $ 39,900<br>Her salary: $ 44,600","Household 673<br>His salary: $ 32,400<br>Her salary: $ 50,300","Household 674<br>His salary: $ 38,600<br>Her salary: $ 30,200","Household 675<br>His salary: $ 76,100<br>Her salary: $ 65,300","Household 676<br>His salary: $ 57,700<br>Her salary: $ 52,500","Household 677<br>His salary: $ 54,200<br>Her salary: $ 53,100","Household 678<br>His salary: $ 27,300<br>Her salary: $ 20,200","Household 679<br>His salary: $ 32,300<br>Her salary: $ 50,500","Household 680<br>His salary: $ 86,000<br>Her salary: $ 88,600","Household 681<br>His salary: $ 45,100<br>Her salary: $ 32,900","Household 682<br>His salary: $ 21,500<br>Her salary: $ 31,300","Household 683<br>His salary: $ 47,000<br>Her salary: $ 43,900","Household 684<br>His salary: $ 19,600<br>Her salary: $ 29,200","Household 685<br>His salary: $ 76,900<br>Her salary: $ 50,000","Household 686<br>His salary: $ 17,900<br>Her salary: $ 17,300","Household 687<br>His salary: $ 65,400<br>Her salary: $ 32,300","Household 688<br>His salary: $ 23,800<br>Her salary: $ 46,200","Household 689<br>His salary: $ 40,800<br>Her salary: $ 54,800","Household 690<br>His salary: $ 96,100<br>Her salary: $ 47,500","Household 691<br>His salary: $ 53,500<br>Her salary: $ 51,200","Household 692<br>His salary: $ 33,100<br>Her salary: $ 28,900","Household 693<br>His salary: $ 57,600<br>Her salary: $ 92,400","Household 694<br>His salary: $ 49,700<br>Her salary: $ 29,400","Household 695<br>His salary: $ 32,200<br>Her salary: $ 18,500","Household 696<br>His salary: $ 78,000<br>Her salary: $130,200","Household 697<br>His salary: $ 31,100<br>Her salary: $ 24,000","Household 698<br>His salary: $ 56,000<br>Her salary: $ 37,700","Household 699<br>His salary: $ 83,100<br>Her salary: $ 75,400","Household 700<br>His salary: $ 26,700<br>Her salary: $ 28,500","Household 701<br>His salary: $ 41,800<br>Her salary: $ 82,200","Household 702<br>His salary: $ 45,500<br>Her salary: $ 70,400","Household 703<br>His salary: $ 52,700<br>Her salary: $ 58,800","Household 704<br>His salary: $ 37,000<br>Her salary: $ 20,700","Household 705<br>His salary: $127,300<br>Her salary: $ 72,500","Household 706<br>His salary: $ 77,700<br>Her salary: $ 59,500","Household 707<br>His salary: $ 62,200<br>Her salary: $ 49,500","Household 708<br>His salary: $ 89,000<br>Her salary: $109,300","Household 709<br>His salary: $ 35,000<br>Her salary: $ 33,800","Household 710<br>His salary: $ 54,400<br>Her salary: $ 38,100","Household 711<br>His salary: $ 48,200<br>Her salary: $ 58,400","Household 712<br>His salary: $ 65,000<br>Her salary: $ 41,700","Household 713<br>His salary: $ 33,800<br>Her salary: $ 41,400","Household 714<br>His salary: $ 45,600<br>Her salary: $ 39,200","Household 715<br>His salary: $ 69,500<br>Her salary: $ 52,900","Household 716<br>His salary: $ 47,400<br>Her salary: $ 65,100","Household 717<br>His salary: $ 43,800<br>Her salary: $ 23,900","Household 718<br>His salary: $ 50,500<br>Her salary: $ 38,200","Household 719<br>His salary: $ 46,500<br>Her salary: $ 51,900","Household 720<br>His salary: $ 72,900<br>Her salary: $ 45,900","Household 721<br>His salary: $ 35,100<br>Her salary: $ 66,300","Household 722<br>His salary: $ 55,700<br>Her salary: $ 64,300","Household 723<br>His salary: $ 50,900<br>Her salary: $ 50,600","Household 724<br>His salary: $ 55,500<br>Her salary: $ 41,900","Household 725<br>His salary: $ 88,200<br>Her salary: $ 77,000","Household 726<br>His salary: $147,600<br>Her salary: $ 73,600","Household 727<br>His salary: $ 26,100<br>Her salary: $ 33,400","Household 728<br>His salary: $ 80,100<br>Her salary: $ 55,900","Household 729<br>His salary: $ 97,500<br>Her salary: $ 92,000","Household 730<br>His salary: $ 62,200<br>Her salary: $ 61,600","Household 731<br>His salary: $ 28,500<br>Her salary: $ 35,400","Household 732<br>His salary: $ 36,700<br>Her salary: $ 37,000","Household 733<br>His salary: $ 55,700<br>Her salary: $ 20,200","Household 734<br>His salary: $ 61,800<br>Her salary: $ 49,300","Household 735<br>His salary: $ 40,100<br>Her salary: $ 55,200","Household 736<br>His salary: $ 46,300<br>Her salary: $ 46,000","Household 737<br>His salary: $ 49,000<br>Her salary: $ 75,000","Household 738<br>His salary: $ 94,100<br>Her salary: $ 85,500","Household 739<br>His salary: $ 44,800<br>Her salary: $ 76,000","Household 740<br>His salary: $ 76,300<br>Her salary: $ 52,200","Household 741<br>His salary: $ 66,700<br>Her salary: $ 50,500","Household 742<br>His salary: $ 31,800<br>Her salary: $ 29,100","Household 743<br>His salary: $ 55,800<br>Her salary: $ 48,200","Household 744<br>His salary: $ 24,400<br>Her salary: $ 27,400","Household 745<br>His salary: $ 44,400<br>Her salary: $ 52,700","Household 746<br>His salary: $ 51,700<br>Her salary: $ 43,300","Household 747<br>His salary: $ 71,200<br>Her salary: $ 45,300","Household 748<br>His salary: $ 23,400<br>Her salary: $ 28,100","Household 749<br>His salary: $ 83,000<br>Her salary: $ 46,900","Household 750<br>His salary: $ 54,700<br>Her salary: $ 50,400","Household 751<br>His salary: $ 67,100<br>Her salary: $ 84,700","Household 752<br>His salary: $ 28,900<br>Her salary: $ 40,300","Household 753<br>His salary: $ 55,800<br>Her salary: $ 40,100","Household 754<br>His salary: $ 31,100<br>Her salary: $ 31,000","Household 755<br>His salary: $ 75,400<br>Her salary: $ 49,100","Household 756<br>His salary: $ 63,700<br>Her salary: $ 25,600","Household 757<br>His salary: $ 62,100<br>Her salary: $ 41,900","Household 758<br>His salary: $ 63,000<br>Her salary: $ 57,900","Household 759<br>His salary: $ 53,400<br>Her salary: $ 64,200","Household 760<br>His salary: $ 33,700<br>Her salary: $ 33,200","Household 761<br>His salary: $ 42,400<br>Her salary: $ 71,700","Household 762<br>His salary: $ 57,200<br>Her salary: $ 76,400","Household 763<br>His salary: $ 45,100<br>Her salary: $ 53,900","Household 764<br>His salary: $ 37,700<br>Her salary: $ 42,800","Household 765<br>His salary: $ 39,100<br>Her salary: $ 60,200","Household 766<br>His salary: $106,200<br>Her salary: $ 69,800","Household 767<br>His salary: $ 64,300<br>Her salary: $ 62,300","Household 768<br>His salary: $ 66,500<br>Her salary: $ 37,700","Household 769<br>His salary: $ 82,700<br>Her salary: $ 71,600","Household 770<br>His salary: $ 37,000<br>Her salary: $ 54,000","Household 771<br>His salary: $ 55,800<br>Her salary: $ 52,900","Household 772<br>His salary: $ 61,500<br>Her salary: $ 80,000","Household 773<br>His salary: $ 99,000<br>Her salary: $110,100","Household 774<br>His salary: $ 56,600<br>Her salary: $ 85,900","Household 775<br>His salary: $ 78,500<br>Her salary: $ 86,800","Household 776<br>His salary: $ 68,200<br>Her salary: $ 45,100","Household 777<br>His salary: $ 30,600<br>Her salary: $ 61,700","Household 778<br>His salary: $ 48,800<br>Her salary: $ 28,900","Household 779<br>His salary: $ 62,500<br>Her salary: $ 51,200","Household 780<br>His salary: $ 53,300<br>Her salary: $ 54,000","Household 781<br>His salary: $ 44,700<br>Her salary: $ 41,600","Household 782<br>His salary: $ 46,600<br>Her salary: $ 45,200","Household 783<br>His salary: $ 59,700<br>Her salary: $ 38,400","Household 784<br>His salary: $ 29,200<br>Her salary: $ 28,100","Household 785<br>His salary: $158,300<br>Her salary: $ 59,800","Household 786<br>His salary: $ 63,400<br>Her salary: $ 42,300","Household 787<br>His salary: $ 20,900<br>Her salary: $ 23,800","Household 788<br>His salary: $ 35,200<br>Her salary: $ 45,000","Household 789<br>His salary: $ 28,000<br>Her salary: $ 28,700","Household 790<br>His salary: $ 32,000<br>Her salary: $ 16,100","Household 791<br>His salary: $ 41,700<br>Her salary: $ 37,500","Household 792<br>His salary: $ 27,200<br>Her salary: $ 30,400","Household 793<br>His salary: $ 88,700<br>Her salary: $ 63,600","Household 794<br>His salary: $ 95,400<br>Her salary: $ 70,600","Household 795<br>His salary: $ 58,100<br>Her salary: $ 37,300","Household 796<br>His salary: $ 22,700<br>Her salary: $ 31,700","Household 797<br>His salary: $ 99,500<br>Her salary: $ 48,100","Household 798<br>His salary: $ 62,200<br>Her salary: $ 37,300","Household 799<br>His salary: $ 37,400<br>Her salary: $ 35,400","Household 800<br>His salary: $ 78,100<br>Her salary: $ 64,900","Household 801<br>His salary: $ 66,300<br>Her salary: $ 95,500","Household 802<br>His salary: $ 78,800<br>Her salary: $ 50,800","Household 803<br>His salary: $ 50,000<br>Her salary: $ 60,300","Household 804<br>His salary: $ 88,800<br>Her salary: $ 48,700","Household 805<br>His salary: $ 49,300<br>Her salary: $100,900","Household 806<br>His salary: $ 38,700<br>Her salary: $ 58,300","Household 807<br>His salary: $ 46,700<br>Her salary: $ 44,700","Household 808<br>His salary: $ 46,100<br>Her salary: $ 37,800","Household 809<br>His salary: $ 99,800<br>Her salary: $ 73,100","Household 810<br>His salary: $ 70,600<br>Her salary: $ 55,700","Household 811<br>His salary: $ 41,700<br>Her salary: $ 45,000","Household 812<br>His salary: $ 37,200<br>Her salary: $ 30,100","Household 813<br>His salary: $ 58,700<br>Her salary: $ 49,700","Household 814<br>His salary: $ 77,200<br>Her salary: $ 70,600","Household 815<br>His salary: $110,800<br>Her salary: $ 67,400","Household 816<br>His salary: $ 28,600<br>Her salary: $ 32,300","Household 817<br>His salary: $ 42,700<br>Her salary: $100,400","Household 818<br>His salary: $ 66,800<br>Her salary: $ 57,300","Household 819<br>His salary: $ 31,700<br>Her salary: $ 48,000","Household 820<br>His salary: $ 39,900<br>Her salary: $ 27,700","Household 821<br>His salary: $ 58,800<br>Her salary: $ 70,200","Household 822<br>His salary: $ 57,700<br>Her salary: $ 62,700","Household 823<br>His salary: $ 33,700<br>Her salary: $ 31,200","Household 824<br>His salary: $117,600<br>Her salary: $ 97,800","Household 825<br>His salary: $ 36,100<br>Her salary: $ 28,600","Household 826<br>His salary: $ 61,800<br>Her salary: $ 52,000","Household 827<br>His salary: $ 52,400<br>Her salary: $ 54,900","Household 828<br>His salary: $ 37,900<br>Her salary: $ 33,400","Household 829<br>His salary: $ 64,000<br>Her salary: $ 33,900","Household 830<br>His salary: $ 30,100<br>Her salary: $ 25,400","Household 831<br>His salary: $ 37,800<br>Her salary: $ 41,500","Household 832<br>His salary: $101,600<br>Her salary: $ 68,100","Household 833<br>His salary: $ 38,100<br>Her salary: $ 40,600","Household 834<br>His salary: $ 26,800<br>Her salary: $ 45,300","Household 835<br>His salary: $ 43,700<br>Her salary: $ 35,200","Household 836<br>His salary: $ 31,200<br>Her salary: $ 44,500","Household 837<br>His salary: $ 65,500<br>Her salary: $ 40,400","Household 838<br>His salary: $ 33,300<br>Her salary: $ 50,700","Household 839<br>His salary: $ 60,300<br>Her salary: $ 61,200","Household 840<br>His salary: $ 51,100<br>Her salary: $ 40,500","Household 841<br>His salary: $ 91,500<br>Her salary: $ 60,700","Household 842<br>His salary: $ 45,600<br>Her salary: $ 35,100","Household 843<br>His salary: $ 76,800<br>Her salary: $ 43,600","Household 844<br>His salary: $ 48,100<br>Her salary: $ 30,200","Household 845<br>His salary: $105,800<br>Her salary: $124,100","Household 846<br>His salary: $ 31,400<br>Her salary: $ 26,500","Household 847<br>His salary: $ 71,600<br>Her salary: $ 41,100","Household 848<br>His salary: $ 71,200<br>Her salary: $ 37,900","Household 849<br>His salary: $ 63,700<br>Her salary: $ 32,600","Household 850<br>His salary: $ 58,400<br>Her salary: $ 33,200","Household 851<br>His salary: $ 53,400<br>Her salary: $112,000","Household 852<br>His salary: $ 67,100<br>Her salary: $ 53,300","Household 853<br>His salary: $ 33,900<br>Her salary: $ 84,400","Household 854<br>His salary: $ 54,800<br>Her salary: $ 74,500","Household 855<br>His salary: $ 31,700<br>Her salary: $ 33,300","Household 856<br>His salary: $ 36,500<br>Her salary: $ 33,700","Household 857<br>His salary: $ 65,300<br>Her salary: $ 70,900","Household 858<br>His salary: $152,700<br>Her salary: $ 73,200","Household 859<br>His salary: $ 67,000<br>Her salary: $ 49,100","Household 860<br>His salary: $ 27,900<br>Her salary: $ 33,600","Household 861<br>His salary: $ 51,600<br>Her salary: $ 42,500","Household 862<br>His salary: $ 53,400<br>Her salary: $ 46,400","Household 863<br>His salary: $ 82,700<br>Her salary: $ 66,100","Household 864<br>His salary: $ 39,900<br>Her salary: $ 32,400","Household 865<br>His salary: $ 48,100<br>Her salary: $ 70,100","Household 866<br>His salary: $ 45,300<br>Her salary: $ 37,200","Household 867<br>His salary: $ 26,600<br>Her salary: $ 18,300","Household 868<br>His salary: $ 65,500<br>Her salary: $ 54,900","Household 869<br>His salary: $ 56,300<br>Her salary: $ 64,600","Household 870<br>His salary: $ 63,400<br>Her salary: $ 67,100","Household 871<br>His salary: $ 48,500<br>Her salary: $ 41,000","Household 872<br>His salary: $ 85,100<br>Her salary: $ 69,900","Household 873<br>His salary: $ 44,500<br>Her salary: $ 36,600","Household 874<br>His salary: $ 30,100<br>Her salary: $ 20,200","Household 875<br>His salary: $ 47,700<br>Her salary: $ 34,500","Household 876<br>His salary: $ 31,600<br>Her salary: $ 23,400","Household 877<br>His salary: $ 47,200<br>Her salary: $ 35,300","Household 878<br>His salary: $114,500<br>Her salary: $117,500","Household 879<br>His salary: $ 68,000<br>Her salary: $ 41,900","Household 880<br>His salary: $ 81,300<br>Her salary: $ 76,400","Household 881<br>His salary: $ 52,300<br>Her salary: $ 53,700","Household 882<br>His salary: $ 36,000<br>Her salary: $ 44,900","Household 883<br>His salary: $ 22,200<br>Her salary: $ 30,800","Household 884<br>His salary: $ 46,900<br>Her salary: $ 31,200","Household 885<br>His salary: $ 89,500<br>Her salary: $ 48,700","Household 886<br>His salary: $ 41,500<br>Her salary: $ 47,100","Household 887<br>His salary: $138,900<br>Her salary: $ 76,200","Household 888<br>His salary: $ 41,800<br>Her salary: $ 33,100","Household 889<br>His salary: $ 48,900<br>Her salary: $ 57,600","Household 890<br>His salary: $ 65,300<br>Her salary: $ 50,800","Household 891<br>His salary: $ 27,600<br>Her salary: $ 25,800","Household 892<br>His salary: $121,000<br>Her salary: $ 94,700","Household 893<br>His salary: $ 52,500<br>Her salary: $ 61,300","Household 894<br>His salary: $ 68,700<br>Her salary: $ 43,000","Household 895<br>His salary: $ 41,800<br>Her salary: $ 59,200","Household 896<br>His salary: $ 58,300<br>Her salary: $ 47,300","Household 897<br>His salary: $ 33,600<br>Her salary: $ 35,800","Household 898<br>His salary: $ 73,400<br>Her salary: $ 97,300","Household 899<br>His salary: $ 51,800<br>Her salary: $ 53,400","Household 900<br>His salary: $ 32,900<br>Her salary: $ 80,800","Household 901<br>His salary: $ 83,900<br>Her salary: $ 83,200","Household 902<br>His salary: $ 67,200<br>Her salary: $ 98,900","Household 903<br>His salary: $ 53,100<br>Her salary: $ 40,200","Household 904<br>His salary: $ 25,000<br>Her salary: $ 33,200","Household 905<br>His salary: $ 79,900<br>Her salary: $ 45,400","Household 906<br>His salary: $ 36,400<br>Her salary: $ 26,100","Household 907<br>His salary: $135,200<br>Her salary: $108,500","Household 908<br>His salary: $ 29,400<br>Her salary: $ 62,500","Household 909<br>His salary: $ 76,300<br>Her salary: $ 77,200","Household 910<br>His salary: $ 55,000<br>Her salary: $ 65,000","Household 911<br>His salary: $ 53,200<br>Her salary: $ 49,700","Household 912<br>His salary: $ 57,800<br>Her salary: $ 46,900","Household 913<br>His salary: $ 38,100<br>Her salary: $ 55,500","Household 914<br>His salary: $ 34,600<br>Her salary: $ 32,300","Household 915<br>His salary: $154,500<br>Her salary: $ 55,900","Household 916<br>His salary: $ 68,600<br>Her salary: $ 60,300","Household 917<br>His salary: $104,900<br>Her salary: $ 62,600","Household 918<br>His salary: $ 46,300<br>Her salary: $ 43,300","Household 919<br>His salary: $ 85,200<br>Her salary: $ 32,800","Household 920<br>His salary: $ 83,400<br>Her salary: $ 74,400","Household 921<br>His salary: $ 28,300<br>Her salary: $ 19,600","Household 922<br>His salary: $ 37,800<br>Her salary: $ 34,400","Household 923<br>His salary: $ 35,000<br>Her salary: $ 28,900","Household 924<br>His salary: $ 43,100<br>Her salary: $ 56,500","Household 925<br>His salary: $ 38,700<br>Her salary: $ 40,100","Household 926<br>His salary: $ 41,000<br>Her salary: $ 44,400","Household 927<br>His salary: $ 58,400<br>Her salary: $ 55,800","Household 928<br>His salary: $ 28,500<br>Her salary: $ 35,900","Household 929<br>His salary: $ 68,100<br>Her salary: $ 64,700","Household 930<br>His salary: $ 73,100<br>Her salary: $ 44,300","Household 931<br>His salary: $ 53,400<br>Her salary: $ 24,000","Household 932<br>His salary: $ 36,500<br>Her salary: $ 41,600","Household 933<br>His salary: $ 33,000<br>Her salary: $ 38,900","Household 934<br>His salary: $ 57,700<br>Her salary: $ 50,700","Household 935<br>His salary: $ 45,800<br>Her salary: $ 76,700","Household 936<br>His salary: $ 91,400<br>Her salary: $ 73,400","Household 937<br>His salary: $ 45,200<br>Her salary: $ 48,100","Household 938<br>His salary: $ 33,100<br>Her salary: $ 43,900","Household 939<br>His salary: $ 53,600<br>Her salary: $ 67,600","Household 940<br>His salary: $ 35,400<br>Her salary: $ 40,800","Household 941<br>His salary: $ 37,000<br>Her salary: $ 46,200","Household 942<br>His salary: $ 36,500<br>Her salary: $ 45,000","Household 943<br>His salary: $ 54,800<br>Her salary: $ 82,500","Household 944<br>His salary: $ 30,000<br>Her salary: $ 56,400","Household 945<br>His salary: $ 39,600<br>Her salary: $ 21,900","Household 946<br>His salary: $ 52,300<br>Her salary: $ 67,100","Household 947<br>His salary: $ 34,300<br>Her salary: $ 39,700","Household 948<br>His salary: $ 42,500<br>Her salary: $ 65,600","Household 949<br>His salary: $ 77,400<br>Her salary: $133,300","Household 950<br>His salary: $ 42,600<br>Her salary: $ 63,600","Household 951<br>His salary: $ 72,800<br>Her salary: $ 66,900","Household 952<br>His salary: $ 27,300<br>Her salary: $ 44,200","Household 953<br>His salary: $ 42,700<br>Her salary: $ 42,300","Household 954<br>His salary: $ 61,700<br>Her salary: $ 78,100","Household 955<br>His salary: $ 43,100<br>Her salary: $ 25,700","Household 956<br>His salary: $ 49,200<br>Her salary: $ 48,300","Household 957<br>His salary: $ 53,500<br>Her salary: $ 28,300","Household 958<br>His salary: $ 22,100<br>Her salary: $ 24,900","Household 959<br>His salary: $ 32,800<br>Her salary: $ 38,000","Household 960<br>His salary: $ 25,400<br>Her salary: $ 42,100","Household 961<br>His salary: $ 78,400<br>Her salary: $ 61,700","Household 962<br>His salary: $ 89,900<br>Her salary: $ 61,800","Household 963<br>His salary: $ 48,200<br>Her salary: $ 41,100","Household 964<br>His salary: $ 63,700<br>Her salary: $ 55,300","Household 965<br>His salary: $ 44,200<br>Her salary: $ 65,700","Household 966<br>His salary: $ 27,200<br>Her salary: $ 27,000","Household 967<br>His salary: $ 42,600<br>Her salary: $ 50,600","Household 968<br>His salary: $ 50,900<br>Her salary: $ 56,800","Household 969<br>His salary: $ 74,500<br>Her salary: $ 75,600","Household 970<br>His salary: $ 30,600<br>Her salary: $ 25,500","Household 971<br>His salary: $ 47,700<br>Her salary: $ 56,100","Household 972<br>His salary: $ 26,900<br>Her salary: $ 27,400","Household 973<br>His salary: $ 25,000<br>Her salary: $ 50,300","Household 974<br>His salary: $ 61,800<br>Her salary: $ 46,700","Household 975<br>His salary: $ 53,100<br>Her salary: $ 72,600","Household 976<br>His salary: $114,600<br>Her salary: $ 68,900","Household 977<br>His salary: $ 64,700<br>Her salary: $ 48,600","Household 978<br>His salary: $ 36,400<br>Her salary: $ 56,200","Household 979<br>His salary: $ 28,500<br>Her salary: $ 53,400","Household 980<br>His salary: $ 45,300<br>Her salary: $ 56,000","Household 981<br>His salary: $ 60,600<br>Her salary: $ 59,200","Household 982<br>His salary: $106,300<br>Her salary: $ 56,500","Household 983<br>His salary: $ 77,500<br>Her salary: $ 73,900","Household 984<br>His salary: $ 69,600<br>Her salary: $ 63,500","Household 985<br>His salary: $ 33,300<br>Her salary: $ 45,700","Household 986<br>His salary: $ 85,500<br>Her salary: $ 51,900","Household 987<br>His salary: $ 46,100<br>Her salary: $ 43,000","Household 988<br>His salary: $ 80,900<br>Her salary: $ 69,800","Household 989<br>His salary: $ 27,900<br>Her salary: $ 36,700","Household 990<br>His salary: $ 53,300<br>Her salary: $ 80,800","Household 991<br>His salary: $ 43,300<br>Her salary: $ 57,600","Household 992<br>His salary: $159,200<br>Her salary: $ 87,600","Household 993<br>His salary: $ 34,200<br>Her salary: $ 26,600","Household 994<br>His salary: $106,100<br>Her salary: $ 51,700","Household 995<br>His salary: $ 30,800<br>Her salary: $ 73,500","Household 996<br>His salary: $ 66,200<br>Her salary: $ 72,000","Household 997<br>His salary: $ 40,400<br>Her salary: $ 44,300","Household 998<br>His salary: $ 44,600<br>Her salary: $ 41,400","Household 999<br>His salary: $ 34,900<br>Her salary: $ 54,500","Household 1000<br>His salary: $ 73,400<br>Her salary: $ 47,900"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[62100,61600,43100,42000,55000,79300,71900,84700,68200,27700,67800,127300,45600,88200,63400,46100,57200,43200,23000,95800,22600,69600,67200,40200,44200,31800,89900,33300,55200,82900,39800,51300,66200,36600,54800,117300,66800,72700,62100,35100,64700,135200,70200,80100,89500,77200,76800,71200,49200,158300,97500,96100,88400,50900,35000,99500,51700,27600,44800,91400,61300,98100,28500,104900,46600,40300,152700,57000,57700,90800,57700,28600,83700,44300,45700,22700,103200,63700,94300,85500,49900,35600,38700,46100,65300,28300,36500,88400,39700,29900,31700,44500,28600,83400,48200,55800,72800,41500,16100,50300],"y":[85400,66300,25700,42500,62500,49900,48200,100300,38800,27700,46900,72500,39200,77000,76200,37800,76400,33900,55700,127300,22300,63500,57000,43400,65700,27700,61800,50700,53200,45200,43000,74700,81400,47700,82500,77600,84000,66400,43200,66300,54900,108500,72900,67700,43900,70600,43600,37900,56200,59800,92000,47500,55100,56800,36700,48100,43300,25800,56100,73400,30200,80100,35400,62600,45200,36100,73200,56800,52500,59500,44800,32300,53000,38900,49300,39400,64600,25600,64000,51900,39700,48900,58300,27800,50800,25100,50400,68600,40800,20400,48000,36600,29800,74400,50200,48200,66900,36800,17500,57000],"type":"scatter","mode":"markers","name":"Random sample (n = 100)","marker":{"color":"#1479D7","size":8,"opacity":0.81999999999999995,"line":{"color":"white","width":0.5}},"text":["Household 479<br>His salary: $ 62,100<br>Her salary: $ 85,400","Household 583<br>His salary: $ 61,600<br>Her salary: $ 66,300","Household 955<br>His salary: $ 43,100<br>Her salary: $ 25,700","Household 165<br>His salary: $ 42,000<br>Her salary: $ 42,500","Household 178<br>His salary: $ 55,000<br>Her salary: $ 62,500","Household 261<br>His salary: $ 79,300<br>Her salary: $ 49,900","Household 557<br>His salary: $ 71,900<br>Her salary: $ 48,200","Household 266<br>His salary: $ 84,700<br>Her salary: $100,300","Household 300<br>His salary: $ 68,200<br>Her salary: $ 38,800","Household 495<br>His salary: $ 27,700<br>Her salary: $ 27,700","Household 151<br>His salary: $ 67,800<br>Her salary: $ 46,900","Household 705<br>His salary: $127,300<br>Her salary: $ 72,500","Household 714<br>His salary: $ 45,600<br>Her salary: $ 39,200","Household 725<br>His salary: $ 88,200<br>Her salary: $ 77,000","Household 534<br>His salary: $ 63,400<br>Her salary: $ 76,200","Household 808<br>His salary: $ 46,100<br>Her salary: $ 37,800","Household 762<br>His salary: $ 57,200<br>Her salary: $ 76,400","Household 549<br>His salary: $ 43,200<br>Her salary: $ 33,900","Household 260<br>His salary: $ 23,000<br>Her salary: $ 55,700","Household 480<br>His salary: $ 95,800<br>Her salary: $127,300","Household 579<br>His salary: $ 22,600<br>Her salary: $ 22,300","Household 984<br>His salary: $ 69,600<br>Her salary: $ 63,500","Household 358<br>His salary: $ 67,200<br>Her salary: $ 57,000","Household 421<br>His salary: $ 40,200<br>Her salary: $ 43,400","Household 965<br>His salary: $ 44,200<br>Her salary: $ 65,700","Household 412<br>His salary: $ 31,800<br>Her salary: $ 27,700","Household 962<br>His salary: $ 89,900<br>Her salary: $ 61,800","Household 838<br>His salary: $ 33,300<br>Her salary: $ 50,700","Household 305<br>His salary: $ 55,200<br>Her salary: $ 53,200","Household 601<br>His salary: $ 82,900<br>Her salary: $ 45,200","Household 251<br>His salary: $ 39,800<br>Her salary: $ 43,000","Household 155<br>His salary: $ 51,300<br>Her salary: $ 74,700","Household 40<br>His salary: $ 66,200<br>Her salary: $ 81,400","Household 506<br>His salary: $ 36,600<br>Her salary: $ 47,700","Household 943<br>His salary: $ 54,800<br>Her salary: $ 82,500","Household 334<br>His salary: $117,300<br>Her salary: $ 77,600","Household 254<br>His salary: $ 66,800<br>Her salary: $ 84,000","Household 451<br>His salary: $ 72,700<br>Her salary: $ 66,400","Household 561<br>His salary: $ 62,100<br>Her salary: $ 43,200","Household 721<br>His salary: $ 35,100<br>Her salary: $ 66,300","Household 10<br>His salary: $ 64,700<br>Her salary: $ 54,900","Household 907<br>His salary: $135,200<br>Her salary: $108,500","Household 471<br>His salary: $ 70,200<br>Her salary: $ 72,900","Household 218<br>His salary: $ 80,100<br>Her salary: $ 67,700","Household 135<br>His salary: $ 89,500<br>Her salary: $ 43,900","Household 814<br>His salary: $ 77,200<br>Her salary: $ 70,600","Household 843<br>His salary: $ 76,800<br>Her salary: $ 43,600","Household 848<br>His salary: $ 71,200<br>Her salary: $ 37,900","Household 188<br>His salary: $ 49,200<br>Her salary: $ 56,200","Household 785<br>His salary: $158,300<br>Her salary: $ 59,800","Household 729<br>His salary: $ 97,500<br>Her salary: $ 92,000","Household 690<br>His salary: $ 96,100<br>Her salary: $ 47,500","Household 594<br>His salary: $ 88,400<br>Her salary: $ 55,100","Household 968<br>His salary: $ 50,900<br>Her salary: $ 56,800","Household 378<br>His salary: $ 35,000<br>Her salary: $ 36,700","Household 797<br>His salary: $ 99,500<br>Her salary: $ 48,100","Household 746<br>His salary: $ 51,700<br>Her salary: $ 43,300","Household 891<br>His salary: $ 27,600<br>Her salary: $ 25,800","Household 277<br>His salary: $ 44,800<br>Her salary: $ 56,100","Household 936<br>His salary: $ 91,400<br>Her salary: $ 73,400","Household 489<br>His salary: $ 61,300<br>Her salary: $ 30,200","Household 355<br>His salary: $ 98,100<br>Her salary: $ 80,100","Household 731<br>His salary: $ 28,500<br>Her salary: $ 35,400","Household 917<br>His salary: $104,900<br>Her salary: $ 62,600","Household 782<br>His salary: $ 46,600<br>Her salary: $ 45,200","Household 324<br>His salary: $ 40,300<br>Her salary: $ 36,100","Household 858<br>His salary: $152,700<br>Her salary: $ 73,200","Household 16<br>His salary: $ 57,000<br>Her salary: $ 56,800","Household 676<br>His salary: $ 57,700<br>Her salary: $ 52,500","Household 580<br>His salary: $ 90,800<br>Her salary: $ 59,500","Household 319<br>His salary: $ 57,700<br>Her salary: $ 44,800","Household 816<br>His salary: $ 28,600<br>Her salary: $ 32,300","Household 409<br>His salary: $ 83,700<br>Her salary: $ 53,000","Household 136<br>His salary: $ 44,300<br>Her salary: $ 38,900","Household 202<br>His salary: $ 45,700<br>Her salary: $ 49,300","Household 94<br>His salary: $ 22,700<br>Her salary: $ 39,400","Household 244<br>His salary: $103,200<br>Her salary: $ 64,600","Household 756<br>His salary: $ 63,700<br>Her salary: $ 25,600","Household 82<br>His salary: $ 94,300<br>Her salary: $ 64,000","Household 986<br>His salary: $ 85,500<br>Her salary: $ 51,900","Household 230<br>His salary: $ 49,900<br>Her salary: $ 39,700","Household 391<br>His salary: $ 35,600<br>Her salary: $ 48,900","Household 806<br>His salary: $ 38,700<br>Her salary: $ 58,300","Household 652<br>His salary: $ 46,100<br>Her salary: $ 27,800","Household 890<br>His salary: $ 65,300<br>Her salary: $ 50,800","Household 71<br>His salary: $ 28,300<br>Her salary: $ 25,100","Household 97<br>His salary: $ 36,500<br>Her salary: $ 50,400","Household 477<br>His salary: $ 88,400<br>Her salary: $ 68,600","Household 38<br>His salary: $ 39,700<br>Her salary: $ 40,800","Household 179<br>His salary: $ 29,900<br>Her salary: $ 20,400","Household 819<br>His salary: $ 31,700<br>Her salary: $ 48,000","Household 873<br>His salary: $ 44,500<br>Her salary: $ 36,600","Household 181<br>His salary: $ 28,600<br>Her salary: $ 29,800","Household 920<br>His salary: $ 83,400<br>Her salary: $ 74,400","Household 125<br>His salary: $ 48,200<br>Her salary: $ 50,200","Household 743<br>His salary: $ 55,800<br>Her salary: $ 48,200","Household 951<br>His salary: $ 72,800<br>Her salary: $ 66,900","Household 381<br>His salary: $ 41,500<br>Her salary: $ 36,800","Household 96<br>His salary: $ 16,100<br>Her salary: $ 17,500","Household 44<br>His salary: $ 50,300<br>Her salary: $ 57,000"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="definition-sample" class="slide level2 scrollable">
+<h2>Definition: <em>Sample</em></h2>
+<ol type="1">
+<li>A small amount of a food or other commodity, especially one given to a prospective customer.</li>
+<li>A small part or quantity intended to show what the whole is like.</li>
+<li>A portion drawn from a population, the study of which is intended to lead to statistical estimates of the attributes of the whole population.</li>
+</ol>
+<div class="source-note">
+<p>Source: Oxford Languages</p>
+</div>
+</section>
+<section id="definition-population" class="slide level2 scrollable">
+<h2>Definition: <em>Population</em></h2>
+<ol type="1">
+<li>All the inhabitants of a particular town, area, or country.</li>
+<li>A finite or infinite collection of items under consideration.</li>
+</ol>
+<div class="source-note">
+<p>Source: Oxford Languages</p>
+</div>
+</section>
+<section id="definition-random" class="slide level2 scrollable">
+<h2>Definition: <em>Random</em></h2>
+<ol type="1">
+<li>Odd, unusual, or unexpected.</li>
+</ol>
+<div class="fragment">
+<ol start="2" type="1">
+<li>An unknown, unspecified, or odd person.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="3" type="1">
+<li>Lacking a definite plan, purpose, or pattern.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="4" type="1">
+<li>Governed by or involving equal chances for each item.</li>
+</ol>
+<div class="source-note">
+<p>Source: Oxford Languages</p>
+</div>
+</div>
+<div class="fragment">
+<div title="Textbook Connection" style="font-size: 0.7em; width: 30%;">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Textbook Connection</strong></p>
+</div>
+<div class="callout-content">
+<p>Triola, Section 1.3</p>
+</div>
+</div>
+</div>
+</div>
+
+
+</div>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="AS Color LogoLarge cropped.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
