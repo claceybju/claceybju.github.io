@@ -40,7 +40,7 @@ table tbody tr:nth-child(even) { background: #f7f7f7; }
 
 | Date | Day | Class Topic | Assignment |
 |:--:|:-:|:--------|:------|
-| Jan-13 | W | <span style="color:#000000">[Overview of Data Analysis/ Sampling Methods](Quarto-slide-deck.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
+| Jan-13 | W | <span style="color:#000000">[Overview of Data Analysis/ Sampling Methods](Overview-and-Sampling-Methods.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
 | Jan-15 | F | <span style="color:#000000">Software Overview</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
 | Jan-18 | M | <span style="color:#000000">Qualitative Descriptives/ Empirical Probabilities</span> | <span style="color:#000000"> </span> |
 | Jan-20 | W | <span style="color:#000000">Quantitative Descriptives/ Distribution Shape</span> | <span style="color:#000000"> </span> |

@@ -187,5 +187,10 @@ Source: Oxford Languages
 Triola, Section 1.3
 :::
 
+## What is statistics?
 
+![Textbook Definition](Stat-defn.png)
 
+## Decisions Based on Data
+
+![](building-decisions.png)
