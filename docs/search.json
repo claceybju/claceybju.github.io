@@ -309,5 +309,19 @@
     "title": "Ma 340",
     "section": "Decisions Based on Data",
     "text": "Decisions Based on Data"
+  },
+  {
+    "objectID": "Overview-and-Sampling-Methods.html#performing-a-statistical-analysis",
+    "href": "Overview-and-Sampling-Methods.html#performing-a-statistical-analysis",
+    "title": "Ma 340",
+    "section": "Performing a Statistical Analysis",
+    "text": "Performing a Statistical Analysis\nThe Process\n\nDefine research questions, variables and collect data.\nDescribe the sample. (Descriptive Stats)\nInfer from the sample. (Inferential Stats)\n\nEstimate population parameters.\nTest hypotheses.\n\nCreate a predictive regression model.\nGenerate and communicate possible solutions.\n\n\nThis is the 5 step process we will use all semester.\nUnit 1 is Step 2: Descriptive Statistics. Unit 2 is Step 3a: Parameter Estimation with Confidence Intervals. Unit 3 & 4 is Step 3b: Hypothesis Testing. Unit 5 is Step 4: Regression Modeling."
+  },
+  {
+    "objectID": "Overview-and-Sampling-Methods.html#success-in-this-course",
+    "href": "Overview-and-Sampling-Methods.html#success-in-this-course",
+    "title": "Ma 340",
+    "section": "Success in this Course",
+    "text": "Success in this Course\nLearning\n- Lectures\n- EXP Space\n- Study\n- Notes and How-to Manual\n\nAssessments\n- Quizzes & Homework\n- Tests & Final Exam\n- Project & Reflection\n\nQuizzes and homework are generally due at the end of the week (Saturday 11:59pm)."
   }
 ]

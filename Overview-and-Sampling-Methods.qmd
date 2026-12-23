@@ -282,3 +282,47 @@ Textbook Statistics definition:
 ## Decisions Based on Data
 
 ![](building-decisions.png)
+
+## Performing a Statistical Analysis
+
+**The Process**
+
+1. Define research questions, variables and collect data.
+2. Describe the sample. (Descriptive Stats)
+3. Infer from the sample. (Inferential Stats)
+    a) Estimate population parameters.
+    b) Test hypotheses.
+4. Create a predictive regression model.
+5. Generate and communicate possible solutions.
+
+::: {.notes}
+This is the 5 step process we will use all semester.  
+Unit 1 is Step 2: Descriptive Statistics.
+Unit 2 is Step 3a: Parameter Estimation with Confidence Intervals.
+Unit 3 & 4 is Step 3b: Hypothesis Testing.
+Unit 5 is Step 4: Regression Modeling.
+:::
+
+
+## Success in this Course
+
+**Learning**  
+- Lectures  
+- EXP Space  
+- Study  
+- Notes and How-to Manual  
+
+<br>
+
+**Assessments**  
+- Quizzes & Homework    
+- Tests  & Final Exam  
+- Project & Reflection  
+
+::: {.notes}
+
+Quizzes and homework are generally due at the end of the week (Saturday 11:59pm). 
+
+:::
+
+## First 
