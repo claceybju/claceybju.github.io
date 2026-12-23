@@ -325,4 +325,10 @@ Quizzes and homework are generally due at the end of the week (Saturday 11:59pm)
 
 :::
 
-## First 
+## First Week Overview
+
+- Syllabus & Course Overview (today)
+- Project Overview (tomorrow in lab)
+- Software Overview (Friday in class)
+
+Bring your computer to lab tomorrow and class on Friday. 
