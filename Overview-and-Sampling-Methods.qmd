@@ -331,4 +331,7 @@ Quizzes and homework are generally due at the end of the week (Saturday 11:59pm)
 - Project Overview (tomorrow in lab)
 - Software Overview (Friday in class)
 
-Bring your computer to lab tomorrow and class on Friday. 
+
+::: {.callout-important title="Tech Note" collapse="true" style="font-size: 1.1em; width: 100%;"}
+Bring your laptop to lab tomorrow and class on Friday. 
+:::

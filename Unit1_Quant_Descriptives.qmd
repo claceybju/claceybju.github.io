@@ -1,0 +1,295 @@
+---
+title: "Exploring Quantitative Variables"
+subtitle: "Ma 340 Applied Statistics"
+author: "Charles Lacey"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+
+execute:
+  echo: true       # show code by default
+  warning: false   # keep HTML tidy
+  message: false
+  
+editor_options: 
+  chunk_output_type: inline
+---
+
+```{r}
+#| include: false
+
+# Data Import
+df = read.csv("Greenville_SC_Weather.csv")
+```
+
+# Goals
+
+## Describing Quantitative (Numerical) Data
+
+-   Shape (modality, symmetry)\
+-   Center (mean, median, mode, mid-range)\
+-   Variability (standard deviation, IQR, min, max)\
+-   Position (z-scores, percentiles, quartiles)\
+-   Empirical Rule
+
+## Shape
+
+Build a histogram of the High Temperature with 25 bars. The base R function is hist() but you may use any histogram function/library.
+
+```{r}
+hist(df$HighTemp_F, breaks = 24)
+```
+
+### Modality
+
+Modality refers to the number of peaks ("modes") in a distribution of data. Does modality depend on the number of bars in the histogram?
+
+This is an example of a Bi-modal with warm and colder temperatures forming 2 peaks. 
+```{r}
+hist(df$AvgTemp_F)
+```
+### Symmetry vs Skewness  
+ Symmetry  
+ - A distribution is symmetric when its left and right sides are mirror images.  
+ - The mean, median, and mode are all located at the center (we'll calculate each later).   
+ 
+ Example:
+```{r}
+hist(rnorm(1000))
+```
+ 
+ 
+ 
+#### Skewness  
+ - Not Symmetric.  
+ - Skewness is a measures the asymmetry. 
+ 
+Skewed Right Example: 
+```{r}
+hist(df$Precipitation_in, breaks = 24)
+```
+Skewness is an idea and a numerical measure that describes the asymmetry.  
+- Skewness = 0 means perfectly symmetrical.   
+- Positive is skewed right and negative is skewed left.   
+```{r}
+# Load the moments package to use the Skewness function. 
+library(moments)
+skewness(df$Precipitation_in)
+```
+## Center 
+### Mean
+The sample mean is denoted with a $\bar{x}$
+```{r}
+mean(df$HighTemp_F)
+mean(df$Precipitation_in)
+```
+
+### Median
+```{r}
+median(df$HighTemp_F)
+```
+
+### Mode  
+Finding the "Mode" of a continuous variable makes no sense. Examining the Modality of the distribution through a histogram should give an approximation of the center. 
+```{r}
+mode(df$HighTemp_F)
+```
+
+## Variability  OR Measures of Spread 
+### Standard Deviation
+Average or typical distance from the mean. The sample standard deviation is denoted with an $s$. 
+```{r}
+sd(df$HighTemp_F)
+```
+
+### Interquartile Range (IQR)  
+Middle 50% of the data.   
+$$ IQR = Q_3-Q_1 $$
+```{r}
+IQR(df$HighTemp_F)
+```
+
+### Range Or Min and Max  
+```{r}
+min(df$HighTemp_F)
+max(df$HighTemp_F)
+range(df$HighTemp_F)
+
+```
+ 
+Range = Max - Min = `r max(df$HighTemp_F) - min(df$HighTemp_F)`
+
+## Position  
+Where does a specific value falls relative to the rest of the data?    
+### Z-score  
+How many standard deviations a value is from the mean?  
+$$ z = \frac{Deviation\ from\ the\ mean}{Standard\ deviation} = \frac{x - \bar{x}}{s}$$
+- Positive z-score → above mean  
+- Negative z-score → below mean  
+\n \n
+Find the Z-score for the High temperature on 1/1/25:
+```{r}
+(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)
+```
+
+Find the z-scores for the column of Hight Temeratures"
+```{r}
+(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)
+```
+There's a build in function for "scaling a variable":
+```{r}
+scaled_HighTemp = scale(df$HighTemp_F)
+scaled_HighTemp[1:5]
+```
+
+### Percentile & Quartiles  
+- The datapoint below which #% of obervations fall.  
+- The **Quartiles** are the 25th, 50th and 75th percentiles. 
+
+```{r}
+#this function find any percentile. 
+quantile(df$HighTemp_F, c(.1, .25, .5, .75, .9))
+```
+## Empirical Rule (68‑95‑99.7 Rule)  
+For bell‑shaped, uni-modal, symmetric distributions:
+
+- 68% of data fall within 1 standard deviation of the mean  
+- 95% fall within 2 standard deviations  
+- 99.7% fall within 3 standard deviations  
+
+
+```{r}
+#| echo = FALSE
+
+
+# Mostly AI Generated Code. Corrected by the professor. 
+library(plotly)
+
+# Standard normal curve
+x <- seq(-4, 4, length.out = 500)
+y <- dnorm(x)
+
+# Indices for each region
+i1 <- x >= -1 & x <= 1
+i2 <- x >= -2 & x <= 2
+i3 <- x >= -3 & x <= 3
+
+p <- plot_ly() %>%
+  # Curve
+  add_lines(x = x, y = y,
+            name = "Standard Normal", hoverinfo = "skip",
+            line = list(color = "#37474F", width = 2)) %>%
+  
+  # Shade ±1σ (68%)
+  add_polygons(
+    x = c(x[i1], rev(x[i1])),
+    y = c(y[i1], rep(0, sum(i1))),
+    fillcolor = "rgba(33,150,243,0.55)",
+    line = list(color = "transparent"),
+    name = "±1s (68%)",
+    visible = TRUE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±2σ (95%)
+  add_polygons(
+    x = c(x[i2], rev(x[i2])),
+    y = c(y[i2], rep(0, sum(i2))),
+    fillcolor = "rgba(33,150,243,0.35)",
+    line = list(color = "transparent"),
+    name = "±2s (95%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±3σ (99.7%)
+  add_polygons(
+    x = c(x[i3], rev(x[i3])),
+    y = c(y[i3], rep(0, sum(i3))),
+    fillcolor = "rgba(33,150,243,0.20)",
+    line = list(color = "transparent"),
+    name = "±3s (99.7%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  layout(
+    title = "Empirical Rule — Standard Normal",
+    xaxis = list(title = "Z-scores"),
+    yaxis = list(title = "Density"),
+    showlegend = FALSE,   # <-- hides the legend
+    sliders = list(
+      list(
+        active = 0,  # starts at ±1σ
+        currentvalue = list(prefix = "Shaded region: "),
+        pad = list(t = 30),
+        steps = list(
+          list(method = "update",
+               label = "±1s (68%)",
+               args  = list(list(visible = c(TRUE,  TRUE, FALSE, FALSE)),
+                            list(title   = "Empirical Rule — ±1s Shaded"))
+          ),
+          list(method = "update",
+               label = "±2s (95%)",
+               args  = list(list(visible = c(TRUE, FALSE,  TRUE, FALSE)),
+                            list(title   = "Empirical Rule — ±2s Shaded"))
+          ),
+          list(method = "update",
+               label = "±3s (99.7%)",
+               args  = list(list(visible = c(TRUE, FALSE, FALSE,  TRUE)),
+                            list(title   = "Empirical Rule — ±3s Shaded"))
+          ),
+          list(method = "update",
+               label = "All",
+               args  = list(list(visible = c(TRUE,  TRUE,  TRUE,  TRUE)),
+                            list(title   = "Empirical Rule — All Regions Shaded"))
+          ),
+          list(method = "update",
+               label = "None",
+               args  = list(list(visible = c(TRUE, FALSE, FALSE, FALSE)),
+                            list(title   = "Empirical Rule — No Shading"))
+          )
+        )
+      )
+    )
+  )
+
+p
+
+```
+
+
+# Grouping  
+Comparing Means for different groups.  
+```{r}
+# Base R 
+Compare_Means_Base = aggregate(HighTemp_F ~ Conditions, data = df, FUN = "mean")
+Compare_Means_Base
+```
+
+```{r}
+# Using Tidyverse
+library(tidyverse)
+Compare_Means_Tidy = df %>%
+  group_by(Conditions) %>%
+  summarise(mean_High_Temp = mean(HighTemp_F, na.rm = TRUE), Std_Dev = sd(HighTemp_F))
+Compare_Means_Tidy
+```
+
+```{r}
+# Plotly Graph
+p = plot_ly(x = Compare_Means_Base$Conditions, y = Compare_Means_Base$HighTemp_F)
+p
+```
+```{r}
+# Export .html file of Plotly.  
+library(htmlwidgets)
+htmlwidgets::saveWidget(as_widget(p), "index.html")
+```
+

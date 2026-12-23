@@ -1,0 +1,445 @@
+---
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    theme: simple
+    logo: AS Color LogoLarge cropped.png
+    css: styles.css
+    scrollable: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+#| label: setup
+import numpy as np
+import plotly.express as px
+```
+
+# Describing Data
+
+::: notes
+Even if you know what statistics is, and why you want to study it, you may still be wondering how you are going to get to the point where you can perform a statistical analysis. In this course, you will learn the process of statistical analysis. But before we talk about the process, let's talk about where all good statistics begins.
+:::
+
+## Levels of Measurement
+
+**Categorical Variables**
+
+- Levels
+  - Nominal
+  - Ordinal
+
+[Textbook Connection: Triola Section 1.2]{.textbook}
+
+## Describing Qualitative (Categorical) Data
+
+- Frequency
+- Proportion
+- Mode (typical)
+- Variability (coverage)
+
+[Textbook Connection: Triola Chapter 2 and Supplement]{.textbook}
+
+## Student's Home State
+
+```{python}
+#| label: fig-stc
+states = ["CA", "FL", "GA", "International", "NC", "SC", "VA"]
+counts = [1, 2, 5, 3, 10, 18, 2]
+
+fig = px.bar(x=states, y=counts,
+             labels={"x": "Home state", "y": "Number of students"},
+             title="Southern Technical College")
+fig.update_layout(height=450, title_x=0.5)
+fig.show()
+```
+
+**Figure 1:** Southern Technical College – results from a random sample of 41 students studying at STC during the spring semester of 2020.\*\*
+
+[\*\*Data is artificially developed for the point of illustration]{.smaller}
+
+## Student's Home State
+
+```{python}
+#| label: fig-su
+states = ["CA", "FL", "GA", "IA", "IL", "IN", "International", "KS", "MD", "MI",
+          "MN", "NC", "NY", "OH", "OR", "PA", "SC", "TX", "UT", "WI"]
+counts = [1, 1, 2, 1, 1, 2, 5, 1, 1, 3, 1, 1, 1, 1, 1, 5, 10, 1, 1, 1]
+
+fig = px.bar(x=states, y=counts,
+             labels={"x": "Home state", "y": "Number of students"},
+             title="Southern University")
+fig.update_layout(height=450, title_x=0.5)
+fig.show()
+```
+
+**Figure 2:** Southern University – results from a random sample of 41 students studying at SU during the spring semester of 2020.\*\*
+
+[\*\*Data is artificially developed for the point of illustration]{.smaller}
+
+## Levels of Measurement
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Categorical Variables**
+
+- Levels
+  - Nominal
+  - Ordinal
+
+[Warning!]{style="color: red;"} Coded Categorical Data
+:::
+
+::: {.column width="50%"}
+**Quantitative Variables**
+
+- Levels
+  - Interval
+  - Ratio
+:::
+
+::::
+
+[Textbook Connection: Triola Chapter 1.2]{.textbook}
+
+::: notes
+**Examples of Interval Level of Measurement (No True Zero)**
+
+- Temperature in Celsius (°C): 0°C does not mean "no temperature"; it's just a reference point.
+- Temperature in Fahrenheit (°F): 0°F does not indicate absence of heat.
+- Calendar years: Year 0 or 2020 does not mean "no time"; differences matter, not ratios.
+- IQ scores: An IQ of 0 does not mean no intelligence; scores only show relative differences.
+- Standardized test scores (e.g., SAT, GRE): Zero is arbitrary and does not represent absence of ability.
+- Altitude relative to sea level: Sea level (0 meters) is a reference point, not the absence of altitude.
+- Time on a clock (e.g., 0:00 hours): Zero is a starting reference, not absence of time.
+
+**Key Characteristics of Interval Measurement**
+
+- Equal intervals between values
+- Zero point is arbitrary
+- Differences are meaningful, but ratios are not (e.g., 20°C is not twice as hot as 10°C)
+:::
+
+## Describing Quantitative (Numerical) Data
+
+- Measurable (fixed intervals)
+- Continuous vs Discrete
+
+[Textbook Connection: Triola Chapters 2 and 3]{.textbook}
+
+## Student's DC Wait Times
+
+```{python}
+#| label: fig-dc
+rng = np.random.default_rng(42)
+wait = rng.gamma(shape=3, scale=2, size=10000)   # simulated wait times
+
+fig = px.histogram(x=wait, nbins=50,
+                   labels={"x": "Wait time (minutes)", "y": "Number of students"},
+                   title="Bob Jones University")
+fig.update_layout(height=450, title_x=0.5, yaxis_title="Frequency", bargap=0.05)
+fig.show()
+```
+
+**Figure 3:** Bob Jones University – results from a random sample of 10,000 wait times going into the DC after chapel.\*\*
+
+[\*\*Data is artificially developed for the point of illustration]{.smaller}
+
+## Describing Quantitative (Numerical) Data
+
+- Shape (modality, symmetry)
+- Center (mean, median, mode, mid-range)
+- Variability (standard deviation, IQR, min, max)
+- Position (z-scores, percentiles, quartiles)
+
+[Textbook Connection: Triola Chapters 2 and 3]{.textbook}
+
+# Analyzing Categorical Data
+
+## Categorical Data
+
+| Weather | Days |
+|:--------|-----:|
+| Sunny   | 5    |
+| Cloudy  | 6    |
+| Rainy   | 3    |
+
+::: notes
+- Mutually exclusive
+- Frequency, relative frequency
+- Percentage, proportion, relative frequency
+- Mode and variability
+- Nominal vs ordinal
+:::
+
+## Categorical Data
+
+:::: {.columns}
+
+::: {.column width="35%"}
+| Weather | Days |
+|:--------|-----:|
+| Sunny   | 5    |
+| Cloudy  | 6    |
+| Rainy   | 3    |
+:::
+
+::: {.column width="65%"}
+```{python}
+#| label: fig-weather-bar
+weather = ["Sunny", "Cloudy", "Rainy"]
+days = [5, 6, 3]
+
+fig = px.bar(x=weather, y=days, labels={"x": "Weather", "y": "Days"})
+fig.update_layout(height=450)
+fig.show()
+```
+:::
+
+::::
+
+::: notes
+- Mutually exclusive
+- Frequency, relative frequency
+- Percentage, proportion, relative frequency
+- Mode and variability
+- Nominal vs ordinal
+:::
+
+## Categorical Data
+
+| Weather | Days | Relative Frequency |
+|:--------|-----:|-------------------:|
+| Sunny   | 5    | 0.357              |
+| Cloudy  | 6    | 0.429              |
+| Rainy   | 3    | 0.214              |
+
+::: notes
+- Mutually exclusive
+- Frequency, relative frequency
+- Percentage, proportion, relative frequency
+- Mode and variability
+- Nominal vs ordinal
+:::
+
+## Categorical Data
+
+:::: {.columns}
+
+::: {.column width="35%"}
+| Weather | Rel Freq |
+|:--------|---------:|
+| Sunny   | 0.357    |
+| Cloudy  | 0.429    |
+| Rainy   | 0.214    |
+:::
+
+::: {.column width="65%"}
+```{python}
+#| label: fig-weather-pie
+fig = px.pie(names=["Sunny", "Cloudy", "Rainy"], values=[0.357, 0.429, 0.214])
+fig.update_layout(height=450)
+fig.show()
+```
+:::
+
+::::
+
+::: notes
+- Mutually exclusive
+- Frequency, relative frequency
+- Percentage, proportion, relative frequency
+- Mode and variability
+- Nominal vs ordinal
+:::
+
+# Basic Concepts of Probability
+
+## Probability
+
+:::: {.columns}
+
+::: {.column width="45%"}
+| Weather | Days | Rel Freq |
+|:--------|-----:|---------:|
+| Sunny   | 384  | 0.526    |
+| Cloudy  | 197  | 0.270    |
+| Rainy   | 149  | 0.204    |
+| Total   | 730  |          |
+:::
+
+::: {.column width="55%"}
+Probability of an event
+
+$$P(\text{event}) = \frac{\text{number of times the event occurs}}{\text{total number of trials}}$$
+:::
+
+::::
+
+## Probability
+
+| Weather | Probability |
+|:--------|------------:|
+| Sunny   | 0.526       |
+| Cloudy  | 0.270       |
+| Rainy   | 0.204       |
+
+Would it be possible for 25 days of a month to be Sunny? Would it be surprising?
+
+## Probability
+
+| Weather | Probability |
+|:--------|------------:|
+| Sunny   | 0.526       |
+| Cloudy  | 0.270       |
+| Rainy   | 0.204       |
+
+What is the probability that a day is not Sunny?
+
+## Probability Facts
+
+For an event $A$…
+
+- $0 \le P(A) \le 1$
+- $P(\text{not } A) = 1 - P(A)$
+- If $A$ and $B$ are mutually exclusive events, then $P(A \text{ or } B) = P(A) + P(B)$
+
+[Textbook Connection: Triola Chapter 4]{.textbook}
+
+## Probability Facts
+
+For an event $A$…
+
+- $0 \le P(A) \le 1$
+- $P(\text{not } A) = 1 - P(A)$
+- If $A$ and $B$ are mutually exclusive events, then $P(A \text{ or } B) = P(A) + P(B)$
+
+Events $A$ and $B$ are *independent* if the occurrence of event $B$ does not change the probability of event $A$.
+
+[Textbook Connection: Triola Chapter 4]{.textbook}
+
+## Probability
+
+| Weather | Jan–June | July–Dec |
+|:--------|---------:|---------:|
+| Sunny   | 0.506    | 0.546    |
+| Cloudy  | 0.268    | 0.272    |
+| Rainy   | 0.227    | 0.182    |
+
+Does the type of weather appear to depend on the time of year?
+
+```{python}
+#| label: sunny-sim
+# Simulated proportion of Sunny days in 10,000 samples of 30 days
+p = 0.526
+n = 30
+rng = np.random.default_rng(1)
+sunny_prop = rng.binomial(n, p, size=10000) / n
+
+def sunny_plot(show_sample=False):
+    fig = px.histogram(x=sunny_prop, nbins=31,
+                       labels={"x": "Proportion of Sunny days"},
+                       title="Sunny Weather from 30 Randomly Selected Days")
+    fig.update_layout(height=400, title_x=0.5, yaxis_title="Number of samples", bargap=0.05)
+    if show_sample:
+        fig.add_vline(x=23/30, line_color="red", annotation_text="23/30 ≈ 0.767")
+    return fig
+```
+
+## Probability
+
+| Weather | Probability | Expected Out of 30 Days |
+|:--------|------------:|------------------------:|
+| Sunny   | 0.526       | ?                       |
+
+Would it be possible for 23 days to be Sunny? Would it be surprising?
+
+```{python}
+#| label: fig-sunny-1
+sunny_plot().show()
+```
+
+::: notes
+? = 15.8
+:::
+
+## Probability
+
+| Weather | Probability | Expected Out of 30 Days |
+|:--------|------------:|------------------------:|
+| Sunny   | 0.526       | 15.8                    |
+
+Would it be possible for 23 days to be Sunny? [Yes]{style="color: red;"}
+
+Would it be surprising? $\frac{23}{30} \approx 0.767$
+
+```{python}
+#| label: fig-sunny-2
+sunny_plot(show_sample=True).show()
+```
+
+## Probability
+
+| Weather | Probability | Expected Out of 30 Days |
+|:--------|------------:|------------------------:|
+| Sunny   | 0.526       | 15.8                    |
+
+Would it be possible for 23 days to be Sunny? Yes
+
+Would it be surprising? [Yes]{style="color: red;"}
+
+[We expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between **0.347** and **0.705**.]{style="color: red;"}
+
+## Probability
+
+| Weather | Probability | Expected Out of 30 Days |
+|:--------|------------:|------------------------:|
+| Sunny   | 0.526       | 15.8                    |
+
+[We expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between **0.347** and **0.705**.]{style="color: red;"}
+
+```{python}
+#| label: fig-sunny-3
+fig = sunny_plot(show_sample=True)
+fig.add_vline(x=0.347, line_dash="dash")
+fig.add_vline(x=0.705, line_dash="dash")
+fig.show()
+```
+
+## Probability
+
+If the proportion of successes in a population is $p$,
+
+95% of all samples of size $n$ will have a proportion of successes that falls between
+
+$$p \pm 1.96\sqrt{\frac{pq}{n}}$$
+
+```{python}
+#| label: fig-normal
+x = np.linspace(-4, 4, 400)
+y = np.exp(-x**2 / 2) / np.sqrt(2 * np.pi)
+
+fig = px.line(x=x, y=y)
+fig.add_vline(x=-1.96, line_dash="dash", annotation_text="p − 1.96√(pq/n)", annotation_position="top left")
+fig.add_vline(x=0, annotation_text="p")
+fig.add_vline(x=1.96, line_dash="dash", annotation_text="p + 1.96√(pq/n)")
+fig.update_layout(height=320, xaxis_visible=False, yaxis_visible=False)
+fig.show()
+```
+
+## Probability
+
+If the proportion of successes in a population is $p$,
+
+95% of all samples of size $n$ will have a proportion of successes that falls between
+
+$$p \pm 1.96\sqrt{\frac{pq}{n}}$$
