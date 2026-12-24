@@ -19,28 +19,35 @@ editor_options:
   chunk_output_type: inline
 ---
 
-
 ```{r}
 #| include: false
 
 # Use Anaconda's base environment for the Python chunks
 reticulate::use_condaenv("base", required = TRUE)
+```
+#### Data Import
 
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
 # Data Import
 df = read.csv("Greenville_SC_Weather.csv")
+head(df)
 ```
+
+## Python
 
 ```{python}
-#| include: false
-
-# Data Import (Python)
+# Data Import
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 
 df = pd.read_csv("Greenville_SC_Weather.csv")
+df.head()
 ```
 
+:::
 
 # Goals
 
@@ -58,12 +65,14 @@ df = pd.read_csv("Greenville_SC_Weather.csv")
 ## Shape
 
 
-Build a histogram of the High Temperature with 25 bars. The base R function is hist() but you may use any histogram function/library.
+Build a histogram of the High Temperature with 25 bars.  
 
 
 ::: {.panel-tabset group="language"}
 
 ## R
+
+The base R function is hist() but you may use any histogram function/library.
 
 ```{r}
 hist(df$HighTemp_F, breaks = 24)
@@ -71,7 +80,11 @@ hist(df$HighTemp_F, breaks = 24)
 
 ## Python
 
+`matplotlib` is the core Python library used for creating data visualizations (such as line graphs, bar charts, and scatter plots).
+
 ```{python}
+import matplotlib.pyplot as plt
+
 plt.hist(df["HighTemp_F"], bins = 25, edgecolor = "black")
 plt.show()
 ```
@@ -82,10 +95,12 @@ plt.show()
 ### Modality
 
 
-Modality refers to the number of peaks ("modes") in a distribution of data. Does modality depend on the number of bars in the histogram?
+Modality refers to the number of peaks ("modes") in a distribution of data. 
+
+> Does modality depend on the number of bars in the histogram?
 
 
-This is an example of a Bi-modal with warm and colder temperatures forming 2 peaks. 
+This is an example of a bi-modal with warm and colder temperatures forming 2 peaks. 
 
 ::: {.panel-tabset group="language"}
 
@@ -98,8 +113,7 @@ hist(df$AvgTemp_F)
 ## Python
 
 ```{python}
-# "sturges" matches R's default number of bars
-plt.hist(df["AvgTemp_F"], bins = "sturges", edgecolor = "black")
+plt.hist(df["AvgTemp_F"])
 plt.show()
 ```
 
@@ -123,6 +137,9 @@ hist(rnorm(1000))
 ## Python
 
 ```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
 plt.hist(np.random.normal(size = 1000), bins = "sturges", edgecolor = "black")
 plt.show()
 ```
