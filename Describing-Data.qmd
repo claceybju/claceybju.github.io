@@ -1,4 +1,6 @@
 ---
+title: "Exploring Qualitative Variables"
+subtitle: "Ma 340 Applied Statistics"
 format:
   revealjs:
     slide-number: true
@@ -23,12 +25,6 @@ import numpy as np
 import plotly.express as px
 ```
 
-# Describing Data
-
-::: notes
-Even if you know what statistics is, and why you want to study it, you may still be wondering how you are going to get to the point where you can perform a statistical analysis. In this course, you will learn the process of statistical analysis. But before we talk about the process, let's talk about where all good statistics begins.
-:::
-
 ## Levels of Measurement
 
 **Categorical Variables**
@@ -37,7 +33,9 @@ Even if you know what statistics is, and why you want to study it, you may still
   - Nominal
   - Ordinal
 
-[Textbook Connection: Triola Section 1.2]{.textbook}
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 80%;"}
+Triola, Section 1.2 - Levels of Measurement
+:::
 
 ## Describing Qualitative (Categorical) Data
 
@@ -46,7 +44,9 @@ Even if you know what statistics is, and why you want to study it, you may still
 - Mode (typical)
 - Variability (coverage)
 
-[Textbook Connection: Triola Chapter 2 and Supplement]{.textbook}
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 80%;"}
+Triola, Section 2.1
+:::
 
 ## Student's Home State
 
