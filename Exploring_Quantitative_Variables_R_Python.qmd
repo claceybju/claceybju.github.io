@@ -47,7 +47,7 @@ df.head()
 :::
 
 
-## Describing Quantitative (Numerical) Data
+## Describing Quantitative Data
 
 
 - Shape (modality, symmetry)\
@@ -385,7 +385,7 @@ Find the z-scores for the column of High Temperatures:
 
 :::
 
-There's a build in function for "scaling a variable":
+There's a built in function for "scaling a variable":
 
 ::: {.panel-tabset group="language"}
 
