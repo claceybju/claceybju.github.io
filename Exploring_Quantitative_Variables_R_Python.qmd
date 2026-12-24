@@ -9,14 +9,11 @@ format:
     toc-depth: 3
     embed-resources: true
 
-
 execute:
   echo: true # show code by default
   warning: false # keep HTML tidy
   message: false
-  
-editor_options: 
-  chunk_output_type: inline
+  cache: false
 ---
 
 ```{r}
@@ -48,8 +45,6 @@ df.head()
 ```
 
 :::
-
-# Goals
 
 
 ## Describing Quantitative (Numerical) Data
@@ -119,10 +114,12 @@ plt.show()
 
 :::
 
-### Symmetry vs Skewness&#32;&#160;
- Symmetry 
- - A distribution is symmetric when its left and right sides are mirror images. 
- - The mean, median, and mode are all located at the center (we'll calculate each later). 
+### Symmetry vs Skewness  
+
+ Symmetry  
+
+ - A distribution is symmetric when its left and right sides are mirror images.  
+ - The mean, median, and mode are all located at the center (we'll calculate each later).  
  
  Example:
 
@@ -172,9 +169,10 @@ plt.show()
 
 :::
 
-Skewness is an idea and a numerical measure that describes the asymmetry. 
-- Skewness = 0 means perfectly symmetrical. 
-- Positive is skewed right and negative is skewed left. 
+Skewness is an idea and a numerical measure that describes the asymmetry.  
+
+- Skewness = 0 means perfectly symmetrical.  
+- Positive is skewed right and negative is skewed left.  
 
 ::: {.panel-tabset group="language"}
 
@@ -198,7 +196,7 @@ skew(df["Precipitation_in"])
 
 ## Center&#32;
 ### Mean
-The sample mean is denoted with a $\bar{x}$
+The sample mean is denoted with a **$\bar{x}$**
 
 ::: {.panel-tabset group="language"}
 
@@ -239,7 +237,7 @@ df["HighTemp_F"].median()
 
 
 ### Mode&#32;&#160;
-Finding the "Mode" of a continuous variable makes no sense. Examining the Modality of the distribution through a histogram should give an approximation of the center. 
+Finding the "Mode" of a continuous variable is generally meaningless. Examining the Modality of the distribution through a histogram gives an approximation of the center. 
 
 ::: {.panel-tabset group="language"}
 
@@ -259,8 +257,12 @@ df["HighTemp_F"].mode()
 :::
 
 
-## Variability OR Measures of Spread&#32;
+## Variability  
+
+Also known as **Measures of Spread**.
+
 ### Standard Deviation
+
 Average or typical distance from the mean. The sample standard deviation is denoted with an $s$. 
 
 ::: {.panel-tabset group="language"}
@@ -302,7 +304,7 @@ df["HighTemp_F"].quantile(0.75) - df["HighTemp_F"].quantile(0.25)
 :::
 
 
-### Range Or Min and Max&#32;&#160;
+### Range *or* Min and Max
 
 ::: {.panel-tabset group="language"}
 
@@ -329,15 +331,23 @@ print((df["HighTemp_F"].min(), df["HighTemp_F"].max()))
 Range = Max - Min = `r max(df$HighTemp_F) - min(df$HighTemp_F)`
 
 
-## Position&#32;&#160;
+## Position
+
 Where does a specific value falls relative to the rest of the data? 
-### Z-score&#32;&#160;
+
+### Z-score
+
 How many standard deviations a value is from the mean? 
+
 $$ z = \frac{Deviation\ from\ the\ mean}{Standard\ deviation} = \frac{x - \bar{x}}{s}$$
+
 - Positive z-score → above mean 
+
 - Negative z-score → below mean 
-\n \n
+
+
 Find the Z-score for the High temperature on 1/1/25:
+
 
 ::: {.panel-tabset group="language"}
 
@@ -357,20 +367,20 @@ Find the Z-score for the High temperature on 1/1/25:
 :::
 
 
-Find the z-scores for the column of Hight Temeratures"
+Find the z-scores for the column of High Temperatures:
 
 ::: {.panel-tabset group="language"}
 
 ## R
 
 ```{r}
-(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)
+(df$HighTemp_F - mean(df$HighTemp_F))/sd(df$HighTemp_F)
 ```
 
 ## Python
 
 ```{python}
-(df["HighTemp_F"][0] - df["HighTemp_F"].mean()) / df["HighTemp_F"].std()
+(df["HighTemp_F"] - df["HighTemp_F"].mean()) / df["HighTemp_F"].std()
 ```
 
 :::
@@ -386,7 +396,7 @@ scaled_HighTemp = scale(df$HighTemp_F)
 scaled_HighTemp[1:5]
 ```
 
-## Python
+## Python {.active}
 
 ```{python}
 from scipy.stats import zscore
@@ -397,10 +407,10 @@ scaled_HighTemp[0:5]
 :::
 
 
-### Percentile & Quartiles&#32;&#160;
-- The datapoint below which #% of obervations fall. 
-- The **Quartiles** are the 25th, 50th and 75th percentiles. 
+### Percentile & Quartiles
 
+- The percentile is the datapoint below which ##% of obervations fall.  
+- The **Quartiles** are the 25th, 50th and 75th percentiles.  
 
 ::: {.panel-tabset group="language"}
 
@@ -419,7 +429,8 @@ df["HighTemp_F"].quantile([.1, .25, .5, .75, .9])
 
 :::
 
-## Empirical Rule (68‑95‑99.7 Rule)&#32;&#160;
+## Empirical Rule (68‑95‑99.7 Rule)
+
 For bell‑shaped, uni-modal, symmetric distributions:
 
 
@@ -563,7 +574,7 @@ Compare_Means_Base
 
 :::
 
-Cleaner Table Examples 
+Bigger Table Example
 
 ::: {.panel-tabset group="language"}
 
@@ -592,7 +603,9 @@ Compare_Means_Tidy
 
 :::
 
-Visuals of the tabled values. 
+Visualizing mean High Temperatures across Conditions.
+
+> Note: Appropriate labels need to be added. 
 
 ::: {.panel-tabset group="language"}
 
@@ -600,6 +613,7 @@ Visuals of the tabled values.
 
 ```{r}
 # Plotly Graph
+library(plotly)
 p = plot_ly(x = Compare_Means_Base$Conditions, y = Compare_Means_Base$HighTemp_F)
 p
 ```
