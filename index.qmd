@@ -43,7 +43,7 @@ table tbody tr:nth-child(even) { background: #f7f7f7; }
 | Jan-13 | W | <span style="color:#000000">[Overview of Data Analysis/ Sampling Methods](Overview-and-Sampling-Methods.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design - Homework)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
 | Jan-14 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"><strong>Project Overview</strong></span> |
 | Jan-15 | F | <span style="color:#000000">Software Overview</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Jan-18 | M | <span style="color:#000000">[Qualitative Descriptives](Unit1_Quant_Descriptives.qmd)/ Empirical Probabilities</span> | <span style="color:#000000"> </span> |
+| Jan-18 | M | <span style="color:#000000">Qualitative Descriptives/ Empirical Probabilities [[Notebook]](Exploring_Quantitative_Variables_R_Python.qmd)</span> | <span style="color:#000000"> </span> |
 | Jan-20 | W | <span style="color:#000000">Quantitative [Descriptives](Describing-Data.qmd)/ Distribution Shape</span> | <span style="color:#000000"> </span> |
 | Jan-21 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
 | Jan-22 | F | <span style="color:#000000">Software Application</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |

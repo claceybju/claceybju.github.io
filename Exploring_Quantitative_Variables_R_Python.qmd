@@ -1,0 +1,602 @@
+---
+title: "Exploring Quantitative Variables"
+subtitle: "Ma 340 Applied Statistics"
+author: "Charles Lacey"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+
+
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+  
+editor_options: 
+  chunk_output_type: inline
+---
+
+
+```{r}
+#| include: false
+
+# Use Anaconda's base environment for the Python chunks
+reticulate::use_condaenv("base", required = TRUE)
+
+# Data Import
+df = read.csv("Greenville_SC_Weather.csv")
+```
+
+```{python}
+#| include: false
+
+# Data Import (Python)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("Greenville_SC_Weather.csv")
+```
+
+
+# Goals
+
+
+## Describing Quantitative (Numerical) Data
+
+
+- Shape (modality, symmetry)\
+- Center (mean, median, mode, mid-range)\
+- Variability (standard deviation, IQR, min, max)\
+- Position (z-scores, percentiles, quartiles)\
+- Empirical Rule
+
+
+## Shape
+
+
+Build a histogram of the High Temperature with 25 bars. The base R function is hist() but you may use any histogram function/library.
+
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+hist(df$HighTemp_F, breaks = 24)
+```
+
+## Python
+
+```{python}
+plt.hist(df["HighTemp_F"], bins = 25, edgecolor = "black")
+plt.show()
+```
+
+:::
+
+
+### Modality
+
+
+Modality refers to the number of peaks ("modes") in a distribution of data. Does modality depend on the number of bars in the histogram?
+
+
+This is an example of a Bi-modal with warm and colder temperatures forming 2 peaks. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+hist(df$AvgTemp_F)
+```
+
+## Python
+
+```{python}
+# "sturges" matches R's default number of bars
+plt.hist(df["AvgTemp_F"], bins = "sturges", edgecolor = "black")
+plt.show()
+```
+
+:::
+
+### Symmetry vs Skewness&#32;&#160;
+ Symmetry 
+ - A distribution is symmetric when its left and right sides are mirror images. 
+ - The mean, median, and mode are all located at the center (we'll calculate each later). 
+ 
+ Example:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+hist(rnorm(1000))
+```
+
+## Python
+
+```{python}
+plt.hist(np.random.normal(size = 1000), bins = "sturges", edgecolor = "black")
+plt.show()
+```
+
+:::
+ 
+ 
+ 
+#### Skewness&#32;&#160;
+
+ - Not Symmetric.  
+ - Skewness is a measures the asymmetry.  
+ 
+Skewed Right Example: 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+hist(df$Precipitation_in, breaks = 24)
+```
+
+## Python
+
+```{python}
+plt.hist(df["Precipitation_in"], bins = 25, edgecolor = "black")
+plt.show()
+```
+
+:::
+
+Skewness is an idea and a numerical measure that describes the asymmetry. 
+- Skewness = 0 means perfectly symmetrical. 
+- Positive is skewed right and negative is skewed left. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+# Load the moments package to use the Skewness function. 
+library(moments)
+skewness(df$Precipitation_in)
+```
+
+## Python
+
+```{python}
+# Load the scipy stats module to use the skew function. 
+from scipy.stats import skew
+skew(df["Precipitation_in"])
+```
+
+:::
+
+## Center&#32;
+### Mean
+The sample mean is denoted with a $\bar{x}$
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+mean(df$HighTemp_F)
+mean(df$Precipitation_in)
+```
+
+## Python
+
+```{python}
+print(df["HighTemp_F"].mean())
+print(df["Precipitation_in"].mean())
+```
+
+:::
+
+
+### Median
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+median(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+df["HighTemp_F"].median()
+```
+
+:::
+
+
+### Mode&#32;&#160;
+Finding the "Mode" of a continuous variable makes no sense. Examining the Modality of the distribution through a histogram should give an approximation of the center. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+mode(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+# Returns the most frequent value(s)
+df["HighTemp_F"].mode()
+```
+
+:::
+
+
+## Variability OR Measures of Spread&#32;
+### Standard Deviation
+Average or typical distance from the mean. The sample standard deviation is denoted with an $s$. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+sd(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+# pandas uses the sample standard deviation (n - 1) by default
+df["HighTemp_F"].std()
+```
+
+:::
+
+
+### Interquartile Range (IQR)&#32;&#160;
+Middle 50% of the data. 
+$$ IQR = Q_3-Q_1 $$
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+IQR(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+df["HighTemp_F"].quantile(0.75) - df["HighTemp_F"].quantile(0.25)
+```
+
+:::
+
+
+### Range Or Min and Max&#32;&#160;
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+min(df$HighTemp_F)
+max(df$HighTemp_F)
+range(df$HighTemp_F)
+
+
+```
+
+## Python
+
+```{python}
+print(df["HighTemp_F"].min())
+print(df["HighTemp_F"].max())
+print((df["HighTemp_F"].min(), df["HighTemp_F"].max()))
+```
+
+:::
+ 
+Range = Max - Min = `r max(df$HighTemp_F) - min(df$HighTemp_F)`
+
+
+## Position&#32;&#160;
+Where does a specific value falls relative to the rest of the data? 
+### Z-score&#32;&#160;
+How many standard deviations a value is from the mean? 
+$$ z = \frac{Deviation\ from\ the\ mean}{Standard\ deviation} = \frac{x - \bar{x}}{s}$$
+- Positive z-score → above mean 
+- Negative z-score → below mean 
+\n \n
+Find the Z-score for the High temperature on 1/1/25:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+# Python starts counting at 0, so the first row is [0]
+(df["HighTemp_F"][0] - df["HighTemp_F"].mean()) / df["HighTemp_F"].std()
+```
+
+:::
+
+
+Find the z-scores for the column of Hight Temeratures"
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)
+```
+
+## Python
+
+```{python}
+(df["HighTemp_F"][0] - df["HighTemp_F"].mean()) / df["HighTemp_F"].std()
+```
+
+:::
+
+There's a build in function for "scaling a variable":
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+scaled_HighTemp = scale(df$HighTemp_F)
+scaled_HighTemp[1:5]
+```
+
+## Python
+
+```{python}
+from scipy.stats import zscore
+scaled_HighTemp = zscore(df["HighTemp_F"], ddof = 1)
+scaled_HighTemp[0:5]
+```
+
+:::
+
+
+### Percentile & Quartiles&#32;&#160;
+- The datapoint below which #% of obervations fall. 
+- The **Quartiles** are the 25th, 50th and 75th percentiles. 
+
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+#this function find any percentile. 
+quantile(df$HighTemp_F, c(.1, .25, .5, .75, .9))
+```
+
+## Python
+
+```{python}
+df["HighTemp_F"].quantile([.1, .25, .5, .75, .9])
+```
+
+:::
+
+## Empirical Rule (68‑95‑99.7 Rule)&#32;&#160;
+For bell‑shaped, uni-modal, symmetric distributions:
+
+
+- 68% of data fall within 1 standard deviation of the mean 
+- 95% fall within 2 standard deviations 
+- 99.7% fall within 3 standard deviations 
+
+
+
+```{r}
+#| echo = FALSE
+
+
+
+# Mostly AI Generated Code. Corrected by the professor. 
+library(plotly)
+
+
+# Standard normal curve
+x <- seq(-4, 4, length.out = 500)
+y <- dnorm(x)
+
+
+# Indices for each region
+i1 <- x >= -1 & x <= 1
+i2 <- x >= -2 & x <= 2
+i3 <- x >= -3 & x <= 3
+
+
+p <- plot_ly() %>%
+  # Curve
+  add_lines(x = x, y = y,
+            name = "Standard Normal", hoverinfo = "skip",
+            line = list(color = "#37474F", width = 2)) %>%
+  
+  # Shade ±1σ (68%)
+  add_polygons(
+    x = c(x[i1], rev(x[i1])),
+    y = c(y[i1], rep(0, sum(i1))),
+    fillcolor = "rgba(33,150,243,0.55)",
+    line = list(color = "transparent"),
+    name = "±1s (68%)",
+    visible = TRUE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±2σ (95%)
+  add_polygons(
+    x = c(x[i2], rev(x[i2])),
+    y = c(y[i2], rep(0, sum(i2))),
+    fillcolor = "rgba(33,150,243,0.35)",
+    line = list(color = "transparent"),
+    name = "±2s (95%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  # Shade ±3σ (99.7%)
+  add_polygons(
+    x = c(x[i3], rev(x[i3])),
+    y = c(y[i3], rep(0, sum(i3))),
+    fillcolor = "rgba(33,150,243,0.20)",
+    line = list(color = "transparent"),
+    name = "±3s (99.7%)",
+    visible = FALSE,
+    hoverinfo = "skip",
+    showlegend = FALSE
+  ) %>%
+  
+  layout(
+    title = "Empirical Rule — Standard Normal",
+    xaxis = list(title = "Z-scores"),
+    yaxis = list(title = "Density"),
+    showlegend = FALSE, # <-- hides the legend
+    sliders = list(
+      list(
+        active = 0, # starts at ±1σ
+        currentvalue = list(prefix = "Shaded region: "),
+        pad = list(t = 30),
+        steps = list(
+          list(method = "update",
+               label = "±1s (68%)",
+               args = list(list(visible = c(TRUE, TRUE, FALSE, FALSE)),
+                            list(title = "Empirical Rule — ±1s Shaded"))
+          ),
+          list(method = "update",
+               label = "±2s (95%)",
+               args = list(list(visible = c(TRUE, FALSE, TRUE, FALSE)),
+                            list(title = "Empirical Rule — ±2s Shaded"))
+          ),
+          list(method = "update",
+               label = "±3s (99.7%)",
+               args = list(list(visible = c(TRUE, FALSE, FALSE, TRUE)),
+                            list(title = "Empirical Rule — ±3s Shaded"))
+          ),
+          list(method = "update",
+               label = "All",
+               args = list(list(visible = c(TRUE, TRUE, TRUE, TRUE)),
+                            list(title = "Empirical Rule — All Regions Shaded"))
+          ),
+          list(method = "update",
+               label = "None",
+               args = list(list(visible = c(TRUE, FALSE, FALSE, FALSE)),
+                            list(title = "Empirical Rule — No Shading"))
+          )
+        )
+      )
+    )
+  )
+
+
+p
+
+
+```
+
+
+
+# Grouping&#32;&#160;
+Comparing Means for different groups. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+# Base R 
+Compare_Means_Base = aggregate(HighTemp_F ~ Conditions, data = df, FUN = "mean")
+Compare_Means_Base
+```
+
+## Python
+
+```{python}
+# pandas groupby
+Compare_Means_Base = df.groupby("Conditions", as_index = False)["HighTemp_F"].mean()
+Compare_Means_Base
+```
+
+:::
+
+Cleaner Table Examples 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+# Using Tidyverse
+library(tidyverse)
+Compare_Means_Tidy = df %>%
+  group_by(Conditions) %>%
+  summarise(mean_High_Temp = mean(HighTemp_F, na.rm = TRUE), Std_Dev = sd(HighTemp_F))
+Compare_Means_Tidy
+```
+
+## Python
+
+```{python}
+# pandas groupby with named summaries  
+Compare_Means_Tidy = (
+    df.groupby("Conditions", as_index = False)
+      .agg(mean_High_Temp = ("HighTemp_F", "mean"),
+           Std_Dev = ("HighTemp_F", "std"))
+)
+Compare_Means_Tidy
+```
+
+:::
+
+Visuals of the tabled values. 
+
+::: {.panel-tabset group="language"}
+
+## R
+
+```{r}
+# Plotly Graph
+p = plot_ly(x = Compare_Means_Base$Conditions, y = Compare_Means_Base$HighTemp_F)
+p
+```
+
+## Python
+
+```{python}
+#| output: asis
+# Plotly Graph
+import plotly.express as px
+fig = px.bar(x = Compare_Means_Base["Conditions"], y = Compare_Means_Base["HighTemp_F"])
+
+fig.show()
+```
+
+:::
+
