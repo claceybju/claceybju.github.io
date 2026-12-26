@@ -722,5 +722,173 @@
     "title": "Exploring Quantitative Variables",
     "section": "Describing Quantitative Data",
     "text": "Describing Quantitative Data\n\nShape (modality, symmetry)\n\nCenter (mean, median, mode, mid-range)\n\nVariability (standard deviation, IQR, min, max)\n\nPosition (z-scores, percentiles, quartiles)\n\nEmpirical Rule"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#levels-of-measurement",
+    "href": "Describing_qualitative_Data.html#levels-of-measurement",
+    "title": "Exploring Qualitative Variables",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\n\n\n\n\n\n\nTextbook Connection\n\n\nTriola, Section 1.2 - Levels of Measurement"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#describing-qualitative-categorical-data",
+    "href": "Describing_qualitative_Data.html#describing-qualitative-categorical-data",
+    "title": "Exploring Qualitative Variables",
+    "section": "Describing Qualitative (Categorical) Data",
+    "text": "Describing Qualitative (Categorical) Data\n\nFrequency\nProportion\nMode (typical)\nVariability (coverage)\n\n\n\n\n\n\n\n\nTextbook Connection\n\n\nTriola, Section 2.1"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#students-home-state",
+    "href": "Describing_qualitative_Data.html#students-home-state",
+    "title": "Exploring Qualitative Variables",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                            \n                                            \n\n\nFigure 1\n\n\n\n\nFigure 1: Southern Technical College – results from a random sample of 41 students studying at STC during the spring semester of 2020.**\n**Data is artificially developed for the point of illustration"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#students-home-state-1",
+    "href": "Describing_qualitative_Data.html#students-home-state-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                            \n                                            \n\n\nFigure 2\n\n\n\n\nFigure 2: Southern University – results from a random sample of 41 students studying at SU during the spring semester of 2020.**\n**Data is artificially developed for the point of illustration"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#levels-of-measurement-1",
+    "href": "Describing_qualitative_Data.html#levels-of-measurement-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\n\n\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\nWarning! Coded Categorical Data\n\nQuantitative Variables\n\nLevels\n\nInterval\nRatio\n\n\n\nTextbook Connection: Triola Chapter 1.2\n\nExamples of Interval Level of Measurement (No True Zero)\n\nTemperature in Celsius (°C): 0°C does not mean “no temperature”; it’s just a reference point.\nTemperature in Fahrenheit (°F): 0°F does not indicate absence of heat.\nCalendar years: Year 0 or 2020 does not mean “no time”; differences matter, not ratios.\nIQ scores: An IQ of 0 does not mean no intelligence; scores only show relative differences.\nStandardized test scores (e.g., SAT, GRE): Zero is arbitrary and does not represent absence of ability.\nAltitude relative to sea level: Sea level (0 meters) is a reference point, not the absence of altitude.\nTime on a clock (e.g., 0:00 hours): Zero is a starting reference, not absence of time.\n\nKey Characteristics of Interval Measurement\n\nEqual intervals between values\nZero point is arbitrary\nDifferences are meaningful, but ratios are not (e.g., 20°C is not twice as hot as 10°C)"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#describing-quantitative-numerical-data",
+    "href": "Describing_qualitative_Data.html#describing-quantitative-numerical-data",
+    "title": "Exploring Qualitative Variables",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nMeasurable (fixed intervals)\nContinuous vs Discrete\n\nTextbook Connection: Triola Chapters 2 and 3"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#students-dc-wait-times",
+    "href": "Describing_qualitative_Data.html#students-dc-wait-times",
+    "title": "Exploring Qualitative Variables",
+    "section": "Student’s DC Wait Times",
+    "text": "Student’s DC Wait Times\n\n\n\n\n                            \n                                            \n\n\nFigure 3\n\n\n\n\nFigure 3: Bob Jones University – results from a random sample of 10,000 wait times going into the DC after chapel.**\n**Data is artificially developed for the point of illustration"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#describing-quantitative-numerical-data-1",
+    "href": "Describing_qualitative_Data.html#describing-quantitative-numerical-data-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nShape (modality, symmetry)\nCenter (mean, median, mode, mid-range)\nVariability (standard deviation, IQR, min, max)\nPosition (z-scores, percentiles, quartiles)\n\nTextbook Connection: Triola Chapters 2 and 3"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#categorical-data",
+    "href": "Describing_qualitative_Data.html#categorical-data",
+    "title": "Exploring Qualitative Variables",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#categorical-data-1",
+    "href": "Describing_qualitative_Data.html#categorical-data-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 4\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#categorical-data-2",
+    "href": "Describing_qualitative_Data.html#categorical-data-2",
+    "title": "Exploring Qualitative Variables",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\nWeather\nDays\nRelative Frequency\n\n\n\n\nSunny\n5\n0.357\n\n\nCloudy\n6\n0.429\n\n\nRainy\n3\n0.214\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#categorical-data-3",
+    "href": "Describing_qualitative_Data.html#categorical-data-3",
+    "title": "Exploring Qualitative Variables",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nRel Freq\n\n\n\n\nSunny\n0.357\n\n\nCloudy\n0.429\n\n\nRainy\n0.214\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 5\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability",
+    "href": "Describing_qualitative_Data.html#probability",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nDays\nRel Freq\n\n\n\n\nSunny\n384\n0.526\n\n\nCloudy\n197\n0.270\n\n\nRainy\n149\n0.204\n\n\nTotal\n730\n\n\n\n\n\nProbability of an event\n\\[P(\\text{event}) = \\frac{\\text{number of times the event occurs}}{\\text{total number of trials}}\\]"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-1",
+    "href": "Describing_qualitative_Data.html#probability-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\n\n\n\n\nSunny\n0.526\n\n\nCloudy\n0.270\n\n\nRainy\n0.204\n\n\n\nWould it be possible for 25 days of a month to be Sunny? Would it be surprising?"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-2",
+    "href": "Describing_qualitative_Data.html#probability-2",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\n\n\n\n\nSunny\n0.526\n\n\nCloudy\n0.270\n\n\nRainy\n0.204\n\n\n\nWhat is the probability that a day is not Sunny?"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-facts",
+    "href": "Describing_qualitative_Data.html#probability-facts",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability Facts",
+    "text": "Probability Facts\nFor an event \\(A\\)…\n\n\\(0 \\le P(A) \\le 1\\)\n\\(P(\\text{not } A) = 1 - P(A)\\)\nIf \\(A\\) and \\(B\\) are mutually exclusive events, then \\(P(A \\text{ or } B) = P(A) + P(B)\\)\n\nTextbook Connection: Triola Chapter 4"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-facts-1",
+    "href": "Describing_qualitative_Data.html#probability-facts-1",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability Facts",
+    "text": "Probability Facts\nFor an event \\(A\\)…\n\n\\(0 \\le P(A) \\le 1\\)\n\\(P(\\text{not } A) = 1 - P(A)\\)\nIf \\(A\\) and \\(B\\) are mutually exclusive events, then \\(P(A \\text{ or } B) = P(A) + P(B)\\)\n\nEvents \\(A\\) and \\(B\\) are independent if the occurrence of event \\(B\\) does not change the probability of event \\(A\\).\nTextbook Connection: Triola Chapter 4"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-3",
+    "href": "Describing_qualitative_Data.html#probability-3",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nJan–June\nJuly–Dec\n\n\n\n\nSunny\n0.506\n0.546\n\n\nCloudy\n0.268\n0.272\n\n\nRainy\n0.227\n0.182\n\n\n\nDoes the type of weather appear to depend on the time of year?"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-4",
+    "href": "Describing_qualitative_Data.html#probability-4",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n?\n\n\n\nWould it be possible for 23 days to be Sunny? Would it be surprising?\n\n\n\n\n                            \n                                            \n\n\nFigure 6\n\n\n\n\n\n? = 15.8"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-5",
+    "href": "Describing_qualitative_Data.html#probability-5",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n15.8\n\n\n\nWould it be possible for 23 days to be Sunny? Yes\nWould it be surprising? \\(\\frac{23}{30} \\approx 0.767\\)\n\n\n\n\n                            \n                                            \n\n\nFigure 7"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-6",
+    "href": "Describing_qualitative_Data.html#probability-6",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n15.8\n\n\n\nWould it be possible for 23 days to be Sunny? Yes\nWould it be surprising? Yes\nWe expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between 0.347 and 0.705."
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-7",
+    "href": "Describing_qualitative_Data.html#probability-7",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n15.8\n\n\n\nWe expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between 0.347 and 0.705.\n\n\n\n\n                            \n                                            \n\n\nFigure 8"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-8",
+    "href": "Describing_qualitative_Data.html#probability-8",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\nIf the proportion of successes in a population is \\(p\\),\n95% of all samples of size \\(n\\) will have a proportion of successes that falls between\n\\[p \\pm 1.96\\sqrt{\\frac{pq}{n}}\\]\n\n\n\n\n                            \n                                            \n\n\nFigure 9"
+  },
+  {
+    "objectID": "Describing_qualitative_Data.html#probability-9",
+    "href": "Describing_qualitative_Data.html#probability-9",
+    "title": "Exploring Qualitative Variables",
+    "section": "Probability",
+    "text": "Probability\nIf the proportion of successes in a population is \\(p\\),\n95% of all samples of size \\(n\\) will have a proportion of successes that falls between\n\\[p \\pm 1.96\\sqrt{\\frac{pq}{n}}\\]"
   }
 ]
