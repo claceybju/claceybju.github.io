@@ -1,0 +1,72 @@
+---
+title: "Exploring Qualitative Variables"
+subtitle: "Ma 340 Applied Statistics"
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    theme: simple
+    logo: AS Color LogoLarge cropped.png
+    css: styles.css
+    scrollable: true
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+import numpy as np
+import plotly.express as px
+```
+
+## Levels of Measurement
+
+**Categorical Variables**
+
+- Levels
+  - Nominal
+  - Ordinal
+
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 80%;"}
+Triola, Section 1.2 - Levels of Measurement
+:::
+
+## Describing Qualitative (Categorical) Data
+
+- Frequency
+- Proportion
+- Mode (typical)
+- Variability (coverage)
+
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 80%;"}
+Triola, Section 2.1
+:::
+
+## Student's Home State
+
+```{python}
+#| label: fig-stc
+#| fig-cap: "Results from a random sample of 41 students studying at STC during the spring semester of 2025."
+#| fig-height: 450
+
+states = ["CA", "FL", "GA", "International", "NC", "SC", "VA"]
+counts = [1, 2, 5, 3, 10, 18, 2]
+
+fig = px.bar(
+    x=states,
+    y=counts,
+    labels={"x": "Home state", "y": "Number of students"},
+    title="Southern Technical College (STC)"
+)
+
+fig.update_layout(height=450, title_x=0.5)
+fig.show()
+```
+
+
+::: {.source-note}
+\*Data is artificially developed for illustration
+:::

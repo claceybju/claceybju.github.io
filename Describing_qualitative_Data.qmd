@@ -17,7 +17,18 @@ execute:
   echo: false
   warning: false
   message: false
+  cache: false
 ---
+
+```{r}
+#| include: false
+
+# Use Anaconda's base environment for the Python chunks
+reticulate::use_python(
+  "C:/Users/clacey/AppData/Local/anaconda3/python.exe",
+  required = TRUE
+)
+```
 
 ```{python}
 #| label: setup
@@ -66,7 +77,7 @@ fig = px.bar(
 )
 
 fig.update_layout(height=450, title_x=0.5)
-fig.show()
+
 ```
 
 
@@ -89,7 +100,7 @@ fig = px.bar(x=states, y=counts,
              labels={"x": "Home state", "y": "Number of students"},
              title="Southern University")
 fig.update_layout(height=450, title_x=0.5)
-fig.show()
+
 ```
 
 
@@ -171,7 +182,7 @@ fig = px.histogram(x=wait, nbins=50,
                    labels={"x": "Wait time (minutes)", "y": "Number of students"},
                    title="Bob Jones University")
 fig.update_layout(height=450, title_x=0.5, yaxis_title="Frequency", bargap=0.05)
-fig.show()
+
 ```
 
 
@@ -231,6 +242,7 @@ Triola, Chapters 2 and 3
 :::
 
 ::: {.column width="65%"}
+
 ```{python}
 #| label: fig-weather-bar
 #| fig-cap: "Weather data for two weeks in January."
@@ -239,7 +251,7 @@ days = [5, 6, 3]
 
 fig = px.bar(x=weather, y=days, labels={"x": "Weather", "y": "Days"}, title="Weather in January")
 fig.update_layout(height=450)
-fig.show()
+
 ```
 :::
 
@@ -297,7 +309,7 @@ fig.show()
 #| fig-cap: "Weather data for two weeks in January."
 fig = px.pie(names=["Sunny", "Cloudy", "Rainy"], values=[0.357, 0.429, 0.214], title="Weather in January")
 fig.update_layout(height=450)
-fig.show()
+
 ```
 :::
 
@@ -337,33 +349,28 @@ $$
 
 ## Probability
 
+:::: {.columns}
+
+::: {.column width="45%"}
 | Weather | Probability |
 |:--------|------------:|
 | Sunny   | 0.526       |
 | Cloudy  | 0.270       |
 | Rainy   | 0.204       |
+
+:::
+
+::: {.column width="55%"}
 
 Would it be possible for 25 days of a month to be Sunny? Would it be surprising?
 
-## Probability
-
-| Weather | Probability |
-|:--------|------------:|
-| Sunny   | 0.526       |
-| Cloudy  | 0.270       |
-| Rainy   | 0.204       |
+. . . 
 
 What is the probability that a day is not Sunny?
 
-## Probability Facts
+:::
 
-For an event $A$…
-
-- $0 \le P(A) \le 1$
-- $P(\text{not } A) = 1 - P(A)$
-- If $A$ and $B$ are mutually exclusive events, then $P(A \text{ or } B) = P(A) + P(B)$
-
-[Textbook Connection: Triola Chapter 4]{.textbook}
+::::
 
 ## Probability Facts
 
@@ -373,9 +380,13 @@ For an event $A$…
 - $P(\text{not } A) = 1 - P(A)$
 - If $A$ and $B$ are mutually exclusive events, then $P(A \text{ or } B) = P(A) + P(B)$
 
-Events $A$ and $B$ are *independent* if the occurrence of event $B$ does not change the probability of event $A$.
+. . . 
 
-[Textbook Connection: Triola Chapter 4]{.textbook}
+> Events $A$ and $B$ are *independent* if the occurrence of event $B$ does not change the probability of event $A$.
+
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.5em; width: 100%;"}
+Triola, Chapters 4
+:::
 
 ## Probability
 
@@ -462,7 +473,7 @@ Would it be surprising? [Yes]{style="color: red;"}
 fig = sunny_plot(show_sample=True)
 fig.add_vline(x=0.347, line_dash="dash")
 fig.add_vline(x=0.705, line_dash="dash")
-fig.show()
+
 ```
 
 ## Probability
@@ -483,7 +494,7 @@ fig.add_vline(x=-1.96, line_dash="dash", annotation_text="p − 1.96√(pq/n)", 
 fig.add_vline(x=0, annotation_text="p")
 fig.add_vline(x=1.96, line_dash="dash", annotation_text="p + 1.96√(pq/n)")
 fig.update_layout(height=320, xaxis_visible=False, yaxis_visible=False)
-fig.show()
+
 ```
 
 ## Probability

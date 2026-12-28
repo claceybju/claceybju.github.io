@@ -20,7 +20,10 @@ execute:
 #| include: false
 
 # Use Anaconda's base environment for the Python chunks
-reticulate::use_condaenv("base", required = TRUE)
+reticulate::use_python(
+  "C:/Users/clacey/AppData/Local/anaconda3/python.exe",
+  required = TRUE
+)
 ```
 #### Data Import
 
