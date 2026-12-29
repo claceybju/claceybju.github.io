@@ -1,0 +1,133 @@
+---
+title: "Software for Statistical Analysis"
+subtitle: "MA 340 Applied Statistics"
+author: "Charles Lacey"
+lang: en
+format:
+  html:
+    toc: false
+    code-copy: true
+    embed-resources: true
+resources:
+  - ma340-practice-study-time.csv
+---
+
+## Which software should I use?
+
+- **Already know Python?** Use **Python + Positron + Quarto**.
+- **No prior Python experience?** Try **R + RStudio or Positron + Quarto**.
+- **SPSS** is allowed **only for education and social science majors**. Pair it with Tableau or Power BI.
+
+### Project file types
+
+| Deliverable | File types |
+|---|---|
+| **Analysis notebook** | Quarto `.qmd` (Python or R) or SPSS Workbook `.spwb` |
+| **Interactive dashboard** | Quarto Dashboard `.qmd` + rendered `.html`; Tableau packaged workbook `.twbx`; or Power BI report `.pbix` |
+| **Presentation** | Live dashboard (no additional file) or interactive slides, such as Reveal.js `.qmd` + rendered `.html` |
+
+## Software at a glance
+
+::: {.panel-tabset}
+
+### Python
+
+**General-purpose language.** Use `pandas` for tables, SciPy for tests, and `statsmodels` for regression. Syntax: `=` assigns; `x.mean()` calls a method.
+
+**Positron:** code-first, with an Explorer, editor, Console, and Preview. Install [Positron](https://positron.posit.co/download), start a **Python Project**, and select or install Python when prompted. In the project Terminal, run `python -m pip install jupyter pandas`. Quarto is bundled. Use a Python cell in your `.qmd` and click **Preview**.
+
+![Positron: Quarto editor and Python Console](https://quarto.org/docs/tools/images/positron-python.png){width=72%}
+
+*Source: [Quarto's Positron guide](https://quarto.org/docs/tools/positron/).*
+
+### R
+
+**Built for statistics.** Base R includes `t.test()` and `lm()`. Syntax: `<-` assigns; `mean(x)` calls a function.
+
+**RStudio:** four panes for source, Console, Environment, and output. **Positron:** similar code-first workflow to Python. Install [R from CRAN](https://cran.r-project.org/) first, then [RStudio Desktop](https://docs.posit.co/ide/user/download.html) or [Positron](https://positron.posit.co/download). In the R Console, run `install.packages(c("rmarkdown", "knitr"))`. Use an R cell in your `.qmd` and click **Render** or **Preview**.
+
+![RStudio: Source, Console, Environment, and Output panes](https://docs.posit.co/ide/user/ide/guide/ui/images/rstudio-panes-labeled.png){width=62%}
+
+*Source: [Posit's RStudio Pane Layout guide](https://docs.posit.co/ide/user/ide/guide/ui/ui-panes.html).*
+
+### SPSS + dashboard tools
+
+**SPSS Statistics:** spreadsheet-style Data View and point-and-click analysis. Use menus and dialog boxes; no programming is needed. Check campus access first, or choose a **six-month student license**, where offered, through [IBM GradPack](https://www.ibm.com/products/spss-statistics/gradpack). Verify the edition and OS, run the vendor installer, and follow its activation instructions. Use [Workbook mode](https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=workbook-creating-opening-saving-output) for `.spwb`.
+
+**Dashboard add-ons:** Install [Tableau Desktop: Public Edition](https://www.tableau.com/academic/students) (Windows/macOS) or [Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop) (Windows). Both can also be paired with Python or R. Save locally rather than publishing private data.
+
+:::: {.columns}
+::: {.column width="33%"}
+![IBM SPSS Statistics Data Editor and its Data View tab](https://stats.libretexts.org/@api/deki/files/22843/DataEditor_Data_View_.png?revision=1){width=100%}
+
+[SPSS Data Editor](https://stats.libretexts.org/Workbench/Learning_Statistics_with_SPSS_-_A_Tutorial_for_Psychology_Students_and_Other_Beginners/03:_Getting_Started_with_SPSS/3.02:_Getting_Started_in_SPSS)
+:::
+::: {.column width="33%"}
+![Tableau Public dashboard showing example charts and a map](https://public.tableau.com/static/images/Su/SuperstoreDashboard_16732894221400/SuperstoreOverview/1.png?width=1300&height=850&deviceScaleFactor=1){width=100%}
+
+[Tableau Public example](https://public.tableau.com/app/profile/ben.butters7853/viz/SuperstoreDashboard_16732894221400/SuperstoreOverview)
+:::
+::: {.column width="34%"}
+![Power BI Desktop report showing the report canvas, a slicer, and editing panes](https://www.enjoysharepoint.com/wp-content/uploads/2025/07/Slicer-in-Power-BI-1536x610.png){width=100%}
+
+[Power BI Desktop example](https://www.enjoysharepoint.com/power-bi-slicer/)
+:::
+::::
+
+:::
+
+## In-class practice: one CSV, five tools
+
+[**Download the practice CSV**](ma340-practice-study-time.csv){download="ma340-practice-study-time.csv"} and save it beside your practice `.qmd`. It contains **12 fictional study sessions** with `session_id`, `study_method`, and `study_minutes`. Use the same data in each tool for the comparison. The SPSS exercise is for eligible majors.
+
+**Question:** How many sessions are in each study method, and what is the mean duration? In Tableau and Power BI, show those means in a chart and filter to **Solo**.
+
+::: {.panel-tabset}
+
+### Python
+
+In Positron, put this in a **Python** cell in a new Quarto document. Click **Preview** and compare the two means.
+
+```python
+import pandas as pd
+
+df = pd.read_csv("ma340-practice-study-time.csv")
+print(df.groupby("study_method")["study_minutes"].agg(["count", "mean"]))
+```
+
+### R
+
+In RStudio or Positron, put this in an **R** cell in a new Quarto document. Render and compare the two means.
+
+```r
+df <- read.csv("ma340-practice-study-time.csv")
+table(df$study_method)
+aggregate(study_minutes ~ study_method, data = df, FUN = mean)
+```
+
+### SPSS
+
+1. Go to **File → Import Data → CSV Data** and open `ma340-practice-study-time.csv`. Use the first row for variable names and check that `study_minutes` is numeric.
+2. Go to **Analyze → Compare Means → Means**. Move `study_minutes` into **Dependent List** and `study_method` into **Independent List**.
+3. In **Options**, check that **Mean** and **Number of Cases (N)** are in **Cell Statistics**. Click **Continue**, then **OK**. In the output, compare **N** and **Mean** for **Solo** and **Group**.
+
+[IBM's Means dialog guide](https://www.ibm.com/docs/en/SSLVMB_29.0.0/statistics_mainhelp_ddita/spss/base/idh_mean.html)
+
+### Tableau
+
+1. **Connect → Text File:** open the CSV. In a worksheet, drag `study_method` to **Columns** and `study_minutes` to **Rows**. Change **SUM** to **AVG**. Add `session_id` to **Tooltip** as **COUNT**.
+2. Add `study_method` to **Filters**, select both values, then choose **Show Filter**. Put the sheet on a **New Dashboard** and select **Solo** on the filter card.
+
+### Power BI
+
+1. **Get data → Text/CSV → Load.** Add a clustered column chart. Put `study_method` on **X-axis** and `study_minutes` on **Y-axis**, summarized by **Average**. Add `session_id` to **Tooltips** as **Count**.
+2. Add a **Slicer** using `study_method`. Select **Solo** and check that the chart changes.
+
+:::
+
+<details>
+<summary>Check your results</summary>
+
+**Solo:** 6 sessions, mean **25 minutes**. **Group:** 6 sessions, mean **34 minutes**. Filtering to Solo leaves one bar at **25 minutes**.
+
+</details>
