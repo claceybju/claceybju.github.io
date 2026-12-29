@@ -18,8 +18,8 @@ execute:
   message: false
   cache: false
 resources: 
-  - Describing_qualitative_Data.qmd
-  - Describing_qualitative_Data.pdf
+  - Describing_Qualitative_Data_Download.qmd
+  - Describing_Qualitative_Data_Download.pdf
 ---
 
 ## Exploring Qualitative Variables
@@ -34,12 +34,12 @@ resources:
 
 <div style="display: flex; gap: 15px; margin-top: 15px;">
 
-<a href="Describing_Qualitative_Data.qmd" download
+<a href="Describing_Qualitative_Data_Download.qmd" download
    style="display: inline-block; padding: 10px 20px; background-color: #0e8fcb; color: white; text-decoration: none; border-radius: 5px;">
    Download Qmd File
 </a>
 
-<a href="Describing_Qualitative_Data.pdf" download
+<a href="Describing_Qualitative_Data_Download.pdf" download
    style="display: inline-block; padding: 10px 20px; background-color: #e74c3c; color: white; text-decoration: none; border-radius: 5px;">
    Download PDF
 </a>
