@@ -18,8 +18,8 @@ execute:
   message: false
   cache: false
 resources: 
-  - Describing_Qualitative_Data_Download.qmd
-  - Describing_Qualitative_Data_Download.pdf
+  - files/Describing_Qualitative_Data_Download.qmd
+  - files/Describing_Qualitative_Data_Download.pdf
 ---
 
 ## Exploring Qualitative Variables

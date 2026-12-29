@@ -306,5 +306,474 @@
     "title": "Exploring Quantitative Variables",
     "section": "Empirical Rule (68‑95‑99.7 Rule)",
     "text": "Empirical Rule (68‑95‑99.7 Rule)\nFor bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n95% fall within 2 standard deviations\n99.7% fall within 3 standard deviations"
+  },
+  {
+    "objectID": "Untitled-1.html",
+    "href": "Untitled-1.html",
+    "title": "Test",
+    "section": "",
+    "text": "Hello World"
+  },
+  {
+    "objectID": "Untitled-1.html#test-slide",
+    "href": "Untitled-1.html#test-slide",
+    "title": "Test",
+    "section": "",
+    "text": "Hello World"
+  },
+  {
+    "objectID": "Unit-2.html",
+    "href": "Unit-2.html",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "",
+    "text": "Bus Number\nMaintenance\nAge\nMiles\nType\nBus-Mfg\nPassenger\n\n\n\n\n135\n329\n7\n853\nDiesel\nBluebird\n55 Passenger\n\n\n120\n503\n10\n883\nDiesel\nKeiser\n42 Passenger\n\n\n200\n505\n10\n822\nDiesel\nBluebird\n55 Passenger\n\n\n40\n466\n10\n865\nGasoline\nBluebird\n55 Passenger\n\n\n427\n359\n7\n751\nGasoline\nKeiser\n55 Passenger\n\n\n759\n546\n8\n870\nDiesel\nKeiser\n55 Passenger"
+  },
+  {
+    "objectID": "Unit-2.html#empirical-rule-689599.7-rule",
+    "href": "Unit-2.html#empirical-rule-689599.7-rule",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Empirical Rule (68‑95‑99.7 Rule)",
+    "text": "Empirical Rule (68‑95‑99.7 Rule)\nFor bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n\n95% fall within 2 standard deviations\n\n99.7% fall within 3 standard deviations"
+  },
+  {
+    "objectID": "Unit-2.html#normality",
+    "href": "Unit-2.html#normality",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Normality",
+    "text": "Normality\n\n\n\n\n\n\nMean:\n\n\n[1] 450.2875\n\n\nStandard Deviation:\n\n\n[1] 53.68596\n\n\nNormal Curve with Mu and Sigma:\n\n\n\n\n\n\n\nHistogram with Normal Curve:\n\n\n\n\n\n\n\n\nQQ-Plot\n\nx &lt;- df$Age\n\nqqnorm(x)\nqqline(x, col = \"red\")"
+  },
+  {
+    "objectID": "Unit-2.html#continuous",
+    "href": "Unit-2.html#continuous",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Continuous",
+    "text": "Continuous\n\n\n\n\n\n\nR Function:\n\n?pnorm\n\npnorm(2, 0, 1)\n\n[1] 0.9772499\n\npnorm(-2, 0, 1)\n\n[1] 0.02275013\n\npnorm(2, 0, 1) - pnorm(-2, 0, 1)\n\n[1] 0.9544997"
+  },
+  {
+    "objectID": "Unit-2.html#discrete",
+    "href": "Unit-2.html#discrete",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Discrete",
+    "text": "Discrete\n\nSlider for p\n\n\n\n\n\n\n\n\nComparison to Normal\nCheck \\[ np \\ge 5\\] and \\[ n(1-p) \\ge 5\\]"
+  },
+  {
+    "objectID": "Unit-2.html#theorem",
+    "href": "Unit-2.html#theorem",
+    "title": "Unit 2 - Normality, Probability & CLT",
+    "section": "Theorem",
+    "text": "Theorem\nThe distribution of sample means converges in distribution to a standard normal random variable, as the sample size n \\(\\to \\infty\\). Then, \\[ \\bar{X}_n\n\\;\\xrightarrow{d}\\;\n\\mathcal{Normal}\\] \\[ as \\ n \\to \\infty . \\]\n\nn &lt;- 40      # sample size\nB &lt;- 1000     # number of samples\n\n\nsample_means &lt;- numeric(B)\n\nfor (i in 1:B) {\n  sample_means[i] &lt;- mean(sample(df$Age, size = n, replace = TRUE))\n}\n\n\nplot_ly(\n  x = sample_means,\n  type = \"histogram\",\n  nbinsx = 30,\n  marker = list(color = \"steelblue\")\n) |&gt;\n  layout(\n    title = paste0(\"Histogram of Mean Ages (n = \", n, \")\"),\n    xaxis = list(title = \"Sample Means\"),\n    yaxis = list(title = \"Count\"),\n    bargap = 0.01\n  )\n\n\n\n\n\nOther ways to think about it: \\[ As \\ n \\to \\infty ,\\]\n\\[ \\frac{\\bar{X}_n - \\mu_x}{\\sigma_x / \\sqrt{n}}\n\\;\\xrightarrow{d}\\;\n\\mathcal{N}(0,1) \\]\nOR \\[ \\bar{X}_n \\approx \\mathcal{N}\\!\\left(\\mu_x,\\; \\frac{\\sigma_x^2}{n}\\right) \\]\nCLT Simulator"
+  },
+  {
+    "objectID": "Test Qaul File.html",
+    "href": "Test Qaul File.html",
+    "title": "Exploring Qualitative Variables",
+    "section": "",
+    "text": "import numpy as np\nimport plotly.express as px"
+  },
+  {
+    "objectID": "Test Qaul File.html#levels-of-measurement",
+    "href": "Test Qaul File.html#levels-of-measurement",
+    "title": "Exploring Qualitative Variables",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 1.2 - Levels of Measurement"
+  },
+  {
+    "objectID": "Test Qaul File.html#describing-qualitative-categorical-data",
+    "href": "Test Qaul File.html#describing-qualitative-categorical-data",
+    "title": "Exploring Qualitative Variables",
+    "section": "Describing Qualitative (Categorical) Data",
+    "text": "Describing Qualitative (Categorical) Data\n\nFrequency\nProportion\nMode (typical)\nVariability (coverage)\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 2.1"
+  },
+  {
+    "objectID": "Test Qaul File.html#students-home-state",
+    "href": "Test Qaul File.html#students-home-state",
+    "title": "Exploring Qualitative Variables",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\nstates = [\"CA\", \"FL\", \"GA\", \"International\", \"NC\", \"SC\", \"VA\"]\ncounts = [1, 2, 5, 3, 10, 18, 2]\n\nfig = px.bar(\n    x=states,\n    y=counts,\n    labels={\"x\": \"Home state\", \"y\": \"Number of students\"},\n    title=\"Southern Technical College (STC)\"\n)\n\nfig.update_layout(height=450, title_x=0.5)\nfig.show()\n\n\n\n                            \n                                            \n\n\nFigure 1: Results from a random sample of 41 students studying at STC during the spring semester of 2025.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html",
+    "title": "Analyzing Categorical Data",
+    "section": "",
+    "text": "Download a copy of this presentation as code or PDF:\n\n\n Download Qmd File \n Download PDF"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#exploring-qualitative-variables",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#exploring-qualitative-variables",
+    "title": "Analyzing Categorical Data",
+    "section": "",
+    "text": "Download a copy of this presentation as code or PDF:\n\n\n Download Qmd File \n Download PDF"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#levels-of-measurement",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#levels-of-measurement",
+    "title": "Analyzing Categorical Data",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 1.2 - Levels of Measurement"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#describing-qualitative-categorical-data",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#describing-qualitative-categorical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Qualitative (Categorical) Data",
+    "text": "Describing Qualitative (Categorical) Data\n\nFrequency\nProportion\nMode (typical)\nVariability (coverage)\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 2.1"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#students-home-state",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#students-home-state",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                        \n                                            \n\n\nFigure 1: Results from a random sample of 41 students studying at STC during the spring semester of 2025.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#students-home-state-1",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#students-home-state-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                        \n                                            \n\n\nFigure 2: Results from a random sample of 41 students studying at SU during the spring semester of 2025.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#levels-of-measurement-1",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#levels-of-measurement-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\n\n\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\nQuantitative Variables\n\nLevels\n\nInterval\nRatio\n\n\n\n\n. . .\n\n\n\n\n\n\nWarningTextbook Connection\n\n\n\n\n\nWarning! Coded Categorical Data\n\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 1.3 - Levels of Measurement\n\n\n\n\nExamples of Interval Level of Measurement (No True Zero)\n\nTemperature in Celsius (°C): 0°C does not mean “no temperature”; it’s just a reference point.\nTemperature in Fahrenheit (°F): 0°F does not indicate absence of heat.\nCalendar years: Year 0 or 2020 does not mean “no time”; differences matter, not ratios.\nIQ scores: An IQ of 0 does not mean no intelligence; scores only show relative differences.\nStandardized test scores (e.g., SAT, GRE): Zero is arbitrary and does not represent absence of ability.\nAltitude relative to sea level: Sea level (0 meters) is a reference point, not the absence of altitude.\nTime on a clock (e.g., 0:00 hours): Zero is a starting reference, not absence of time.\n\nKey Characteristics of Interval Measurement\n\nEqual intervals between values\nZero point is arbitrary\nDifferences are meaningful, but ratios are not (e.g., 20°C is not twice as hot as 10°C)"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nMeasurable (fixed intervals)\nContinuous vs Discrete\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapters 2 and 3"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#students-dc-wait-times",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#students-dc-wait-times",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s DC Wait Times",
+    "text": "Student’s DC Wait Times\n\n\n\n\n                        \n                                            \n\n\nFigure 3: Results from a random sample of 10,000 wait times going into the DC after chapel.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data-1",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nShape (modality, symmetry)\nCenter (mean, median, mode, mid-range)\nVariability (standard deviation, IQR, min, max)\nPosition (z-scores, percentiles, quartiles)\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapters 2 and 3"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-1",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\n\n\n\n                        \n                                            \n\n\nFigure 4: Weather data for two weeks in January.\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-2",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-2",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\nRel Freq\n\n\n\n\nSunny\n5\n0.357\n\n\nCloudy\n6\n0.429\n\n\nRainy\n3\n0.214\n\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-3",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#categorical-data-3",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nRel Freq\n\n\n\n\nSunny\n0.357\n\n\nCloudy\n0.429\n\n\nRainy\n0.214\n\n\n\n\n\n\n\n\n                        \n                                            \n\n\nFigure 5: Weather data for two weeks in January.\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nDays\nRel Freq\n\n\n\n\nSunny\n384\n0.526\n\n\nCloudy\n197\n0.270\n\n\nRainy\n149\n0.204\n\n\nTotal\n730\n\n\n\n\n\nProbability of an event\n\\[\n\\tiny{P(\\text{event}) = \\frac{\\text{number of occurrences of the event}}{\\text{total number of trials}}}\\]"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-1",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nProbability\n\n\n\n\nSunny\n0.526\n\n\nCloudy\n0.270\n\n\nRainy\n0.204\n\n\n\n\n\n\nWhat is the probability that a day is not sunny?\n\nWould it be possible for 25 days of a month to be sunny?\n\nWould it be surprising?"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-facts",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-facts",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability Facts",
+    "text": "Probability Facts\nFor an event \\(A\\)…\n\n\\(0 \\le P(A) \\le 1\\)\n\\(P(\\text{not } A) = 1 - P(A)\\)\nIf \\(A\\) and \\(B\\) are mutually exclusive events, then \\(P(A \\text{ or } B) = P(A) + P(B)\\)\n\n. . .\n\nEvents \\(A\\) and \\(B\\) are independent if the occurrence of event \\(B\\) does not change the probability of event \\(A\\).\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapter 4"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-2",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-2",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nJan–June\nJuly–Dec\n\n\n\n\nSunny\n0.506\n0.546\n\n\nCloudy\n0.268\n0.272\n\n\nRainy\n0.227\n0.182\n\n\n\n\nDoes the type of weather appear to depend on the time of year?"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-3",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-3",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n?\n\n\n\n\n\n\nWould it be possible for 23 days to be sunny?\n\nWould it be surprising?"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#consider-other-30-day-weather-samples",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#consider-other-30-day-weather-samples",
+    "title": "Analyzing Categorical Data",
+    "section": "Consider other 30 day weather samples",
+    "text": "Consider other 30 day weather samples\n10,000 random samples of 30 similar days were sampled and the proportion of sunny days calculated for each sample.\n\n\n\n\n                        \n                                            \n\n\nFigure 6: Simulated proportion of sunny days in 10,000 samples of 30 days.\n\n\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapter 6-3: Sampling Distributions"
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-4",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-4",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\nWould it be possible for 23 days to be sunny? Yes\nWould it be surprising? \\(\\small{\\frac{23}{30} \\approx 0.767}\\)\n\n\n\n\n                        \n                                            \n\n\nFigure 7: Out of 10,000 samples, 99.88% of samples were below 23/30 ≈ 0.767.\n\n\n\n\n\nThis is where I introduce the concept of 5% significance level.\nNext slide will show the 95% interval for the proportion of sunny days in a sample of 30 days."
+  },
+  {
+    "objectID": "docs/files/Describing_Qualitative_Data_Download.html#probability-5",
+    "href": "docs/files/Describing_Qualitative_Data_Download.html#probability-5",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\nIf the proportion of successes in a population is \\(p\\), 95% of all samples of size \\(n\\) will have a proportion of successes that falls between \\(p \\pm 1.96\\sqrt{\\frac{pq}{n}}\\).\n\n\n\n\n                        \n                                            \n\n\nFigure 8: Assuming \\(p=.526\\), we expect 95% of all samples of 30 days to have a proportion of sunny days that falls between 0.347 and 0.705.\n\n\n\n\n\nConfidence intervals will be covered in the next unit. Here we are introducing the concept of randomness in samples."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am Charles Lacey, the professor for this course. I have been teaching at Bob Jones University since 2019. I have a MS in Statistical Computing from the University of Central Florida, and am currently pursuing a PhD in Data Science from National University.\nView Syllabus"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html",
+    "href": "files/Describing_Qualitative_Data_Download.html",
+    "title": "Analyzing Categorical Data",
+    "section": "",
+    "text": "Download a copy of this presentation as code or PDF:\n\n\n Download Qmd File \n Download PDF"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#exploring-qualitative-variables",
+    "href": "files/Describing_Qualitative_Data_Download.html#exploring-qualitative-variables",
+    "title": "Analyzing Categorical Data",
+    "section": "",
+    "text": "Download a copy of this presentation as code or PDF:\n\n\n Download Qmd File \n Download PDF"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#levels-of-measurement",
+    "href": "files/Describing_Qualitative_Data_Download.html#levels-of-measurement",
+    "title": "Analyzing Categorical Data",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 1.2 - Levels of Measurement"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#describing-qualitative-categorical-data",
+    "href": "files/Describing_Qualitative_Data_Download.html#describing-qualitative-categorical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Qualitative (Categorical) Data",
+    "text": "Describing Qualitative (Categorical) Data\n\nFrequency\nProportion\nMode (typical)\nVariability (coverage)\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 2.1"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#students-home-state",
+    "href": "files/Describing_Qualitative_Data_Download.html#students-home-state",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                        \n                                            \n\n\nFigure 1: Results from a random sample of 41 students studying at STC during the spring semester of 2025.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#students-home-state-1",
+    "href": "files/Describing_Qualitative_Data_Download.html#students-home-state-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s Home State",
+    "text": "Student’s Home State\n\n\n\n\n                        \n                                            \n\n\nFigure 2: Results from a random sample of 41 students studying at SU during the spring semester of 2025.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#levels-of-measurement-1",
+    "href": "files/Describing_Qualitative_Data_Download.html#levels-of-measurement-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Levels of Measurement",
+    "text": "Levels of Measurement\n\n\nCategorical Variables\n\nLevels\n\nNominal\nOrdinal\n\n\n\nQuantitative Variables\n\nLevels\n\nInterval\nRatio\n\n\n\n\n. . .\n\n\n\n\n\n\nWarningTextbook Connection\n\n\n\n\n\nWarning! Coded Categorical Data\n\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Section 1.3 - Levels of Measurement\n\n\n\n\nExamples of Interval Level of Measurement (No True Zero)\n\nTemperature in Celsius (°C): 0°C does not mean “no temperature”; it’s just a reference point.\nTemperature in Fahrenheit (°F): 0°F does not indicate absence of heat.\nCalendar years: Year 0 or 2020 does not mean “no time”; differences matter, not ratios.\nIQ scores: An IQ of 0 does not mean no intelligence; scores only show relative differences.\nStandardized test scores (e.g., SAT, GRE): Zero is arbitrary and does not represent absence of ability.\nAltitude relative to sea level: Sea level (0 meters) is a reference point, not the absence of altitude.\nTime on a clock (e.g., 0:00 hours): Zero is a starting reference, not absence of time.\n\nKey Characteristics of Interval Measurement\n\nEqual intervals between values\nZero point is arbitrary\nDifferences are meaningful, but ratios are not (e.g., 20°C is not twice as hot as 10°C)"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data",
+    "href": "files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nMeasurable (fixed intervals)\nContinuous vs Discrete\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapters 2 and 3"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#students-dc-wait-times",
+    "href": "files/Describing_Qualitative_Data_Download.html#students-dc-wait-times",
+    "title": "Analyzing Categorical Data",
+    "section": "Student’s DC Wait Times",
+    "text": "Student’s DC Wait Times\n\n\n\n\n                        \n                                            \n\n\nFigure 3: Results from a random sample of 10,000 wait times going into the DC after chapel.\n\n\n\n\n\n*Data is artificially developed for illustration"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data-1",
+    "href": "files/Describing_Qualitative_Data_Download.html#describing-quantitative-numerical-data-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Describing Quantitative (Numerical) Data",
+    "text": "Describing Quantitative (Numerical) Data\n\nShape (modality, symmetry)\nCenter (mean, median, mode, mid-range)\nVariability (standard deviation, IQR, min, max)\nPosition (z-scores, percentiles, quartiles)\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapters 2 and 3"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#categorical-data",
+    "href": "files/Describing_Qualitative_Data_Download.html#categorical-data",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#categorical-data-1",
+    "href": "files/Describing_Qualitative_Data_Download.html#categorical-data-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\n\n\n\n\nSunny\n5\n\n\nCloudy\n6\n\n\nRainy\n3\n\n\n\n\n\n\n\n\n                        \n                                            \n\n\nFigure 4: Weather data for two weeks in January.\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#categorical-data-2",
+    "href": "files/Describing_Qualitative_Data_Download.html#categorical-data-2",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nDays\nRel Freq\n\n\n\n\nSunny\n5\n0.357\n\n\nCloudy\n6\n0.429\n\n\nRainy\n3\n0.214\n\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#categorical-data-3",
+    "href": "files/Describing_Qualitative_Data_Download.html#categorical-data-3",
+    "title": "Analyzing Categorical Data",
+    "section": "Categorical Data",
+    "text": "Categorical Data\n\n\n\n\n\nWeather\nRel Freq\n\n\n\n\nSunny\n0.357\n\n\nCloudy\n0.429\n\n\nRainy\n0.214\n\n\n\n\n\n\n\n\n                        \n                                            \n\n\nFigure 5: Weather data for two weeks in January.\n\n\n\n\n\n\n\n\nMutually exclusive\nFrequency, relative frequency\nPercentage, proportion, relative frequency\nMode and variability\nNominal vs ordinal"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nDays\nRel Freq\n\n\n\n\nSunny\n384\n0.526\n\n\nCloudy\n197\n0.270\n\n\nRainy\n149\n0.204\n\n\nTotal\n730\n\n\n\n\n\nProbability of an event\n\\[\n\\tiny{P(\\text{event}) = \\frac{\\text{number of occurrences of the event}}{\\text{total number of trials}}}\\]"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-1",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-1",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nProbability\n\n\n\n\nSunny\n0.526\n\n\nCloudy\n0.270\n\n\nRainy\n0.204\n\n\n\n\n\n\nWhat is the probability that a day is not sunny?\n\nWould it be possible for 25 days of a month to be sunny?\n\nWould it be surprising?"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-facts",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-facts",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability Facts",
+    "text": "Probability Facts\nFor an event \\(A\\)…\n\n\\(0 \\le P(A) \\le 1\\)\n\\(P(\\text{not } A) = 1 - P(A)\\)\nIf \\(A\\) and \\(B\\) are mutually exclusive events, then \\(P(A \\text{ or } B) = P(A) + P(B)\\)\n\n. . .\n\nEvents \\(A\\) and \\(B\\) are independent if the occurrence of event \\(B\\) does not change the probability of event \\(A\\).\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapter 4"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-2",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-2",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nJan–June\nJuly–Dec\n\n\n\n\nSunny\n0.506\n0.546\n\n\nCloudy\n0.268\n0.272\n\n\nRainy\n0.227\n0.182\n\n\n\n\nDoes the type of weather appear to depend on the time of year?"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-3",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-3",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\n\n\n\n\n\nWeather\nProbability\nExpected Out of 30 Days\n\n\n\n\nSunny\n0.526\n?\n\n\n\n\n\n\nWould it be possible for 23 days to be sunny?\n\nWould it be surprising?"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#consider-other-30-day-weather-samples",
+    "href": "files/Describing_Qualitative_Data_Download.html#consider-other-30-day-weather-samples",
+    "title": "Analyzing Categorical Data",
+    "section": "Consider other 30 day weather samples",
+    "text": "Consider other 30 day weather samples\n10,000 random samples of 30 similar days were sampled and the proportion of sunny days calculated for each sample.\n\n\n\n\n                        \n                                            \n\n\nFigure 6: Simulated proportion of sunny days in 10,000 samples of 30 days.\n\n\n\n\n\n\n\n\n\n\nTipTextbook Connection\n\n\n\n\n\nTriola, Chapter 6-3: Sampling Distributions"
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-4",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-4",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\nWould it be possible for 23 days to be sunny? Yes\nWould it be surprising? \\(\\small{\\frac{23}{30} \\approx 0.767}\\)\n\n\n\n\n                        \n                                            \n\n\nFigure 7: Out of 10,000 samples, 99.88% of samples were below 23/30 ≈ 0.767.\n\n\n\n\n\nThis is where I introduce the concept of 5% significance level.\nNext slide will show the 95% interval for the proportion of sunny days in a sample of 30 days."
+  },
+  {
+    "objectID": "files/Describing_Qualitative_Data_Download.html#probability-5",
+    "href": "files/Describing_Qualitative_Data_Download.html#probability-5",
+    "title": "Analyzing Categorical Data",
+    "section": "Probability",
+    "text": "Probability\nIf the proportion of successes in a population is \\(p\\), 95% of all samples of size \\(n\\) will have a proportion of successes that falls between \\(p \\pm 1.96\\sqrt{\\frac{pq}{n}}\\).\n\n\n\n\n                        \n                                            \n\n\nFigure 8: Assuming \\(p=.526\\), we expect 95% of all samples of 30 days to have a proportion of sunny days that falls between 0.347 and 0.705.\n\n\n\n\n\nConfidence intervals will be covered in the next unit. Here we are introducing the concept of randomness in samples."
+  },
+  {
+    "objectID": "Unit-2-CI.html",
+    "href": "Unit-2-CI.html",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "",
+    "text": "Data Import: Nursing Salary Data\nEmployee\nDepartment\nDeptScale\nStatus\nStatusNom\nStressLevel\nHighestDegreeEarned\nYearsofExperienceasof2016\n2012HourlyWage\n2013HourlyWage\n2014HourlyWage\n2015HourlyWage\n2016HourlyWage\n\n\n\n\n31952\nStaff Dev\n0\nFT\n1\n0\nBachelor\n9\n25.54\n25.56\n25.72\n26.80\n27.62\n\n\n33540\nStaff Dev\n0\nFT\n1\n0\nMaster\n13\n27.71\n28.31\n29.37\n29.85\n30.05\n\n\n38274\nStaff Dev\n0\nFT\n1\n0\nDiploma\n11\n24.14\n24.58\n24.74\n26.14\n27.06\n\n\n32490\nStaff Dev\n0\nFT\n1\n0\nAssociate\n10\n25.09\n25.11\n25.17\n26.37\n27.53\n\n\n34803\nStaff Dev\n0\nFT\n1\n0\nBachelor\n10\n25.84\n26.16\n27.08\n27.34\n29.02\n\n\n32915\nStaff Dev\n0\nFT\n1\n0\nAssociate\n27\n29.08\n29.14\n29.30\n29.70\n30.62\n\n\n37771\nStaff Dev\n0\nFT\n1\n0\nAssociate\n16\n26.08\n26.44\n26.44\n26.76\n27.10\n\n\n35608\nStaff Dev\n0\nFT\n1\n0\nAssociate\n7\n23.92\n24.60\n24.86\n25.10\n25.34\n\n\n37052\nInf Cont\n0\nFT\n1\n0\nBachelor\n15\n26.67\n26.96\n26.97\n27.07\n27.08\n\n\n38169\nInf Cont\n0\nFT\n1\n0\nAssociate\n26\n28.56\n28.59\n29.28\n29.77\n30.63"
+  },
+  {
+    "objectID": "Unit-2-CI.html#proportions",
+    "href": "Unit-2-CI.html#proportions",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "Proportions",
+    "text": "Proportions\n\nPoint Estimate\n\nWhat is the best point estimate for the population proportion?\n\n\n# Sample Mean\npe = length(which(NursesWages$HighestDegreeEarned == \"Master\"))/nrow(NursesWages)\n\nThe best point estimate for the proportion of all nurses with Master degrees in 2016 is the sample proportion, \\(\\hat{p}\\) = 0.105, from the 286 nurses randomly sampled.\n\n\nMargin of Error\n\nWhat is the appropriate Margin of Error for \\(\\hat{p}\\)?\n\nWhat is the most likely spread of \\(\\hat{p}\\)’s relative to \\(p\\)?\n\n\nRecall - Normal Approximation of the Binomial\nConsider the distribution of \\(\\hat{p}\\):\n\\[ \\hat{p} \\sim N\\!\\left(p,\\; \\frac{p(1-p)}{n}\\right)\\]\nFor \\(p=0.6\\),\n\n\n\n\n\n\nMore generally, for any \\(p\\), \\[Z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}} \\sim N(0,1)\\]\n\n\n\n\n\n\nSince, \\[ -z_{\\alpha/2} &lt; Z &lt; z_{\\alpha/2} \\]\n\\[ -z_{\\alpha/2} &lt; \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}} &lt; z_{\\alpha/2} \\]\n\\[ -z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt; \\hat{p} - p  &lt; z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\n\\[ -\\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt;  - p  &lt; -\\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\n\\[ \\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} &lt;  p  &lt; \\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{p(1-p)}{n}} \\]\nThus, \\[ MoE = z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} \\]\n\n\n\nConfidence Interval\n\\[ \\hat{p}-z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} &lt;  p  &lt; \\hat{p} + z_{\\alpha/2}*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} \\]\n\\[ \\hat{p}-MoE &lt;  p  &lt; \\hat{p} + MoE \\]\n\n\nExample:\nCheck Assumptions:\n\nnrow(NursesWages)*pe \n\n[1] 30\n\nnrow(NursesWages)*(1-pe) \n\n[1] 256\n\n\nMargin of Error for our sample of 286 nurses is approximaterly,\n\nalpha = .05\nMoE = -qnorm(alpha/2)*sqrt(pe*(1-pe)/nrow(NursesWages))\nMoE\n\n[1] 0.03551237\n\n\nConfidence Interval\n\nUB = pe + MoE\nLB = pe - MoE\n\nWith 95% confidence, the actual percentage of nurses with master degrees is between 6.94% and 14.04% in 2016."
+  },
+  {
+    "objectID": "Unit-2-CI.html#means",
+    "href": "Unit-2-CI.html#means",
+    "title": "Unit 2 - Confidence Intervals",
+    "section": "Means",
+    "text": "Means\n\nPoint Estimate\nWhat is the best point estimate for the population mean?\n\n# Sample Mean\npe = mean(NursesWages$`2016HourlyWage`)\n\nThe best point estimate for all hourly wages of nurses in 2016 is the sample mean of $27.32 from the 286 nurses randomly sampled."
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html",
+    "href": "Unit1_Quant_Descriptives.html",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "Shape (modality, symmetry)\n\nCenter (mean, median, mode, mid-range)\n\nVariability (standard deviation, IQR, min, max)\n\nPosition (z-scores, percentiles, quartiles)\n\nEmpirical Rule\n\n\n\n\nBuild a histogram of the High Temperature with 25 bars. The base R function is hist() but you may use any histogram function/library.\n\nhist(df$HighTemp_F, breaks = 24)\n\n\n\n\n\n\n\n\n\n\nModality refers to the number of peaks (“modes”) in a distribution of data. Does modality depend on the number of bars in the histogram?\nThis is an example of a Bi-modal with warm and colder temperatures forming 2 peaks.\n\nhist(df$AvgTemp_F)\n\n\n\n\n\n\n\n\n\n\n\nSymmetry\n- A distribution is symmetric when its left and right sides are mirror images.\n- The mean, median, and mode are all located at the center (we’ll calculate each later).\nExample:\n\nhist(rnorm(1000))\n\n\n\n\n\n\n\n\n\n\n\nNot Symmetric.\n\nSkewness is a measures the asymmetry.\n\nSkewed Right Example:\n\nhist(df$Precipitation_in, breaks = 24)\n\n\n\n\n\n\n\n\nSkewness is an idea and a numerical measure that describes the asymmetry.\n- Skewness = 0 means perfectly symmetrical.\n- Positive is skewed right and negative is skewed left.\n\n# Load the moments package to use the Skewness function. \nlibrary(moments)\nskewness(df$Precipitation_in)\n\n[1] 2.645865\n\n\n\n\n\n\n\n\n\nThe sample mean is denoted with a \\(\\bar{x}\\)\n\nmean(df$HighTemp_F)\n\n[1] 69.59452\n\nmean(df$Precipitation_in)\n\n[1] 0.1231233\n\n\n\n\n\n\nmedian(df$HighTemp_F)\n\n[1] 69\n\n\n\n\n\nFinding the “Mode” of a continuous variable makes no sense. Examining the Modality of the distribution through a histogram should give an approximation of the center.\n\nmode(df$HighTemp_F)\n\n[1] \"numeric\"\n\n\n\n\n\n\n\n\nAverage or typical distance from the mean. The sample standard deviation is denoted with an \\(s\\).\n\nsd(df$HighTemp_F)\n\n[1] 14.2532\n\n\n\n\n\nMiddle 50% of the data.\n\\[ IQR = Q_3-Q_1 \\]\n\nIQR(df$HighTemp_F)\n\n[1] 27\n\n\n\n\n\n\nmin(df$HighTemp_F)\n\n[1] 38\n\nmax(df$HighTemp_F)\n\n[1] 101\n\nrange(df$HighTemp_F)\n\n[1]  38 101\n\n\nRange = Max - Min = 63\n\n\n\n\nWhere does a specific value falls relative to the rest of the data?\n### Z-score\nHow many standard deviations a value is from the mean?\n\\[ z = \\frac{Deviation\\ from\\ the\\ mean}{Standard\\ deviation} = \\frac{x - \\bar{x}}{s}\\] - Positive z-score → above mean\n- Negative z-score → below mean\nFind the Z-score for the High temperature on 1/1/25:\n\n(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)\n\n[1] -0.04171136\n\n\nFind the z-scores for the column of Hight Temeratures”\n\n(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)\n\n[1] -0.04171136\n\n\nThere’s a build in function for “scaling a variable”:\n\nscaled_HighTemp = scale(df$HighTemp_F)\nscaled_HighTemp[1:5]\n\n[1] -0.04171136  0.16876763 -0.04171136  0.65988529  0.23892730\n\n\n\n\n\nThe datapoint below which #% of obervations fall.\n\nThe Quartiles are the 25th, 50th and 75th percentiles.\n\n\n#this function find any percentile. \nquantile(df$HighTemp_F, c(.1, .25, .5, .75, .9))\n\n10% 25% 50% 75% 90% \n 51  56  69  83  87 \n\n\n\n\n\n\nFor bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n\n95% fall within 2 standard deviations\n\n99.7% fall within 3 standard deviations"
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#describing-quantitative-numerical-data",
+    "href": "Unit1_Quant_Descriptives.html#describing-quantitative-numerical-data",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "Shape (modality, symmetry)\n\nCenter (mean, median, mode, mid-range)\n\nVariability (standard deviation, IQR, min, max)\n\nPosition (z-scores, percentiles, quartiles)\n\nEmpirical Rule"
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#shape",
+    "href": "Unit1_Quant_Descriptives.html#shape",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "Build a histogram of the High Temperature with 25 bars. The base R function is hist() but you may use any histogram function/library.\n\nhist(df$HighTemp_F, breaks = 24)\n\n\n\n\n\n\n\n\n\n\nModality refers to the number of peaks (“modes”) in a distribution of data. Does modality depend on the number of bars in the histogram?\nThis is an example of a Bi-modal with warm and colder temperatures forming 2 peaks.\n\nhist(df$AvgTemp_F)\n\n\n\n\n\n\n\n\n\n\n\nSymmetry\n- A distribution is symmetric when its left and right sides are mirror images.\n- The mean, median, and mode are all located at the center (we’ll calculate each later).\nExample:\n\nhist(rnorm(1000))\n\n\n\n\n\n\n\n\n\n\n\nNot Symmetric.\n\nSkewness is a measures the asymmetry.\n\nSkewed Right Example:\n\nhist(df$Precipitation_in, breaks = 24)\n\n\n\n\n\n\n\n\nSkewness is an idea and a numerical measure that describes the asymmetry.\n- Skewness = 0 means perfectly symmetrical.\n- Positive is skewed right and negative is skewed left.\n\n# Load the moments package to use the Skewness function. \nlibrary(moments)\nskewness(df$Precipitation_in)\n\n[1] 2.645865"
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#center",
+    "href": "Unit1_Quant_Descriptives.html#center",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "The sample mean is denoted with a \\(\\bar{x}\\)\n\nmean(df$HighTemp_F)\n\n[1] 69.59452\n\nmean(df$Precipitation_in)\n\n[1] 0.1231233\n\n\n\n\n\n\nmedian(df$HighTemp_F)\n\n[1] 69\n\n\n\n\n\nFinding the “Mode” of a continuous variable makes no sense. Examining the Modality of the distribution through a histogram should give an approximation of the center.\n\nmode(df$HighTemp_F)\n\n[1] \"numeric\""
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#variability-or-measures-of-spread",
+    "href": "Unit1_Quant_Descriptives.html#variability-or-measures-of-spread",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "Average or typical distance from the mean. The sample standard deviation is denoted with an \\(s\\).\n\nsd(df$HighTemp_F)\n\n[1] 14.2532\n\n\n\n\n\nMiddle 50% of the data.\n\\[ IQR = Q_3-Q_1 \\]\n\nIQR(df$HighTemp_F)\n\n[1] 27\n\n\n\n\n\n\nmin(df$HighTemp_F)\n\n[1] 38\n\nmax(df$HighTemp_F)\n\n[1] 101\n\nrange(df$HighTemp_F)\n\n[1]  38 101\n\n\nRange = Max - Min = 63"
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#position",
+    "href": "Unit1_Quant_Descriptives.html#position",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "Where does a specific value falls relative to the rest of the data?\n### Z-score\nHow many standard deviations a value is from the mean?\n\\[ z = \\frac{Deviation\\ from\\ the\\ mean}{Standard\\ deviation} = \\frac{x - \\bar{x}}{s}\\] - Positive z-score → above mean\n- Negative z-score → below mean\nFind the Z-score for the High temperature on 1/1/25:\n\n(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)\n\n[1] -0.04171136\n\n\nFind the z-scores for the column of Hight Temeratures”\n\n(df$HighTemp_F[1] - mean(df$HighTemp_F))/sd(df$HighTemp_F)\n\n[1] -0.04171136\n\n\nThere’s a build in function for “scaling a variable”:\n\nscaled_HighTemp = scale(df$HighTemp_F)\nscaled_HighTemp[1:5]\n\n[1] -0.04171136  0.16876763 -0.04171136  0.65988529  0.23892730\n\n\n\n\n\nThe datapoint below which #% of obervations fall.\n\nThe Quartiles are the 25th, 50th and 75th percentiles.\n\n\n#this function find any percentile. \nquantile(df$HighTemp_F, c(.1, .25, .5, .75, .9))\n\n10% 25% 50% 75% 90% \n 51  56  69  83  87"
+  },
+  {
+    "objectID": "Unit1_Quant_Descriptives.html#empirical-rule-689599.7-rule",
+    "href": "Unit1_Quant_Descriptives.html#empirical-rule-689599.7-rule",
+    "title": "Exploring Quantitative Variables",
+    "section": "",
+    "text": "For bell‑shaped, uni-modal, symmetric distributions:\n\n68% of data fall within 1 standard deviation of the mean\n\n95% fall within 2 standard deviations\n\n99.7% fall within 3 standard deviations"
   }
 ]

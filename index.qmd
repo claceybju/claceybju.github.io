@@ -1,5 +1,5 @@
 ---
-title: "Applied Statistics – Tentative Schedule"
+title: "Ma 340 - Applied Statistics"
 format:
   html:
     toc: false
@@ -7,7 +7,11 @@ format:
 page-layout: full
 ---
 
-Welcome to the first draft of the website for my Applied Statistics course. This site is a work in progress, and I will be adding more content as the semester progresses.
+### Course Files
+
+[Ma 340 Syllabus](files/Ma-242-Syllabus.pdf)
+
+### Tentative Schedule
 
 <style>
 /* Styles the Markdown table after Quarto renders it to HTML. */
