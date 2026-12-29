@@ -1,6 +1,4 @@
 ---
-title: "Exploring Qualitative Variables"
-subtitle: "Ma 340 Applied Statistics"
 format:
   revealjs:
     slide-number: true
@@ -13,12 +11,41 @@ format:
     logo: AS Color LogoLarge cropped.png
     css: styles.css
     scrollable: true
+
 execute:
   echo: false
   warning: false
   message: false
   cache: false
+resources: 
+  - Describing_qualitative_Data.qmd
+  - Describing_qualitative_Data.pdf
 ---
+
+## Exploring Qualitative Variables
+
+<br>
+
+### *Ma 340 Applied Statistics*
+
+<div style="position: absolute; bottom: 50px; left: 0; width: 100%;">
+
+<p>Download a copy of this presentation as code or PDF:</p>
+
+<div style="display: flex; gap: 15px; margin-top: 15px;">
+
+<a href="Describing_Qualitative_Data.qmd" download
+   style="display: inline-block; padding: 10px 20px; background-color: #0e8fcb; color: white; text-decoration: none; border-radius: 5px;">
+   Download Qmd File
+</a>
+
+<a href="Describing_Qualitative_Data.pdf" download
+   style="display: inline-block; padding: 10px 20px; background-color: #e74c3c; color: white; text-decoration: none; border-radius: 5px;">
+   Download PDF
+</a>
+
+</div>
+</div>
 
 ```{r}
 #| include: false
@@ -362,11 +389,12 @@ $$
 
 ::: {.column width="55%"}
 
-Would it be possible for 25 days of a month to be Sunny? Would it be surprising?
+::: {.incremental}
 
-. . . 
-
-What is the probability that a day is not Sunny?
+- What is the probability that a day is not sunny?  
+- Would it be possible for 25 days of a month to be sunny?  
+  - Would it be surprising?
+:::
 
 :::
 
@@ -382,32 +410,71 @@ For an event $A$…
 
 . . . 
 
-> Events $A$ and $B$ are *independent* if the occurrence of event $B$ does not change the probability of event $A$.
+> Events $A$ and $B$ are ***independent*** if the occurrence of event $B$ does not change the probability of event $A$.
 
 ::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.5em; width: 100%;"}
-Triola, Chapters 4
+Triola, Chapter 4
 :::
 
 ## Probability
 
+:::: {.columns}
+
+::: {.column width="45%"}
 | Weather | Jan–June | July–Dec |
 |:--------|---------:|---------:|
 | Sunny   | 0.506    | 0.546    |
 | Cloudy  | 0.268    | 0.272    |
 | Rainy   | 0.227    | 0.182    |
 
+:::
+
+::: {.column width="55%"}
+
 Does the type of weather appear to depend on the time of year?
+
+:::
+
+::::
+
+## Probability
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+| Weather | Probability | Expected Out of 30 Days |
+|:-|---:|---:|
+| Sunny   | 0.526       | ?                       |
+
+:::
+
+::: {.column width="45%"}
+
+::: {.incremental}
+
+- Would it be possible for 23 days to be sunny?  
+  - Would it be surprising?
+:::
+
+:::
+
+::::
+
+## Consider other 30 day weather samples {.smaller}
+
+10,000 random samples of 30 similar days were sampled and the proportion of sunny days calculated for each sample. 
 
 ```{python}
 #| label: sunny-sim
-# Simulated proportion of Sunny days in 10,000 samples of 30 days
+# Simulated proportion of sunny days in 10,000 samples of 30 days
 p = 0.526
 n = 30
 rng = np.random.default_rng(1)
 sunny_prop = rng.binomial(n, p, size=10000) / n
 
 def sunny_plot(show_sample=False):
-    fig = px.histogram(x=sunny_prop, nbins=31,
+    fig = px.histogram(x=sunny_prop, nbins=10,
                        labels={"x": "Proportion of Sunny days"},
                        title="Sunny Weather from 30 Randomly Selected Days")
     fig.update_layout(height=400, title_x=0.5, yaxis_title="Number of samples", bargap=0.05)
@@ -416,91 +483,56 @@ def sunny_plot(show_sample=False):
     return fig
 ```
 
-## Probability
-
-| Weather | Probability | Expected Out of 30 Days |
-|:--------|------------:|------------------------:|
-| Sunny   | 0.526       | ?                       |
-
-Would it be possible for 23 days to be Sunny? Would it be surprising?
-
 ```{python}
 #| label: fig-sunny-1
+#| fig-cap: "Simulated proportion of sunny days in 10,000 samples of 30 days."
 sunny_plot().show()
 ```
 
-::: notes
-? = 15.8
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.5em; width: 100%;"}
+Triola, Chapter 6-3: Sampling Distributions
 :::
 
-## Probability
+## Probability {.smaller}
 
-| Weather | Probability | Expected Out of 30 Days |
-|:--------|------------:|------------------------:|
-| Sunny   | 0.526       | 15.8                    |
+Would it be possible for 23 days to be sunny? [Yes]{style="color: red;"}
 
-Would it be possible for 23 days to be Sunny? [Yes]{style="color: red;"}
+Would it be surprising? [$\small{\frac{23}{30} \approx 0.767}$]{style="color: red;"}
 
-Would it be surprising? $\frac{23}{30} \approx 0.767$
 
 ```{python}
+#| include: false
+x = 23 / 30
+percentile = np.mean(sunny_prop <= x) * 100
+print(f"Percentile: {percentile:.2f}%")
+```
+```{python}
 #| label: fig-sunny-2
+#| fig-cap: "Out of 10,000 samples, 99.88% of samples were below 23/30 ≈ 0.767."
+
+
 sunny_plot(show_sample=True).show()
 ```
 
-## Probability
+::: {.notes}
+This is where I introduce the concept of 5% significance level.  
+Next slide will show the 95% interval for the proportion of sunny days in a sample of 30 days.
+:::
 
-| Weather | Probability | Expected Out of 30 Days |
-|:--------|------------:|------------------------:|
-| Sunny   | 0.526       | 15.8                    |
 
-Would it be possible for 23 days to be Sunny? Yes
+## Probability {.smaller}
 
-Would it be surprising? [Yes]{style="color: red;"}
-
-[We expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between **0.347** and **0.705**.]{style="color: red;"}
-
-## Probability
-
-| Weather | Probability | Expected Out of 30 Days |
-|:--------|------------:|------------------------:|
-| Sunny   | 0.526       | 15.8                    |
-
-[We expect 95% of all samples of 30 days to have a proportion of Sunny days that falls between **0.347** and **0.705**.]{style="color: red;"}
+If the proportion of successes in a population is $p$, 95% of all samples of size $n$ will have a proportion of successes that falls between $p \pm 1.96\sqrt{\frac{pq}{n}}$.
 
 ```{python}
 #| label: fig-sunny-3
+#| fig-cap: "Assuming $p=.526$, we expect 95% of all samples of 30 days to have a proportion of sunny days that falls between **0.347** and **0.705**."
 fig = sunny_plot(show_sample=True)
-fig.add_vline(x=0.347, line_dash="dash")
-fig.add_vline(x=0.705, line_dash="dash")
-
+fig.add_vline(x=0.347, line_dash="dash", annotation_text="0.347").add_vline(x=0.705, line_dash="dash", annotation_text="0.705")
 ```
 
-## Probability
 
-If the proportion of successes in a population is $p$,
+::: {.notes}
+Confidence intervals will be covered in the next unit. Here we are introducing the concept of randomness in samples. 
+:::
 
-95% of all samples of size $n$ will have a proportion of successes that falls between
-
-$$p \pm 1.96\sqrt{\frac{pq}{n}}$$
-
-```{python}
-#| label: fig-normal
-x = np.linspace(-4, 4, 400)
-y = np.exp(-x**2 / 2) / np.sqrt(2 * np.pi)
-
-fig = px.line(x=x, y=y)
-fig.add_vline(x=-1.96, line_dash="dash", annotation_text="p − 1.96√(pq/n)", annotation_position="top left")
-fig.add_vline(x=0, annotation_text="p")
-fig.add_vline(x=1.96, line_dash="dash", annotation_text="p + 1.96√(pq/n)")
-fig.update_layout(height=320, xaxis_visible=False, yaxis_visible=False)
-
-```
-
-## Probability
-
-If the proportion of successes in a population is $p$,
-
-95% of all samples of size $n$ will have a proportion of successes that falls between
-
-$$p \pm 1.96\sqrt{\frac{pq}{n}}$$
