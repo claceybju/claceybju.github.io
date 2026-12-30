@@ -27,6 +27,12 @@ table td {
   vertical-align: middle;
 }
 
+/* Left border of the first column */
+table th:first-child,
+table td:first-child {
+  border-left: 1px solid var(--bs-border-color);
+}
+
 /* Preserve column widths and alignment */
 table th:nth-child(1), table td:nth-child(1) {
   width: 12%;
@@ -54,67 +60,66 @@ table th:nth-child(4), table td:nth-child(4) {
 }
 </style>
 
-
 | Date | Day | Class Topic | Assignments |
 |:--:|:-:|:--------|:------|
-| Jan-13 | W | <span style="color:#000000">Overview of Statistics & Sampling Methods [\[Slides\]](lectures/Overview-and-Sampling-Methods.qmd){target="_blank"}</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design - Homework)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
-| Jan-14 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"><strong>Project Overview</strong></span> |
-| Jan-15 | F | <span style="color:#000000">[Software Overview](lectures/Software_Overview_Updated.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Jan-18 | M | <span style="color:#000000">Qualitative Descriptives/ Empirical Probabilities [\[Slides\]](lectures/Describing_Qualitative_Data.qmd){target="_blank"}</span> | <span style="color:#000000"> </span> |
-| Jan-20 | W | <span style="color:#000000">Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd)</span> | <span style="color:#000000"> </span> |
-| Jan-21 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Jan-22 | F | <span style="color:#000000">Software Application</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Jan-25 | M | <span style="color:#000000">Measures of Position</span> | <span style="color:#000000"> </span> |
-| Jan-27 | W | <span style="color:#000000">Review</span> | <span style="color:#000000"> </span> |
-| Jan-28 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"><strong>EXP - Part 1 Due</strong></span> |
-| Jan-29 | F | <span style="color:#000000"><strong>Test 1</strong></span> | <span style="color:#C00000">BD</span><span style="color:#000000">, </span><span style="color:#00B0F0">NS</span> |
-| Feb-01 | M | <span style="color:#000000">Normality</span> | &nbsp; |
-| Feb-03 | W | <span style="color:#000000">Probability &amp; CLT</span> | <span style="color:#000000"> </span> |
-| Feb-04 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Feb-05 | F | <span style="color:#000000">Software Application</span> | <span style="color:#00B0F0">NS</span> |
-| Feb-08 | M | <span style="color:#000000">CI - Proportions</span> | <span style="color:#000000"> </span> |
-| Feb-10 | W | <span style="color:#000000">CI - Means</span> | <span style="color:#000000"> </span> |
-| Feb-11 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Feb-12 | F | <span style="color:#000000">Software Application</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Feb-15 | M | <span style="color:#000000">CI - 2 </span><span style="color:#000000">Populations</span> | <span style="color:#000000"> </span> |
-| Feb-17-19 | W-F | <span style="color:#000000">Bible Conference</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, </span><span style="color:#00B0F0">NS</span> |
-| Feb-22 | M | <span style="color:#000000">Review</span> | <span style="color:#000000"> </span> |
-| Feb-24 | W | <span style="color:#000000"><strong>Test 2</strong></span> | <span style="color:#000000"> </span> |
-| Feb-25 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Feb-26 | F | <span style="color:#000000">Software Application</span> | <span style="color:#00B0F0">NS</span> |
-| Mar-01 | M | <span style="color:#000000">HT - Proportions (1 pop)</span> | <span style="color:#000000"> </span> |
-| Mar-03 | W | <span style="color:#000000">HT - Means (1 pop)</span> | <span style="color:#000000"> </span> |
-| Mar-04 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"><strong>EXP - Part 2: Meeting Due</strong></span> |
-| Mar-05 | F | <span style="color:#000000">Software Application</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Mar-08 | M | <span style="color:#000000">HT - Proportions (2 pop)</span> | <span style="color:#000000"> </span> |
-| Mar-10 | W | <span style="color:#000000">HT - Variance (2 pop)</span> | <span style="color:#000000"> </span> |
-| Mar-11 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Mar-12 | F | <span style="color:#000000">Software Application</span> | <span style="color:#000000">Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Mar-15 | M | <span style="color:#000000">HT - Means (2 pop)</span> | <span style="color:#000000"> </span> |
-| Mar-17 | W | <span style="color:#000000">Review</span> | <span style="color:#000000"> </span> |
-| Mar-18 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Mar-19 | F | <span style="color:#000000"><strong>Test 3</strong></span> | <span style="color:#C00000">BD</span><span style="color:#000000">, </span><span style="color:#00B0F0">NS</span> |
-| Mar. 22-26 | &nbsp; | <strong>Spring Break</strong> | &nbsp; |
-| Mar-29 | M | <span style="color:#000000">HT - ANOVA</span> | <span style="color:#000000"> </span> |
-| Mar-31 | W | <span style="color:#000000">HT - ANOVA</span> | <span style="color:#000000"> </span> |
-| Apr-01 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Apr-02 | F | <span style="color:#000000">HT - Independence</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span><span style="color:#00B0F0">*</span> |
-| Apr-05 | M | <span style="color:#000000">Review</span><span style="color:#000000"> </span><span style="color:#000000">/</span><span style="color:#000000"> Software Application</span> | <span style="color:#000000"> </span><span style="color:#C00000">BD</span><span style="color:#C00000"> (Short)</span>, Quiz |
-| Apr-07 | W | <span style="color:#000000"><strong>Test 4</strong></span><span style="color:#000000"><strong> (Software Only)</strong></span> | <span style="color:#000000"> </span> |
-| Apr-08 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Apr-09 | F | <span style="color:#000000">Correlation</span><span style="color:#000000"> </span><span style="color:#000000">/</span><span style="color:#000000"> Regression</span> | <span style="color:#00B0F0">NS</span><span style="color:#00B0F0">*</span><span style="color:#000000"> </span><span style="color:#000000"><br/></span><span style="color:#000000"><strong>EXP - Part 3: Meeting Due</strong></span> |
-| Apr-12 | M | <span style="color:#000000">Regression</span> | <span style="color:#000000"> </span> |
-| Apr-14 | W | <span style="color:#000000">University Service Day</span> | <span style="color:#000000"> </span> |
-| Apr-15 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Apr-16 | F | <span style="color:#000000">Special Topics in </span><span style="color:#000000">Regression</span> | <span style="color:#000000">Quiz, </span><span style="color:#00B0F0">NS</span><span style="color:#00B0F0">*</span> |
-| Apr-19 | M | <span style="color:#000000">Software Application</span><span style="color:#000000"> / Review</span> | <span style="color:#000000"> </span> |
-| Apr-21 | W | <span style="color:#000000"><strong>Test 5</strong></span> | <span style="color:#000000"> </span> |
-| Apr-22 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span><span style="color:#00B0F0">*</span><span style="color:#000000"><br/></span> |
-| Apr-23 | F | <span style="color:#000000">Visual Communication</span> | &nbsp; |
-| Apr-26 | M | <span style="color:#000000">Ethics in Data Analysis</span> | <span style="color:#000000"> </span><span style="color:#000000"><strong>EXP - Final Deliverables Due</strong></span> |
-| Apr-28 | W | <span style="color:#000000">Review</span> | <span style="color:#000000"> </span> |
-| Apr-29 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
-| Apr-30 | F | <span style="color:#000000">Review</span> | <span style="color:#00B0F0">NS</span><span style="color:#00B0F0">*</span><span style="color:#00B0F0"><br/></span><span style="color:#000000"><strong>EXP - Reflection Due</strong></span> |
-| May-04 | T | <span style="color:#000000"><strong>Final Exam</strong></span> | <span style="color:#000000"><strong>9:30–10:40 a.m.</strong></span> |
+| Jan-13 | W | Overview of Statistics & Sampling Methods [[Slides]](lectures/Overview-and-Sampling-Methods.qmd){target="_blank"} | <span style="color:#C00000">BD</span> (Banana Design - Homework)<br/>Quiz (Content Quiz)<br/><span style="color:#00B0F0">NS</span> (Reading Quiz) |
+| Jan-14 | Th | *EXP Space* | [**Project Overview**](project/Project_Instructions_Updated.qmd#the-assignment) |
+| Jan-15 | F | [Software Overview](lectures/Software_Overview_Updated.qmd) | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span> |
+| Jan-18 | M | Qualitative Descriptives/ Empirical Probabilities [[Slides]](lectures/Describing_Qualitative_Data.qmd){target="_blank"} | |
+| Jan-20 | W | Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd) | |
+| Jan-21 | Th | *EXP Space* | |
+| Jan-22 | F | Software Application | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span> |
+| Jan-25 | M | Measures of Position | |
+| Jan-27 | W | Review | |
+| Jan-28 | Th | *EXP Space* | **EXP - Part 1 Due** |
+| Jan-29 | F | **Test 1** | <span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span> |
+| Feb-01 | M | Normality | |
+| Feb-03 | W | Probability & CLT | |
+| Feb-04 | Th | *EXP Space* | |
+| Feb-05 | F | Software Application | <span style="color:#00B0F0">NS</span> |
+| Feb-08 | M | CI - Proportions | |
+| Feb-10 | W | CI - Means | |
+| Feb-11 | Th | *EXP Space* | |
+| Feb-12 | F | Software Application | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span> |
+| Feb-15 | M | CI - 2 Populations | |
+| Feb-17-19 | W-F | Bible Conference | <span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span> |
+| Feb-22 | M | Review | |
+| Feb-24 | W | **Test 2** | |
+| Feb-25 | Th | *EXP Space* | |
+| Feb-26 | F | Software Application | <span style="color:#00B0F0">NS</span> |
+| Mar-01 | M | HT - Proportions (1 pop) | |
+| Mar-03 | W | HT - Means (1 pop) | |
+| Mar-04 | Th | *EXP Space* | **EXP - Part 2: Meeting Due** |
+| Mar-05 | F | Software Application | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span> |
+| Mar-08 | M | HT - Proportions (2 pop) | |
+| Mar-10 | W | HT - Variance (2 pop) | |
+| Mar-11 | Th | *EXP Space* | |
+| Mar-12 | F | Software Application | Quiz, <span style="color:#00B0F0">NS</span> |
+| Mar-15 | M | HT - Means (2 pop) | |
+| Mar-17 | W | Review | |
+| Mar-18 | Th | *EXP Space* | |
+| Mar-19 | F | **Test 3** | <span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span> |
+| Mar. 22-26 | &nbsp; | **Spring Break** | |
+| Mar-29 | M | HT - ANOVA | |
+| Mar-31 | W | HT - ANOVA | |
+| Apr-01 | Th | *EXP Space* | |
+| Apr-02 | F | HT - Independence | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span> |
+| Apr-05 | M | Review / Software Application | <span style="color:#C00000">BD (Short)</span>, Quiz |
+| Apr-07 | W | **Test 4 (Software Only)** | |
+| Apr-08 | Th | *EXP Space* | |
+| Apr-09 | F | Correlation / Regression | <span style="color:#00B0F0">NS*</span><br/>**EXP - Part 3: Meeting Due** |
+| Apr-12 | M | Regression | |
+| Apr-14 | W | University Service Day | |
+| Apr-15 | Th | *EXP Space* | |
+| Apr-16 | F | Special Topics in Regression | Quiz, <span style="color:#00B0F0">NS*</span> |
+| Apr-19 | M | Software Application / Review | |
+| Apr-21 | W | **Test 5** | |
+| Apr-22 | Th | *EXP Space* | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span> |
+| Apr-23 | F | Visual Communication | |
+| Apr-26 | M | Ethics in Data Analysis | **EXP - Final Deliverables Due** |
+| Apr-28 | W | Review | |
+| Apr-29 | Th | *EXP Space* | |
+| Apr-30 | F | Review | <span style="color:#00B0F0">NS*</span><br/>**EXP - Reflection Due** |
+| May-04 | T | **Final Exam** | **9:30–10:40 a.m.** |
 
-<div class="schedule-note"><span style="color:#00B0F0">*Nake</span><span style="color:#00B0F0">d</span><span style="color:#00B0F0"> Statistics Quizzes do not have a late penalty.</span></div>
+<div class="schedule-note"><span style="color:#00B0F0">*Naked Statistics Quizzes do not have a late penalty.</span></div>
