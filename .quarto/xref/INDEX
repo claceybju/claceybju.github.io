@@ -38,5 +38,17 @@
   "project/Project_Scoring_Rubrics.qmd": {
     "Project_Scoring_Rubrics.html": "9008bde6",
     "Project_Scoring_Rubrics.tex": "0a2f322c"
+  },
+  "project/Ed/generate_population.qmd": {
+    "generate_population.html": "8c41ccf6"
+  },
+  "project/Ed/gradebook_download.qmd": {
+    "gradebook_download.html": "ec6e862a"
+  },
+  "project/Project_Grading_Rubrics_Complete.qmd": {
+    "Project_Grading_Rubrics_Complete.html": "43c5d172"
+  },
+  "project/Project_Grading_Rubrics_Concise.qmd": {
+    "Project_Grading_Rubrics_Concise.html": "e06acfab"
   }
 }

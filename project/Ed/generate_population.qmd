@@ -1,0 +1,490 @@
+---
+title: "Algebra 1 Gradebook Population Generator"
+author: "Charles Lacey"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Purpose
+
+This file builds a **population of teacher gradebooks** for a year-long Algebra 1
+course. Each teacher teaches the same course in every period, so a later sample
+can take one teacher's full year of students and keep the grades comparable.
+
+The college project asks two questions:
+
+1. How does study outside of class relate to the overall course grade?
+2. How does learning engagement relate to the overall course grade?
+
+Most students stay fairly steady across the year. A smaller group grows: they
+study more, engage more, and earn higher quarter grades. Another smaller group
+gets worse: they study less, miss more work, and earn lower quarter grades.
+
+## South Carolina grade source
+
+Classroom report-card files are not published as a statewide A–F table. The
+best public source for **Algebra 1 performance on the South Carolina 10-point
+scale** is the SC Department of Education End-of-Course Examination Program
+(EOCEP).
+
+Source: [2025 EOCEP statewide Algebra scores](https://ed.sc.gov/data/test-scores/state-assessments/end-of-course-examination-program-eocep/2025//eocep-demographic-scores/?districtCode=9999&districtName=Statewide&schoolCode=999)
+
+| Group | N | Mean | SD | A | B | C | D | F |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Algebra, all students | 64,142 | 71.22 | 15.76 | 14.43% | 16.00% | 22.67% | 20.85% | 26.05% |
+| Algebra 1 (course 4114) | 55,186 | 72.57 | 15.77 | 16.37% | 17.33% | 23.02% | 19.96% | 23.32% |
+
+South Carolina letter grades use the Uniform Grading Scale:
+
+- A = 90–100
+- B = 80–89
+- C = 70–79
+- D = 60–69
+- F = 0–59
+
+The year grade is the average of the two semester grades:
+
+**Final grade = 50% Semester 1 + 50% Semester 2**
+
+The 2025 Algebra 1 results above are used only as a reference for a realistic
+grade spread. Classroom grades sit a little higher than exam scores because
+homework, quizzes, and retakes count in the course grade.
+
+## Setup
+
+```{r setup}
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+set.seed(340)  # change this to rebuild a different population
+
+# Population size.
+# 6 periods x about 38 students = about 228 students per teacher.
+n_teachers   <- 12
+periods      <- 1:6
+class_min    <- 34
+class_max    <- 42
+
+# Share of students in each year-long pattern.
+# The rest stay close to the current steady pattern.
+p_growing   <- 0.15
+p_declining <- 0.15
+
+# Grade weights used inside each quarter.
+w_hw    <- 0.20
+w_quiz  <- 0.20
+w_test  <- 0.60
+
+out_dir <- "generated"
+dir.create(out_dir, showWarnings = FALSE)
+```
+
+## Helper functions
+
+```{r helpers}
+# Clamp a numeric score to the 0-100 grade range.
+clip_grade <- function(x) {
+  pmax(0, pmin(100, x))
+}
+
+# South Carolina letter grade.
+letter_grade <- function(x) {
+  cut(
+    x,
+    breaks = c(-Inf, 59.5, 69.5, 79.5, 89.5, Inf),
+    labels = c("F", "D", "C", "B", "A"),
+    right = TRUE
+  )
+}
+
+# Draw a whole-number score from a mean and SD.
+draw_score <- function(mean_score, sd_score) {
+  round(clip_grade(rnorm(length(mean_score), mean_score, sd_score)))
+}
+
+# Keep engagement on the 1-5 scale.
+clip_engagement <- function(x) {
+  as.integer(pmax(1, pmin(5, round(x))))
+}
+
+# Simple name lists so the file does not depend on an outside CSV.
+first_names <- c(
+  "Ava", "Liam", "Mia", "Noah", "Zoe", "Eli", "Layla", "Owen", "Ruby", "Jack",
+  "Nora", "Leo", "Ivy", "Luke", "Chloe", "Henry", "Ella", "Grace", "Caleb",
+  "Lily", "Wyatt", "Hannah", "Julian", "Aria", "Levi", "Scarlett", "Isaac", "Maya", "Gabriel",
+  "Elena", "Anthony", "Naomi", "David", "Sofia", "Joseph", "Camila", "Samuel", "Lucy", "John",
+  "Paisley", "Carter", "Savannah", "Jayden", "Brooklyn", "Dylan", "Bella", "Claire", "Mateo"
+)
+
+last_names <- c(
+  "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez",
+  "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin",
+  "Lee", "Perez", "Thompson", "White", "Harris", "Sanchez", "Clark", "Ramirez", "Lewis", "Robinson",
+  "Walker", "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores",
+  "Green", "Adams", "Nelson", "Baker", "Hall", "Rivera", "Campbell", "Mitchell", "Carter", "Roberts"
+)
+
+teacher_names <- c(
+  "Ms. Harper", "Mr. Bennett", "Ms. Coleman", "Mr. Ramirez", "Ms. Patel", "Mr. Brooks",
+  "Ms. Hughes", "Mr. Foster", "Ms. Jenkins", "Mr. Simmons", "Ms. Bryant", "Mr. Coleman"
+)
+
+engagement_label <- function(x) {
+  recode(
+    as.character(x),
+    "1" = "1 - Disengaged",
+    "2" = "2 - Off-task at times",
+    "3" = "3 - Passively engaged",
+    "4" = "4 - Engaged",
+    "5" = "5 - Highly engaged"
+  )
+}
+```
+
+## Build the student roster
+
+Each teacher has periods 1–6. Class size varies a little, but every teacher ends
+up with about 200–250 students for the year.
+
+```{r roster}
+roster_list <- list()
+row_id <- 1
+
+for (t in seq_len(n_teachers)) {
+  for (p in periods) {
+    n_class <- sample(class_min:class_max, 1)
+
+    roster_list[[length(roster_list) + 1]] <- data.frame(
+      student_id   = sprintf("S%05d", row_id:(row_id + n_class - 1)),
+      student_name = paste(
+        sample(first_names, n_class, replace = TRUE),
+        sample(last_names, n_class, replace = TRUE)
+      ),
+      teacher_id   = sprintf("T%02d", t),
+      teacher_name = teacher_names[t],
+      period       = p,
+      course       = "Algebra 1",
+      stringsAsFactors = FALSE
+    )
+
+    row_id <- row_id + n_class
+  }
+}
+
+roster <- bind_rows(roster_list)
+n <- nrow(roster)
+```
+
+## Student traits and year-long patterns
+
+These latent traits drive the gradebook. The trajectory label is used only
+inside this generator. It is **not** written to the student download file.
+
+- `ability`: prior math skill
+- `study_hours`: typical hours per week spent on math outside class
+- `engagement`: 1 = disengaged, 5 = highly engaged
+- `trajectory`: growing, stable, or declining
+
+```{r traits}
+# Teacher grading differences are small so samples stay comparable.
+teacher_strict <- setNames(rnorm(n_teachers, mean = 0, sd = 0.8), sprintf("T%02d", 1:n_teachers))
+
+# Period 1 and period 6 are a bit harder; midday periods are a bit easier.
+period_effect <- c(-1.4, -0.3, 0.6, 0.5, -0.2, -1.1)
+
+students <- roster %>%
+  mutate(
+    ability = rnorm(n, mean = 0, sd = 1),
+
+    # Weekly math study outside class. Right-skewed: many students study little.
+    study_hours = pmax(0, round(rgamma(n, shape = 2.1, rate = 0.85) + 0.25 * ability, 1)),
+    study_hours = pmin(study_hours, 10),
+
+    # Engagement is related to study time and ability, but not the same thing.
+    engagement_latent = 0.35 * ability + 0.30 * scale(study_hours)[, 1] + rnorm(n, 0, 0.85),
+    engagement = as.integer(cut(
+      engagement_latent,
+      breaks = quantile(engagement_latent, probs = c(0, 0.12, 0.32, 0.68, 0.88, 1)),
+      labels = 1:5,
+      include.lowest = TRUE
+    )),
+
+    teacher_strict = teacher_strict[teacher_id],
+    period_effect  = period_effect[period],
+
+    trajectory = sample(
+      c("growing", "stable", "declining"),
+      size = n,
+      replace = TRUE,
+      prob = c(p_growing, 1 - p_growing - p_declining, p_declining)
+    )
+  )
+
+# Quarter-by-quarter change from the student's typical level.
+# Growing students study and engage more as the year goes on.
+# Declining students do the opposite. Stable students stay near their usual level.
+quarter_shift <- c(q1 = -1.5, q2 = -0.5, q3 = 0.5, q4 = 1.5)
+
+students <- students %>%
+  mutate(
+    study_hours_q1 = pmax(0, pmin(10, round(study_hours + ifelse(trajectory == "growing", quarter_shift["q1"], ifelse(trajectory == "declining", -quarter_shift["q1"], 0)) + rnorm(n, 0, 0.25), 1))),
+    study_hours_q2 = pmax(0, pmin(10, round(study_hours + ifelse(trajectory == "growing", quarter_shift["q2"], ifelse(trajectory == "declining", -quarter_shift["q2"], 0)) + rnorm(n, 0, 0.25), 1))),
+    study_hours_q3 = pmax(0, pmin(10, round(study_hours + ifelse(trajectory == "growing", quarter_shift["q3"], ifelse(trajectory == "declining", -quarter_shift["q3"], 0)) + rnorm(n, 0, 0.25), 1))),
+    study_hours_q4 = pmax(0, pmin(10, round(study_hours + ifelse(trajectory == "growing", quarter_shift["q4"], ifelse(trajectory == "declining", -quarter_shift["q4"], 0)) + rnorm(n, 0, 0.25), 1))),
+
+    engagement_q1 = clip_engagement(engagement + ifelse(trajectory == "growing", -1, ifelse(trajectory == "declining", 1, 0)) + rnorm(n, 0, 0.25)),
+    engagement_q2 = clip_engagement(engagement + ifelse(trajectory == "growing", 0, ifelse(trajectory == "declining", 0, 0)) + rnorm(n, 0, 0.25)),
+    engagement_q3 = clip_engagement(engagement + ifelse(trajectory == "growing", 1, ifelse(trajectory == "declining", -1, 0)) + rnorm(n, 0, 0.25)),
+    engagement_q4 = clip_engagement(engagement + ifelse(trajectory == "growing", 1, ifelse(trajectory == "declining", -2, 0)) + rnorm(n, 0, 0.25))
+  )
+```
+
+## Gradebook scores
+
+Homework is where outside study shows up most clearly. Tests depend more on
+ability, study, and engagement together. Each quarter uses that
+quarter's study time and engagement, so growing and declining students leave a
+visible trail in the gradebook.
+
+```{r scores}
+# Build one quarter of classroom measures from that quarter's behavior.
+# shared_err keeps a student's quarters consistent unless behavior changes.
+make_quarter <- function(study_q, engage_q, ability, teacher_strict, period_effect, shared_err) {
+  absences_q <- rpois(length(study_q), lambda = pmax(0.3, 2.0 - 0.28 * engage_q - 0.10 * ability))
+  hw_completion_q <- clip_grade(
+    48 + 9.5 * study_q + 4.0 * engage_q + 3.0 * ability + 0.4 * shared_err + rnorm(length(study_q), 0, 3.5)
+  )
+  hw_avg_q <- clip_grade(
+    58 + 0.32 * hw_completion_q + 3.2 * engage_q + 2.2 * ability +
+      teacher_strict + 0.4 * shared_err + rnorm(length(study_q), 0, 3.0)
+  )
+  quiz_q <- clip_grade(
+    64.5 + 7.4 * ability + 2.2 * study_q + 2.6 * engage_q -
+      0.55 * absences_q + period_effect + teacher_strict + shared_err + rnorm(length(study_q), 0, 3.0)
+  )
+  test_q <- clip_grade(
+    61.5 + 8.8 * ability + 2.4 * study_q + 2.8 * engage_q -
+      0.70 * absences_q + period_effect + teacher_strict + shared_err + rnorm(length(study_q), 0, 3.2)
+  )
+  grade_q <- draw_score(w_hw * hw_avg_q + w_quiz * quiz_q + w_test * test_q, 1.2)
+
+  list(
+    absences = absences_q,
+    hw_completion = hw_completion_q,
+    hw_avg = hw_avg_q,
+    quiz = quiz_q,
+    test = test_q,
+    grade = grade_q
+  )
+}
+
+shared_err <- rnorm(n, mean = 0, sd = 6)
+q1 <- make_quarter(students$study_hours_q1, students$engagement_q1, students$ability, students$teacher_strict, students$period_effect, shared_err)
+q2 <- make_quarter(students$study_hours_q2, students$engagement_q2, students$ability, students$teacher_strict, students$period_effect, shared_err)
+q3 <- make_quarter(students$study_hours_q3, students$engagement_q3, students$ability, students$teacher_strict, students$period_effect, shared_err)
+q4 <- make_quarter(students$study_hours_q4, students$engagement_q4, students$ability, students$teacher_strict, students$period_effect, shared_err)
+
+students <- students %>%
+  mutate(
+    absences_q1 = q1$absences,
+    absences_q2 = q2$absences,
+    absences_q3 = q3$absences,
+    absences_q4 = q4$absences,
+    absences = absences_q1 + absences_q2 + absences_q3 + absences_q4,
+
+    hw_completion_q1 = round(q1$hw_completion, 1),
+    hw_completion_q2 = round(q2$hw_completion, 1),
+    hw_completion_q3 = round(q3$hw_completion, 1),
+    hw_completion_q4 = round(q4$hw_completion, 1),
+    hw_completion_pct = round((hw_completion_q1 + hw_completion_q2 + hw_completion_q3 + hw_completion_q4) / 4, 1),
+    hw_avg = round((q1$hw_avg + q2$hw_avg + q3$hw_avg + q4$hw_avg) / 4, 1),
+    late_hw_count = rpois(n, lambda = pmax(0.4, 6.5 - 0.7 * ((study_hours_q1 + study_hours_q4) / 2) - 0.5 * ((engagement_q1 + engagement_q4) / 2))),
+
+    quiz_avg = round((q1$quiz + q2$quiz + q3$quiz + q4$quiz) / 4, 1),
+    test_avg = round((q1$test + q2$test + q3$test + q4$test) / 4, 1),
+
+    q1_grade = q1$grade,
+    q2_grade = q2$grade,
+    q3_grade = q3$grade,
+    q4_grade = q4$grade,
+    semester1 = round((q1_grade + q2_grade) / 2, 1),
+    semester2 = round((q3_grade + q4_grade) / 2, 1),
+
+    study_hours_wk = round((study_hours_q1 + study_hours_q2 + study_hours_q3 + study_hours_q4) / 4, 1),
+    engagement = clip_engagement((engagement_q1 + engagement_q2 + engagement_q3 + engagement_q4) / 4),
+    engagement_label = engagement_label(engagement),
+
+    final_grade = round((semester1 + semester2) / 2, 0),
+    letter_grade = letter_grade(final_grade)
+  )
+```
+
+## Keep the download columns
+
+The stored population keeps the variables a Math Ed student needs. Latent
+ability and the trajectory label are left out so the analysis has to use the
+observed gradebook measures.
+
+```{r save}
+gradebook_population <- students %>%
+  transmute(
+    student_id,
+    student_name,
+    teacher_id,
+    teacher_name,
+    period,
+    course,
+    study_hours_wk,
+    study_hours_q1,
+    study_hours_q2,
+    study_hours_q3,
+    study_hours_q4,
+    engagement,
+    engagement_label,
+    engagement_q1,
+    engagement_q2,
+    engagement_q3,
+    engagement_q4,
+    absences,
+    absences_q1,
+    absences_q2,
+    absences_q3,
+    absences_q4,
+    hw_completion_pct,
+    hw_completion_q1,
+    hw_completion_q2,
+    hw_completion_q3,
+    hw_completion_q4,
+    hw_avg,
+    late_hw_count,
+    quiz_avg,
+    test_avg,
+    q1_grade,
+    q2_grade,
+    q3_grade,
+    q4_grade,
+    semester1,
+    semester2,
+    final_grade,
+    letter_grade
+  )
+
+saveRDS(gradebook_population, file.path(out_dir, "gradebook_population.rds"))
+write.csv(gradebook_population, file.path(out_dir, "gradebook_population.csv"), row.names = FALSE)
+
+# Teacher lookup used by the sampling script.
+teacher_summary <- gradebook_population %>%
+  group_by(teacher_id, teacher_name) %>%
+  summarise(
+    n_students = n(),
+    n_periods = n_distinct(period),
+    mean_final = round(mean(final_grade), 1),
+    .groups = "drop"
+  )
+
+write.csv(teacher_summary, file.path(out_dir, "teacher_summary.csv"), row.names = FALSE)
+teacher_summary
+```
+
+## Check the population
+
+```{r checks}
+cat("Students in population:", nrow(gradebook_population), "\n")
+cat("Teachers:", n_distinct(gradebook_population$teacher_id), "\n")
+cat("Students per teacher:\n")
+print(table(gradebook_population$teacher_id))
+
+letter_table <- function(x) {
+  tab <- table(letter_grade(x))
+  round(100 * prop.table(tab), 1)
+}
+
+cat("\nClassroom final-grade letters (%):\n")
+print(letter_table(gradebook_population$final_grade))
+cat("Final grade mean / SD:",
+    round(mean(gradebook_population$final_grade), 2), "/",
+    round(sd(gradebook_population$final_grade), 2), "\n")
+
+# Trajectory is kept only for this check.
+check_data <- students %>%
+  mutate(q4_minus_q1 = q4_grade - q1_grade)
+
+cat("\nTrajectory counts:\n")
+print(table(check_data$trajectory))
+cat("\nMean Q4 - Q1 grade by trajectory:\n")
+print(round(tapply(check_data$q4_minus_q1, check_data$trajectory, mean), 2))
+cat("\nMean study hours by quarter and trajectory:\n")
+print(
+  check_data %>%
+    group_by(trajectory) %>%
+    summarise(
+      study_q1 = round(mean(study_hours_q1), 2),
+      study_q2 = round(mean(study_hours_q2), 2),
+      study_q3 = round(mean(study_hours_q3), 2),
+      study_q4 = round(mean(study_hours_q4), 2),
+      .groups = "drop"
+    )
+)
+
+cat("\nCorrelations with final grade:\n")
+print(round(cor(gradebook_population %>%
+                  select(study_hours_wk, engagement, hw_completion_pct,
+                         absences, test_avg, final_grade)), 2))
+```
+
+```{r plots}
+ggplot(gradebook_population, aes(x = final_grade)) +
+  geom_histogram(binwidth = 5, color = "white") +
+  labs(
+    title = "Population final grades",
+    x = "Final grade",
+    y = "Number of students"
+  )
+
+trend_plot <- students %>%
+  select(trajectory, q1_grade, q2_grade, q3_grade, q4_grade) %>%
+  pivot_longer(q1_grade:q4_grade, names_to = "quarter", values_to = "grade") %>%
+  mutate(quarter = recode(quarter, q1_grade = "Q1", q2_grade = "Q2", q3_grade = "Q3", q4_grade = "Q4")) %>%
+  group_by(trajectory, quarter) %>%
+  summarise(mean_grade = mean(grade), .groups = "drop")
+
+ggplot(trend_plot, aes(x = quarter, y = mean_grade, color = trajectory, group = trajectory)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(
+    title = "Quarter grades by student pattern",
+    x = "Quarter",
+    y = "Mean quarter grade",
+    color = "Pattern"
+  )
+
+ggplot(gradebook_population, aes(x = study_hours_wk, y = final_grade)) +
+  geom_jitter(width = 0.15, alpha = 0.25) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Study outside class and final grade",
+    x = "Study hours per week",
+    y = "Final grade"
+  )
+
+ggplot(gradebook_population, aes(x = factor(engagement), y = final_grade)) +
+  geom_boxplot() +
+  labs(
+    title = "Engagement and final grade",
+    x = "Engagement (1 = low, 5 = high)",
+    y = "Final grade"
+  )
+```
+
+## What to edit
+
+- `n_teachers`, `class_min`, and `class_max` control the population size.
+- `p_growing` and `p_declining` control how many students change across the year.
+- `set.seed(340)` rebuilds the same population. Change the seed for a new one.
+- After editing, render this file again, then run `create_student_samples.R`.

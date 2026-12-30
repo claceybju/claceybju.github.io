@@ -317,7 +317,7 @@ Download the [Research Topic, Variables, Software, and Deliverables Template](ht
 ### Project Selection
 
 -   Select a data set
-    -   IT Network / Education / Hospital
+    -   IT Network / [Education](../project/Ed/gradebook_download.qmd) / Hospital
     -   See [[AS Student SharePoint]{.underline}](https://bju-my.sharepoint.com/:f:/g/personal/clacey_bju_edu/EoeyR7fo3j1Kv5Xmooq8KB8BgnuU4f9J1PPhrSz7bi55sg?e=CxBptO)
 -   Define/select a general research topic
     -   Propose two General Research Questions that the data available may be able to address.

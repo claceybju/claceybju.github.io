@@ -1,0 +1,87 @@
+---
+title: "Ma 340 – Education Project"
+format:
+  html:
+    toc: false
+    page-layout: article
+---
+
+## Research Topic
+
+> ***Impact of Behavioral Habits on Student Academic Performance***
+
+## Data Definitions
+
+**Student Information**
+
+- `student_name` – Full name of the student as recorded in the gradebook.
+- `period` – Class period, 1–6.
+
+**Study Outside Class**
+
+- `study_hours_wk` – Average hours per week spent studying math outside class.
+- `study_hours_q1`–`study_hours_q4` – Study hours in each quarter.
+
+**Engagement**
+
+- `engagement` – Year engagement rating on a 1–5 scale. See the scale below.
+- `engagement_q1`–`engagement_q4` – Engagement rating for each quarter.
+
+**Attendance**
+
+- `absences` – Days absent for the year.
+- `absences_q1`–`absences_q4` – Days absent in each quarter.
+
+**Homework**
+
+- `hw_completion_pct` – Percent of homework completed for the year.
+- `hw_completion_q1`–`hw_completion_q4` – Homework completion in each quarter.
+- `hw_avg` – Homework average.
+- `late_hw_count` – Number of late homework assignments.
+
+**Classwork and Tests**
+
+- `quiz_avg` – Quiz average.
+- `test_avg` – Unit-test average.
+- `q1_grade`–`q4_grade` – Quarter grades.
+- `semester1`, `semester2` – Semester averages.
+
+**Outcome**
+
+- `final_grade` – Overall numeric course grade on the South Carolina 10-point scale.  
+- `letter_grade` – Letter grade for the year: A 90–100, B 80–89, C 70–79, D 60–69, F 0–59.
+
+## Engagement Scale
+
+**5 — Highly Engaged**  
+Actively takes notes, asks or answers questions, and stays on task.
+
+**4 — Engaged**  
+Follows the lesson, works with peers, and refocuses quickly after minor distractions.
+
+**3 — Passively Engaged**  
+Listens and completes work when prompted, with little voluntary participation.
+
+**2 — Off-Task at Times**  
+Needs repeated redirection. Off-task behavior interferes with learning at times.
+
+**1 — Disengaged**  
+Does not follow instruction. Behavior disrupts the student's own learning.
+
+## Download Your Dataset
+
+Each file is one teacher's Algebra 1 gradebook for a full school year. The teacher has the same course every period.
+
+```{r}
+#| echo: false
+#| results: asis
+files <- sort(list.files("student_samples", pattern = "_algebra1_gradebook\\.csv$"))
+if (length(files) == 0) {
+  cat("No student datasets were found. Run `create_student_samples.R` first.\n")
+} else {
+  for (f in files) {
+    last_name <- sub("_algebra1_gradebook\\.csv$", "", f)
+    cat(sprintf("- [%s](student_samples/%s)\n", last_name, f))
+  }
+}
+```
