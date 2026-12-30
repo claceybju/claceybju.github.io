@@ -12,7 +12,7 @@ format:
     css: ../styles.css
 ---
 
-![](../images/AS_EXP_Ma340_Logo.png){width="100%"}
+![](../images/AS_EXP_Ma340_Logo.png)
 
 ## Course Syllabus 
 
