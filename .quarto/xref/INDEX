@@ -1,48 +1,30 @@
 {
-  "lectures/Overview-and-Sampling-Methods.qmd": {
-    "Overview-and-Sampling-Methods.html": "29c05862"
-  },
   "index.qmd": {
-    "index.html": "0b8db961"
-  },
-  "about.qmd": {
-    "about.html": "f3ee7be4"
-  },
-  "docs/files/Describing_Qualitative_Data_Download.qmd": {
-    "Describing_Qualitative_Data_Download.html": "23178969"
-  },
-  "files/Describing_Qualitative_Data_Download.qmd": {
-    "Describing_Qualitative_Data_Download.html": "065c62c1"
+    "index.html": "c82d420e"
   },
   "lectures/Describing_Qualitative_Data.qmd": {
-    "Describing_Qualitative_Data.html": "7dd8d536"
-  },
-  "lectures/Software_Overview.qmd": {
-    "Software_Overview.html": "25ba9465"
+    "Describing_Qualitative_Data.html": "aa2d461e"
   },
   "lectures/Exploring_Quantitative_Variables_R_Python.qmd": {
-    "Exploring_Quantitative_Variables_R_Python.html": "832959fc"
+    "Exploring_Quantitative_Variables_R_Python.html": "63bbad86"
   },
-  "other/Unit-2-CI.qmd": {
-    "Unit-2-CI.html": "f06390af"
-  },
-  "other/Unit-2.qmd": {
-    "Unit-2.html": "268c2767"
-  },
-  "other/Unit1_Quant_Descriptives.qmd": {
-    "Unit1_Quant_Descriptives.html": "d02c20c8"
-  },
-  "project/Project_Instructions.qmd": {
-    "Project_Instructions.html": "ab7440fb"
+  "lectures/Overview-and-Sampling-Methods.qmd": {
+    "Overview-and-Sampling-Methods.html": "d816e049"
   },
   "lectures/Quarto Diagram.qmd": {
-    "Quarto Diagram.html": "096dbf33"
+    "Quarto Diagram.html": "c0aed924"
+  },
+  "lectures/Software_Overview.qmd": {
+    "Software_Overview.html": "9c4dc981"
   },
   "lectures/Software_Overview_Updated.qmd": {
-    "Software_Overview_Updated.html": "ab5ced5b"
+    "Software_Overview_Updated.html": "94cc5a1f"
+  },
+  "project/Project_Instructions.qmd": {
+    "Project_Instructions.html": "eba52ffb"
   },
   "project/Project_Instructions_Updated.qmd": {
-    "Project_Instructions_Updated.html": "c8e44ff1",
-    "Project_Instructions_Updated.tex": "2ac978c9"
+    "Project_Instructions_Updated.html": "c6b5232f",
+    "Project_Instructions_Updated.tex": "1b75845f"
   }
 }
