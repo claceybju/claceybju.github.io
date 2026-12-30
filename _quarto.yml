@@ -3,17 +3,22 @@ project:
   output-dir: docs
   resources:
     - files/**
+  render:
+    - "*.qmd"
+    - "!files/**"
+    - "!others/**"
+  
 
 website:
   title: "Ma 340"
   navbar:
     title: false
-    logo: AS Color LogoLarge cropped.png
+    logo: images/AS Color Logo.png
     left:
       - href: index.qmd
         text: Home
       - href: about.qmd
-        text: About
+        text: Project
 
 format:
   html:

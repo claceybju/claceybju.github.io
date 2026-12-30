@@ -11,8 +11,8 @@
 .quote-panel blockquote {
   border-left: none;
   box-shadow: none;
-  margin: 0;
-  padding: 0;
+  margin: 1in;
+  padding: .5in;
 }
 
 .footer-label {

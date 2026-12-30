@@ -1,5 +1,5 @@
 ---
-title: "Ma 340 - Applied Statistics"
+title: "*Ma 340 - Applied Statistics*"
 format:
   html:
     toc: false
@@ -9,7 +9,7 @@ page-layout: full
 
 ### Course Files
 
-[Ma 340 Syllabus](files/Ma-242-Syllabus.pdf)
+[Ma 340 Syllabus](../files/Ma-242-Syllabus.pdf)
 
 ### Tentative Schedule
 
@@ -43,11 +43,11 @@ table tbody tr:nth-child(even) { background: #f7f7f7; }
 
 | Date | Day | Class Topic | Assignments |
 |:--:|:-:|:--------|:------|
-| Jan-13 | W | <span style="color:#000000">[Overview of Data Analysis/ Sampling Methods](Overview-and-Sampling-Methods.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design - Homework)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
+| Jan-13 | W | <span style="color:#000000">Overview of Statistics & Sampling Methods [\[Slides\]](lectures/Overview-and-Sampling-Methods.qmd){target="_blank"}</span> | <span style="color:#C00000">BD</span><span style="color:#000000"> (Banana Design - Homework)</span><span style="color:#000000"><br/>Quiz (Content Quiz)</span><span style="color:#000000"><br/></span><span style="color:#00B0F0">NS</span><span style="color:#000000"> (Reading Quiz)</span> |
 | Jan-14 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"><strong>Project Overview</strong></span> |
-| Jan-15 | F | <span style="color:#000000">[Software Overview](Software_Overview.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
-| Jan-18 | M | <span style="color:#000000">Qualitative Descriptives/ Empirical Probabilities [\[Slides\]](Describing_Qualitative_Data.qmd){target="_blank"}</span> | <span style="color:#000000"> </span> |
-| Jan-20 | W | <span style="color:#000000">Quantitative Descriptives/ Distribution Shape [[Notebook]](Exploring_Quantitative_Variables_R_Python.qmd)</span> | <span style="color:#000000"> </span> |
+| Jan-15 | F | <span style="color:#000000">[Software Overview](lectures/Software_Overview.qmd)</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
+| Jan-18 | M | <span style="color:#000000">Qualitative Descriptives/ Empirical Probabilities [\[Slides\]](lectures/Describing_Qualitative_Data.qmd){target="_blank"}</span> | <span style="color:#000000"> </span> |
+| Jan-20 | W | <span style="color:#000000">Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd)</span> | <span style="color:#000000"> </span> |
 | Jan-21 | Th | <span style="color:#000000"><em>EXP Space</em></span> | <span style="color:#000000"> </span> |
 | Jan-22 | F | <span style="color:#000000">Software Application</span> | <span style="color:#C00000">BD</span><span style="color:#000000">, Quiz, </span><span style="color:#00B0F0">NS</span> |
 | Jan-25 | M | <span style="color:#000000">Measures of Position</span> | <span style="color:#000000"> </span> |

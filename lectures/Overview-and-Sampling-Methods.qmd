@@ -1,0 +1,340 @@
+---
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    theme: simple
+    logo: ../images/AS Color Logo.png
+    css: ../styles.css
+---
+
+![](../images/AS_EXP_Ma340_Logo.png){width="100%"}
+
+## Course Syllabus 
+
+### *Be familiar with...*
+
+- *Office Info*
+- *Textbook(s)*
+- *Technology*
+- *Types of Assignments*
+- *EXP Requirements*
+- *Late Policy*
+- *Integrity & AI Policy*
+
+::: {.notes}
+The syllabus is on Canvas. I expect them to read it themselves. I verbally mention details from the topics on this slide as they come to mind, but I don't try to cover everything. 
+:::
+
+
+## Statistical Thinking 
+
+::: {.quote-panel}
+ “Statistical thinking will one day be as necessary a qualification for efficient citizenship as the ability to read and write.”
+
+ &nbsp;&nbsp;&nbsp;&nbsp; <small> — H. G. Wells, as paraphrased by Samuel S. Wilks</small>
+:::
+
+
+::: {.source-note}
+Source: Wilks, S. S. (1951). “Undergraduate Statistical Education.” *Journal of the American Statistical Association*, 46(253), 1–18.
+:::
+
+## Why Use Statistics? 
+
+#### Consider a scenario:
+<small>For a small town, estimate the average salary of all households in the town.</small>
+
+. . . 
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| out-width: "100%"
+
+library(plotly)
+
+set.seed(40)
+
+# Generate a population of 1,000 households with positively related salaries.
+n_households <- 1000
+
+his_salary <- round(rlnorm(n_households, log(52000), 0.42), -2)
+
+her_salary <- round(
+  exp(0.55 * log(his_salary) +
+      0.45 * log(48000) +
+      rnorm(n_households, mean = 0, sd = 0.30)),
+  -2
+)
+
+households <- data.frame(
+  household = seq_len(n_households),
+  his_salary = his_salary,
+  her_salary = her_salary
+)
+
+# Draw a simple random sample of 100 households.
+sample_households <- households[sample(seq_len(n_households), 100), ]
+
+# Calculate population and sample mean salaries.
+population_mean <- data.frame(
+  his_salary = mean(households$his_salary),
+  her_salary = mean(households$her_salary)
+)
+
+sample_mean <- data.frame(
+  his_salary = mean(sample_households$his_salary),
+  her_salary = mean(sample_households$her_salary)
+)
+
+# Lock axis limits to the full population with 5% padding.
+x_max <- max(households$his_salary) * 1.05
+y_max <- max(households$her_salary) * 1.05
+
+# Create interactive scatterplot.
+plot_ly() |>
+  add_markers(
+    data = sample_households,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Random sample (n = 100)",
+    marker = list(
+      color = "#1479D7",
+      size = 8,
+      opacity = 0.82,
+      line = list(color = "white", width = 0.5)
+    ),
+    hoverinfo = "none"
+  ) |>
+  add_markers(
+    data = households,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Population (N = 1,000)",
+    visible = "legendonly",
+    marker = list(
+      color = "#8A959B",
+      size = 6,
+      opacity = 0.42
+    ),
+    hoverinfo = "none"
+  ) |>
+
+  add_markers(
+    data = sample_mean,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Sample Mean",
+    visible = "legendonly",
+    marker = list(
+      symbol = "x",
+      color = "#1479D7",
+      size = 16,
+      line = list(width = 3)
+    ),
+    hovertemplate = paste0(
+      "Sample Mean",
+      "<br>His salary: $%{x:,.0f}",
+      "<br>Her salary: $%{y:,.0f}",
+      "<extra></extra>"
+    )
+  ) |>
+  add_markers(
+    data = population_mean,
+    x = ~his_salary,
+    y = ~her_salary,
+    name = "Population Mean",
+    visible = "legendonly",
+    marker = list(
+      symbol = "x",
+      color = "#8A959B",
+      size = 16,
+      line = list(width = 3)
+    ),
+    hovertemplate = paste0(
+      "Population Mean",
+      "<br>His salary: $%{x:,.0f}",
+      "<br>Her salary: $%{y:,.0f}",
+      "<extra></extra>"
+    )
+  ) |>
+  layout(
+    title = "Household Salaries",
+    xaxis = list(
+      title = "His Salary",
+      tickprefix = "$",
+      tickformat = ",.0f",
+      range = c(0, x_max),
+      autorange = FALSE
+    ),
+    yaxis = list(
+      title = "Her Salary",
+      tickprefix = "$",
+      tickformat = ",.0f",
+      range = c(0, y_max),
+      autorange = FALSE
+    ),
+    legend = list(
+      orientation = "h",
+      x = 0,
+      y = -.2,
+      groupclick = "togglegroup"
+    ),
+    margin = list(l = 80, r = 30, b = 70, t = 25),
+    width = 1100,
+    height = 480,
+    autosize = TRUE,
+    hovermode = "closest"
+  )
+```
+
+::: {.notes}
+- This figure is for illustrating how the sampling gives insight about the population.  
+- Click the population legend to give the generally unseen population.  
+- Compare means of the sample and population showing that a good sample can estimate the population mean.
+:::
+
+## Definition: *Sample* 
+
+1. A small amount of a food or other commodity, especially one given to a prospective customer.
+2. A small part or quantity intended to show what the whole is like.
+3. A portion drawn from a population, the study of which is intended to lead to statistical estimates of the attributes of the whole population.
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+::: {.notes}
+The first definition is humorous at Sam's Club and Costco but it relatable to the concept of generalizing facts from a subset of data. 
+:::
+
+## Definition: *Population* 
+
+1. All the inhabitants of a particular area/town.
+2. A finite or infinite collection of all items under consideration.
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+## Definition: *Random* 
+
+1. Odd, unusual, or unexpected.  
+
+::: {.source-note}
+Source: Oxford Languages
+:::
+
+::: {.notes}
+General discussion of the general meaning of the word "random", then #4 is the statistical definition. Students should read about random sampling in the textbook. 
+:::
+
+. . . 
+
+2. An unknown, unspecified, or odd person.  
+
+::: {.notes}
+General discussion of the general meaning of the word "random", then #4 is the statistical definition. Students should read about random sampling in the textbook. 
+:::
+
+. . . 
+
+3. Lacking a definite plan, purpose, or pattern.  
+
+::: {.notes}
+General discussion of the general meaning of the word "random", then #4 is the statistical definition. Students should read about random sampling in the textbook. 
+:::
+
+. . . 
+
+4. Governed by or involving equal chances for each item.  
+
+::: {.notes}
+General discussion of the general meaning of the word "random", then #4 is the statistical definition. Students should read about random sampling in the textbook. 
+:::
+
+. . . 
+
+::: {.callout-tip title="Textbook Connection" collapse="true" style="font-size: 0.7em; width: 40%;"}
+Triola, Section 1.3 - Collecting Sample Data
+:::
+
+::: {.notes}
+- General discussion of the general meaning of the word "random", then #4 is the statistical definition. 
+- Students should read about random sampling in the textbook. 
+:::
+
+
+## What is statistics?
+
+![Textbook Definition](../images/Stat-defn.png)
+
+::: {.notes}
+Textbook Statistics definition:  
+> "Statistics is the science of planning studies and experiments; obtaining data; and organizing, summarizing, presenting, analyzing, and interpreting those data and then drawing conclusions based on them.""
+:::
+
+## Decisions Based on Data
+
+![](../images/building-decisions.png)
+
+## Performing a Statistical Analysis
+
+**The Process**
+
+1. Define research questions, variables and collect data.
+2. Describe the sample. (Descriptive Stats)
+3. Infer from the sample. (Inferential Stats)
+    a) Estimate population parameters.
+    b) Test hypotheses.
+4. Create a predictive regression model.
+5. Generate and communicate possible solutions.
+
+::: {.notes}
+This is the 5 step process we will use all semester.  
+
+- Unit 1 is Step 2: Descriptive Statistics.
+- Unit 2 is Step 3a: Parameter Estimation with Confidence Intervals.
+- Unit 3 & 4 is Step 3b: Hypothesis Testing.
+- Unit 5 is Step 4: Regression Modeling.
+:::
+
+
+## Success in this Course
+
+**Learning**  
+- Lectures  
+- EXP Space  
+- Regular Study  
+- Notes and How-to Manual  
+
+<br>
+
+**Assessments**  
+- Quizzes & Homework    
+- Tests  & Final Exam  
+- Project & Reflection  
+
+::: {.notes}
+
+- Quizzes and homework are generally due at the end of the week (Saturday 11:59pm).  
+- The "How-to Manual" is concise notes for conducting an analysis using software -- it can be used on tech portions of the in-class tests.  
+
+:::
+
+## First Week Overview
+
+- Syllabus & Course Overview (today)
+- Project Overview (tomorrow in lab)
+- Software Overview (Friday in class)
+
+
+::: {.callout-important title="Tech Note" collapse="true" style="font-size: 1.1em; width: 100%;"}
+Bring your laptop to lab tomorrow and class on Friday. 
+:::
