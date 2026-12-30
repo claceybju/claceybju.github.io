@@ -14,32 +14,46 @@ page-layout: full
 ### Tentative Schedule
 
 <style>
-/* Styles the Markdown table after Quarto renders it to HTML. */
+/* Table formatting */
 table {
   width: 100%;
-  font-size: 0.96rem;
-  color: #000000;
 }
+
+/* Preserve vertical column borders */
 table th,
 table td {
-  border: 1px solid #000000;
+  border-right: 1px solid var(--bs-border-color);
   padding: 0.45rem 0.55rem;
   vertical-align: middle;
-  line-height: 1.25;
 }
-table th {
-  background: #d9eaf7;
-  color: #000000;
-  font-weight: 700;
+
+/* Preserve column widths and alignment */
+table th:nth-child(1), table td:nth-child(1) {
+  width: 12%;
   text-align: center;
+  white-space: nowrap;
 }
-table th:nth-child(1), table td:nth-child(1) { width: 12%; text-align: center; white-space: nowrap; }
-table th:nth-child(2), table td:nth-child(2) { width: 8%; text-align: center; white-space: nowrap; }
-table th:nth-child(3), table td:nth-child(3) { width: 42%; }
-table th:nth-child(4), table td:nth-child(4) { width: 38%; }
-table tbody tr:nth-child(even) { background: #f7f7f7; }
-.schedule-note { margin-top: 0.75rem; font-size: 0.95rem; }
+
+table th:nth-child(2), table td:nth-child(2) {
+  width: 8%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+table th:nth-child(3), table td:nth-child(3) {
+  width: 42%;
+}
+
+table th:nth-child(4), table td:nth-child(4) {
+  width: 38%;
+}
+
+/* Schedule note */
+.schedule-note {
+  margin-top: 0.75rem;
+}
 </style>
+
 
 | Date | Day | Class Topic | Assignments |
 |:--:|:-:|:--------|:------|

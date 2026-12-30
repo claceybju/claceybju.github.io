@@ -11,7 +11,7 @@ format:
     include-before-body:
       text: |
         \begin{center}
-        \includegraphics[width= 6in]{../images/AS EXP Project Logo.png}
+        \includegraphics[width= 6in]{../images/AS EXP Project Logo Cropped.png}
         \end{center}
 format-links: [pdf]
 ---
