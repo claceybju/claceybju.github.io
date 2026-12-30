@@ -26,5 +26,17 @@
   "project/Project_Instructions_Updated.qmd": {
     "Project_Instructions_Updated.html": "c6b5232f",
     "Project_Instructions_Updated.tex": "1b75845f"
+  },
+  "project/Project_Grading_Rubrics.qmd": {
+    "Project_Grading_Rubrics.tex": "762f81b6",
+    "Project_Grading_Rubrics.html": "99ce8ea3"
+  },
+  "project/Project_Grading_Rubrics (1).qmd": {
+    "Project_Grading_Rubrics--1-.tex": "5c1a8373",
+    "Project_Grading_Rubrics (1).html": "a691e8fb"
+  },
+  "project/Project_Scoring_Rubrics.qmd": {
+    "Project_Scoring_Rubrics.html": "9008bde6",
+    "Project_Scoring_Rubrics.tex": "0a2f322c"
   }
 }

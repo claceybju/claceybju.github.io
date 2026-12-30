@@ -1,0 +1,105 @@
+---
+format:
+  html:
+    toc: true
+  pdf:
+    geometry: margin=0.75in
+    colorlinks: true
+---
+
+## AI Boundaries and Plan (Part 1)
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/10% | **1a Differences in AI responses:** general vs. specific prompt | Restates the responses; no comparison | Notes some differences; missing techniques not named | Names what the general prompt left out (descriptives, CI, HT, regression) and why it matters |
+| \_\_\_\_/10% | **1b Assumptions:** random sample, independence, normality or large $n$, $np \ge 10$, linearity | Copies the AI list | Checks the list against the text; some gaps | Adds missing assumptions from the text; states if met or how they will be checked |
+| \_\_\_\_/10% | **1c AI is not permitted:** analyst decisions stay with the analyst | Vague or missing | General limits listed | Specific limits (choosing methods, interpreting, concluding, no data to AI) |
+| \_\_\_\_/20% | **2a Analysis file:** `Qmd` renders / SPSS output; data reads in | Does not run or render | Renders with errors or no notes | Renders cleanly; sections and notes started |
+| \_\_\_\_/10% | **3 Criteria to evaluate AI output** | None, or based on how it sounds | One usable criterion | Two concrete, checkable criteria |
+| \_\_\_\_/10% | **4 Verification measure:** evidence outside the AI | Asks AI to check itself | General plan | Specific check (text example, TI-84, second software) |
+| \_\_\_\_/5% | **Data set/Audience** | Generic audience | Audience named; needs unclear | Specific decision maker; what they should know/do |
+| \_\_\_\_/15% | **General Research Questions and variables:** 2 GRQs; 1 DV and 2+ IVs each | Not answerable with the data | Answerable; variables vague | Answerable; DV/IVs named with type (categorical/quantitative) and rationale |
+| \_\_\_\_/10% | **Journal** | Missing or undated | Dated; thin entries | Dated and timed; records AI use and decisions |
+
+**Penalty (\_\_\_\_/0%):** Ownership (30%+); not rendered properly; directions not followed; missing files; late (see syllabus).
+
+{{< pagebreak >}}
+
+## Data Exploration Meeting (Part 2)
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/30% | **Analyst Ownership:** center, spread, shape, outliers; graphs by variable type | Cannot explain the output | Explains most output; some confusion (e.g., mean vs. median) | Explains every result and why the measure/graph fits the variable type |
+| \_\_\_\_/25% | **Project Process:** descriptives for each GRQ from 2+ perspectives; cross-tabs, side-by-side boxplots, scatterplots | Little analysis done | One-variable descriptives done; relationships started | One- and two-variable descriptives done for both GRQs; interactive element started |
+| \_\_\_\_/25% | **Journal Quality:** dated/timed, substantive, AI decisions, next steps | Missing, undated, or thin | Dated; some entries lack interpretation or AI decisions | Dated and timed; substantive; AI decisions and next steps recorded |
+| \_\_\_\_/10% | **Meeting Preparedness:** data exploration summary; 2+ questions | No summary; generic questions | Summary; questions answerable from the text | Concise summary; specific questions; next steps planned |
+| \_\_\_\_/10% | **Meeting Management** | Needs constant prompting | Participates; some prompting | Leads the discussion; conversational; on task |
+
+**Penalty (\_\_\_\_/0%):** Not rendered properly; directions not followed; missing files; submitted/met late (see syllabus).
+
+{{< pagebreak >}}
+
+## Communication and Inference Meeting (Part 3)
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/30% | **Analyst Ownership:** CI interpretation; HT hypotheses, p-value, conclusion; regression slope and $r^2$ | Cannot interpret a CI or p-value | Interprets with some errors (e.g., "95% chance") | Correct interpretations in context; conditions checked |
+| \_\_\_\_/25% | **Project Process:** CI for each GRQ, 1+ HT, regression model, draft paragraphs, outline | Inference not started | Some CI/HT done; model or draft missing | CI, HT, and model done; draft and outline written |
+| \_\_\_\_/25% | **Journal Quality:** dated/timed, substantive, AI decisions, next steps | Missing, undated, or thin | Dated; some entries lack interpretation or AI decisions | Dated and timed; substantive; AI decisions and next steps recorded |
+| \_\_\_\_/10% | **Meeting Preparedness:** presentation outline; 2+ questions | No outline; generic questions | Outline; questions answerable from the text | Clear outline; specific questions; next steps planned |
+| \_\_\_\_/10% | **Meeting Management** | Needs constant prompting | Participates; some prompting | Leads the discussion; conversational; on task |
+
+**Penalty (\_\_\_\_/0%):** Not rendered properly; directions not followed; missing files; submitted/met late (see syllabus).
+
+{{< pagebreak >}}
+
+## Mathematical Evidence of Analysis (Part 4)
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/50% | **Robustness of Analysis:** descriptives; cross-tabs and correlation; CI for means and proportions; HT; linear regression; conditions | Major components missing; conditions unchecked | All components; conditions or interpretation incomplete | All components; conditions checked; results interpreted in context |
+| \_\_\_\_/20% | **Visualizations:** graph matches variable type; titles, labels, captions | Unlabeled or wrong graph type | Appropriate and labeled; standard | Clear and purposeful; some non-standard or interactive element |
+| \_\_\_\_/20% | **Well Commented:** purpose, how to run, interpretation, cautions | Little or no commentary | Describes output but does not interpret | Commentary before each chunk explains purpose and meaning |
+| \_\_\_\_/5% | **AI Related:** AI contribution and analyst decisions | Undocumented | Documented; decisions unclear | Shows where AI output was accepted, revised, or rejected |
+| \_\_\_\_/5% | **Professional/Organized:** headers, TOC, maps to report | Hard to navigate | Headers; some disorder | Clear hierarchy; TOC; renders cleanly |
+
+**Penalty (\_\_\_\_/0%):** Ownership (30%+); not rendered properly; directions not followed; missing files; late (see syllabus).
+
+{{< pagebreak >}}
+
+## Shareable Deliverables (Part 4)
+
+Written Report, Interactive Dashboard or Report, Executive Summary
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/15% | **General Presentation:** clarity, audience, visuals, appendices | Hard to follow; visuals unlabeled | Logical; visuals labeled but not referenced | Cohesive; visuals captioned, referenced, and explained |
+| \_\_\_\_/25% | **Summary and Context:** executive summary, intro/problem statement, conclusions | Summary missing or too technical | Summary present; context or conclusions vague | Stand-alone summary; GRQs and context clear; actionable conclusions |
+| \_\_\_\_/60% | **Body of Content:** descriptives; CI/HT in APA; regression; interactive elements; assumptions and limitations; missing data and outliers | Results stated without interpretation or APA | Results correct; some interpretation or limitations missing | Results in APA and interpreted for the audience; limitations and data issues addressed; interactive elements support decisions |
+
+**Penalty (\_\_\_\_/0%):** Ownership (30%+); not rendered properly; directions not followed; missing files; late (see syllabus); figures/tables not labeled or referenced; incorrect APA.
+
+{{< pagebreak >}}
+
+## Oral Presentation Video (Part 4)
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+| Weight | Key Ideas | Weak | Developing | Strong |
+|:-----------|:----------------------|:----------------------|:----------------------|:----------------------|
+| \_\_\_\_/40% | **Slides/Visual Aids:** not read, statistically substantive, neat | Text-heavy; read aloud | Clear slides; some reading; limited statistics | Visual and statistically substantive; not read |
+| \_\_\_\_/20% | **Content:** topic, GRQs, key results (CI, HT, model), conclusions | Key results missing | Results presented; justification thin | Complete; conclusions justified by the results |
+| \_\_\_\_/30% | **Oral Communication:** use of time, tone, understanding | Scripted or tense; time not met | Mostly clear; some reading or hesitation | Conversational; engaging; clear understanding; 10-12 minutes |
+| \_\_\_\_/10% | **Personal Presentation** | Unprofessional | Appropriate | Professional and compelling |
+
+**Penalty (\_\_\_\_/0%):** Ownership (30%+); not rendered properly; directions not followed; missing files; late (see syllabus); not 10-12 minutes.

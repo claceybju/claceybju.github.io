@@ -1,0 +1,234 @@
+---
+title: "EXP Project Grading Rubrics"
+subtitle: "Ma 340 Applied Statistics"
+format:
+  html:
+    toc: true
+  pdf:
+    geometry: margin=0.75in
+    colorlinks: true
+---
+
+## Graded Meetings
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Meeting: Part 2 / Part 3 Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,38,50"}
+* - Weight
+  - Criteria
+  - Comments
+
+* - \_\_\_\_/30%
+  - **Analyst Ownership:**\
+    Understands all/most of the submitted work (Academic Requirement 2a)
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/25%
+  - **Project Process:**\
+    Journal received, adequate time invested, on schedule
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/25%
+  - **Journal Quality:**\
+    Objectives met, effective style, dated/timed entries, substantive (work, interpretation, AI use, next steps)
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **Meeting Preparedness:**\
+    Clear update, specific relevant questions, plan for next steps
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **Meeting Management:**\
+    Took initiative, comfortable and conversational, on task
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Not rendered properly, directions not followed, missing files, late
+  - `\rule{0pt}{0.8in}`{=latex}
+:::
+
+{{< pagebreak >}}
+
+## AI Boundaries and Plan
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,38,50"}
+* - Weight
+  - Criteria
+  - Comments
+
+* - \_\_\_\_/10%
+  - **1a** Differences in AI responses
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **1b** Assumptions (complete, met)
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **1c** AI is not permitted
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/20%
+  - **2a** Analysis file (`Qmd` renders / SPSS output)
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **3** Criteria to evaluate AI output
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **4** Measure to verify AI results
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/5%
+  - Data set/Audience
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/15%
+  - General Research Questions and variables
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/10%
+  - Journal
+  - `\rule{0pt}{0.6in}`{=latex}
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Ownership (30%+), not rendered properly, directions not followed, missing files, late
+  - `\rule{0pt}{0.6in}`{=latex}
+:::
+
+{{< pagebreak >}}
+
+## Mathematical Evidence of Analysis
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,38,50"}
+* - Weight
+  - Criteria
+  - Comments
+
+* - \_\_\_\_/50%
+  - **Robustness of Analysis:**\
+    Descriptives, HT, CI, predictive model, interpretation, additional analysis
+  - `\rule{0pt}{1.4in}`{=latex}
+
+* - \_\_\_\_/20%
+  - **Visualizations:**\
+    Professional, non-standard elements, communication principles
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/20%
+  - **Well Commented:**\
+    Commentary above code/output, how to run and interpret, narrative supports conclusions
+  - `\rule{0pt}{1.1in}`{=latex}
+
+* - \_\_\_\_/5%
+  - **AI Related:**\
+    AI contribution documented, analyst retained decisions
+  - `\rule{0pt}{0.8in}`{=latex}
+
+* - \_\_\_\_/5%
+  - **Professional/Organized:**\
+    Maps to reports, clear headers, TOC, renders attractively
+  - `\rule{0pt}{0.8in}`{=latex}
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Ownership (30%+), not rendered properly, directions not followed, missing files, late
+  - `\rule{0pt}{0.8in}`{=latex}
+:::
+
+{{< pagebreak >}}
+
+## Shareable Deliverables
+
+Written Report, Interactive Dashboard or Report, Executive Summary
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,38,50"}
+* - Weight
+  - Criteria
+  - Comments
+
+* - \_\_\_\_/15%
+  - **General Presentation:**\
+    Clarity/cohesiveness\
+    Audience\
+    Visuals\
+    Appendices
+  - `\rule{0pt}{1.3in}`{=latex}
+
+* - \_\_\_\_/25%
+  - **Summary and Context:**\
+    Executive Summary\
+    Intro/problem statement\
+    Findings/conclusions
+  - `\rule{0pt}{1.3in}`{=latex}
+
+* - \_\_\_\_/60%
+  - **Body of Content:**\
+    Description of the data\
+    Inferential results (APA)\
+    Predictive model\
+    Interactive elements\
+    Assumptions and limitations\
+    Issues and corrective steps
+  - `\rule{0pt}{2in}`{=latex}
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Ownership (30%+), not rendered properly, directions not followed, missing files, late, figures/tables not labeled or referenced, incorrect APA
+  - `\rule{0pt}{0.9in}`{=latex}
+:::
+
+{{< pagebreak >}}
+
+## Oral Presentation Video
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,38,50"}
+* - Weight
+  - Criteria
+  - Comments
+
+* - \_\_\_\_/40%
+  - **Slides/Visual Aids:**\
+    Not read, statistically robust, neat, effective interaction
+  - `\rule{0pt}{1.4in}`{=latex}
+
+* - \_\_\_\_/20%
+  - **Content:**\
+    Topic/context, General Research Questions, key results, justified conclusions
+  - `\rule{0pt}{1.2in}`{=latex}
+
+* - \_\_\_\_/30%
+  - **Oral Communication:**\
+    Effective use of time, conversational, engaging, shows understanding
+  - `\rule{0pt}{1.4in}`{=latex}
+
+* - \_\_\_\_/10%
+  - **Personal Presentation:**\
+    Professional, appropriate, compelling
+  - `\rule{0pt}{0.9in}`{=latex}
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Ownership (30%+), not rendered properly, directions not followed, missing files, late, not 10-12 minutes
+  - `\rule{0pt}{0.8in}`{=latex}
+:::
+
+{{< pagebreak >}}
+
+## EXP Reflection
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_/40
+
+![EXP Summative Reflection Rubric](../images/exp-reflection-rubric.png){width="100%"}

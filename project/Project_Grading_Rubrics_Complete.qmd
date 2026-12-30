@@ -1,0 +1,197 @@
+---
+title: "EXP Project Grading Rubrics"
+subtitle: "Ma 340 Applied Statistics"
+format:
+  html:
+    toc: true
+---
+
+## Graded Meetings
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Meeting: Part 2 / Part 3 Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,24,32,32"}
+* - Weight
+  - Criteria
+  - A/B
+  - C/D
+
+* - \_\_\_\_/30%
+  - **Analyst Ownership:** meets the criteria of Academic Requirement 2a
+  - *Generally true:* The professor is confident that the student understands all/most of the work they submitted.
+  - *Needs work:* The professor feels that the student does not understand substantial portions of their submission.
+
+* - \_\_\_\_/25%
+  - **Project Process:** Journal maintained, appropriate time invested and progress made
+  - *Good progress:* Journal received by the meeting, time invested was adequate, progress made is sufficient to not be behind.
+  - *Acceptable:* Journal received by the meeting, time invested was less than expected, progress was made but the work is behind schedule.
+
+* - \_\_\_\_/25%
+  - **Journal Quality:** Journal objectives, style, frequency (including date/times), entry quality
+  - *Good document:* Journal objectives are met, style is effective, frequency is complete (including date/times), entries are substantive (work accomplished, narrative/interpretation written, AI use/control/documentation, next steps).
+  - *Adequate:* Some journal objectives are met, style is adequate but can be improved, frequency is incomplete and/or does not include date/times, entries do not address all relevant requirements.
+
+* - \_\_\_\_/10%
+  - **Meeting Preparedness:** Prepared for the meeting with updates of progress and questions
+  - *Well prepared:* Gave a clear update, had specific questions that were relevant and important to the work, had a plan for future work.
+  - *Adequate:* Gave an update, had at least a question but was somewhat superficial/could have been answered by using the text, had some idea for what was next.
+
+* - \_\_\_\_/10%
+  - **Meeting Management:** Managed the meeting well
+  - *Well handled:* Took initiative in the discussion, was comfortable discussing the work accomplished, asked questions clearly, did not need prompting, interaction was comfortable and conversational while still on task.
+  - *Developing:* Participated in the discussion, was somewhat uncertain in places, needed some prompting, interaction did not seem comfortable and conversational or did not stay on task.
+
+* - \_\_\_\_/0%
+  - []{colspan=3} **Penalty:** Files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted/met late (see syllabus), etc.
+:::
+
+{{< pagebreak >}}
+
+## AI Boundaries and Plan
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,88"}
+* - Weight
+  - Criteria
+
+* - \_\_\_\_/10%
+  - 1a Identify differences in analyses
+
+* - \_\_\_\_/10%
+  - 1b Analysis of assumptions response (completeness, met)
+
+* - \_\_\_\_/10%
+  - 1c AI is not permitted
+
+* - \_\_\_\_/20%
+  - 2a Analysis file (`Qmd` exists and renders / SPSS output)
+
+* - \_\_\_\_/10%
+  - 3 Criteria to evaluate AI output
+
+* - \_\_\_\_/10%
+  - 4 Measure legitimacy of the AI results
+
+* - \_\_\_\_/5%
+  - Data set selection/Audience
+
+* - \_\_\_\_/15%
+  - General Research Questions and variables
+
+* - \_\_\_\_/10%
+  - Journal
+
+* - \_\_\_\_/0%
+  - **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus), etc.
+:::
+
+{{< pagebreak >}}
+
+## Mathematical Evidence of Analysis
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,88"}
+* - Weight
+  - Criteria
+
+* - \_\_\_\_/50%
+  - **Robustness of Analysis:** Contains all elements needed to perform a thorough analysis (including appropriate descriptives, HT, CI, and predictive model) and interpret results, including additional relevant analysis (see Grading Expectations).
+
+* - \_\_\_\_/20%
+  - **Visualizations:** Professional looking, including non-standard elements; employed research-based communication principles.
+
+* - \_\_\_\_/20%
+  - **Well commented:** Text notes/commentary on what is being accomplished and results presented above the code/output; includes notes on tasks needed to perform the analysis, how to run things in your software, how to interpret the results, what to watch out for to avoid problems/mistakes, etc. (a good model for future analysis); well-developed narrative to support actionable conclusions.
+
+* - \_\_\_\_/5%
+  - **AI related:** Clearly documents AI contribution and provides evidence that the analyst retained the decision-making; failure to meet minimum acceptable standards will result in a penalty up to and including refusal to accept the assignment.
+
+* - \_\_\_\_/5%
+  - **Professionalism/well organized:** Easily mapped to the work presented in the reports; use of section labels (`#`, `##`, etc.) with easy to follow structure/hierarchy; easy for the professor to navigate; includes TOC in HTML; text portions render attractively.
+
+* - \_\_\_\_/0%
+  - **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus), etc.
+:::
+
+{{< pagebreak >}}
+
+## Shareable Deliverables
+
+Written Report, Interactive Dashboard or Report, Executive Summary
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,88"}
+* - Weight
+  - Criteria
+
+* - \_\_\_\_/15%
+  - **General Presentation:**\
+    *Overall clarity/cohesiveness* -- easy to follow logic across deliverables, contains all info needed to follow the arguments\
+    *Audience* -- appropriate sections tailored to both decision maker and statistician\
+    *Visuals* -- tables, graphs, and interactive elements are highly intentional, an integral component to communicate the message, clearly constructed, labeled, and referenced\
+    *Appendices* -- include appropriate statistical results appropriately formatted
+
+* - \_\_\_\_/25%
+  - **Summary and Context:**\
+    *Executive Summary* -- clear/concise, appropriate for a decision maker who reads nothing else; shows the dashboard/report's purpose, layout, and how to navigate, interpret, and make decisions using its interactive features\
+    *Intro/problem statement* -- clearly defines the research topic, General Research Questions, and context\
+    *Findings/conclusions* -- clearly recapped and concluded
+
+* - \_\_\_\_/60%
+  - **Body of Content:**\
+    *Description of the data* -- summary statistics and graphs with interpretation\
+    *Inferential results* -- hypothesis tests and confidence intervals presented in APA format and interpreted in appropriate terms for the stated audience\
+    *Predictive model* -- describes the model in appropriate terms for the stated audience and relates it to the General Research Questions and the available data\
+    *Interactive elements* -- allow the user to explore sub-populations for all relevant variables and make appropriate decisions\
+    *Assumptions and limitations* -- includes concerns about the assumptions of the analysis and where/when the conclusions might be suspect\
+    *Identification of issues and corrective steps* -- includes handling missing data, potential outliers/influential points, etc. as appropriate
+
+* - \_\_\_\_/0%
+  - **Penalty:**\
+    Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+)\
+    Files submitted are not professionally presented/rendered properly\
+    Failure to follow directions\
+    Submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal)\
+    Submitted late (see syllabus)\
+    Figures/tables/equations not clearly constructed, labeled (use table/figure captions and numbering for equations), and discussed/referenced\
+    Incorrect APA formatting for statistical items
+:::
+
+No figure/table/equation should be presented without commentary focusing the reader on how they can understand/interpret what they will see in the figure/table/equation (commentary should start before the figure/etc. is presented and explicitly reference it).
+
+{{< pagebreak >}}
+
+## Oral Presentation Video
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_
+
+::: {.list-table header-rows=1 widths="12,88"}
+* - Weight
+  - Criteria
+
+* - \_\_\_\_/40%
+  - **Slides/visual aids are used effectively:** Slides are used to complement the presentation (they are NOT read); slides support a statistically robust presentation; neat, easy to follow, good choices regarding coloring/formatting/spacing to promote message; interaction with the slides is comfortable and effective.
+
+* - \_\_\_\_/20%
+  - **Sufficient and appropriate content:** Research topic/context, General Research Questions, key results, justification of conclusions, consideration of other important aspects of the analysis, etc.
+
+* - \_\_\_\_/30%
+  - **Effective oral communication:** Efficient/effective/appropriate use of time to communicate clearly and effectively; tone of presentation is comfortable and conversational (not tense/awkward); engages the viewer throughout the presentation; clear evidence that you understand what you are talking about; inspires confidence in results.
+
+* - \_\_\_\_/10%
+  - **Personal presentation:** Professional, appropriate, and compelling.
+
+* - \_\_\_\_/0%
+  - **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus); failed to meet time requirements (10-12 minutes).
+:::
+
+{{< pagebreak >}}
+
+## EXP Reflection
+
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Total: \_\_\_\_\_\_\_\_/40
+
+![EXP Summative Reflection Rubric](../images/exp-reflection-rubric.png){width="100%"}
