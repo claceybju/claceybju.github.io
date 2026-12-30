@@ -1,0 +1,201 @@
+---
+title: "Software for Statistical Analysis"
+subtitle: "Ma 340 Applied Statistics"
+format:
+  html:
+    toc: false
+    code-copy: true
+    embed-resources: true
+resources:
+  - ../data/ma340-practice-study-time.csv
+---
+
+## Which software should I use?
+
+- **Already know Python?** Use **Python + Positron + Quarto**.
+- **No prior Python experience?** Try **R + (RStudio or Positron) + Quarto**. 
+- **SPSS** is allowed **only for education and social science majors**. Pair it with Tableau or Power BI.
+
+We'll build our software skills throughout the semester. I'll demo **R and Python** code in lecture as we learn new statistical tools.
+
+### Project file types
+
+| Deliverable | File types |
+|---|---|
+| **Analysis notebook** | Quarto `.qmd` (Python or R) or SPSS Workbook `.spwb` |
+| **Interactive dashboard/report** | Quarto Dashboard `.qmd` + rendered `.html`; Tableau packaged workbook `.twbx`; or Power BI report `.pbix` |
+| **Presentation** | Live dashboard demo or interactive slides, such as Reveal.js `.qmd` + rendered `.html` |
+
+### Understanding Quarto
+
+Python or R run the analysis. Positron or RStudio are where you work. Quarto turns your `.qmd` file into something you can share. Both Positron and RStudio have built-in support for Quarto.
+
+```{mermaid}
+flowchart LR
+
+    A["**Text & Formatting**<br/>Markdown, HTML, CSS"]
+    B["**Programming**<br/>Python, R, Julia, JavaScript"]
+    C["**Data**<br/>CSV, Excel, Databases"]
+    D["**Visuals & Media**<br/>Charts, Images, Videos, Diagrams"]
+    E["**Math & References**<br/>LaTeX, Citations, Bibliographies"]
+
+    F["**Quarto Document (.qmd)**<br/>Combines Content & Code"]
+    G["**Quarto**<br/>Executes Code & Renders"]
+
+    H["**Reports & Documents**<br/>HTML, PDF, Word"]
+    I["**Slide Decks**<br/>RevealJS, PowerPoint, PDF"]
+    J["**Dashboards**<br/>Interactive Visualizations"]
+    K["**Websites & Blogs**<br/>Online Publishing"]
+    L["**Books**<br/>Textbooks & Technical Books"]
+    M["**Manuscripts**<br/>Research Publications"]
+
+    A --> F
+    B --> F
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G
+
+    G --> H
+    G --> I
+    G --> J
+    G --> K
+    G --> L
+    G --> M
+
+    classDef input fill:#E0F2F1,stroke:#00796B,stroke-width:2px,color:#002B28
+    classDef quarto fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D2850
+    classDef output fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#5D2900
+
+    class A,B,C,D,E input
+    class F,G quarto
+    class H,I,J,K,L,M output
+```
+
+## Preview the software
+
+Open each tab to see how the software looks and how to get started. You only need to install the tools you plan to use.
+
+::::: {.panel-tabset}
+
+### Python
+
+**What it feels like:** In Positron, write code in the editor, try it in the Console, and use **Preview** to see your finished Quarto page. In Python, `x.mean()` finds the mean of a pandas column named `x`.
+
+**Install:**
+
+1. Download [Positron](https://positron.posit.co/download) for your computer. It includes Quarto.
+2. Create a **Python Project** and select a Python installation. If you need Python, get it from [Python.org](https://www.python.org/downloads/).
+3. Open the project Terminal and run `python -m pip install jupyter pandas` for the practice example.
+
+![Positron with the Quarto editor and Python Console](https://quarto.org/docs/tools/images/positron-python.png){width=75%}
+
+**Explore:** [Quarto in Positron](https://quarto.org/docs/tools/positron/)
+
+### R
+
+**What it feels like:** R is built for statistics. In R, `mean(x)` finds the mean. RStudio has separate areas for your work, results, and plots. You can also use R in Positron.
+
+**Install:**
+
+1. Download and install [R from CRAN](https://cran.r-project.org/) first.
+2. Install [RStudio Desktop](https://docs.posit.co/ide/user/download.html) **or** [Positron](https://positron.posit.co/download).
+3. Open the R Console and run `install.packages(c("rmarkdown", "knitr"))` to get ready to render the practice notebook.
+
+![RStudio's four panes: Source, Console, Environment, and Output](https://docs.posit.co/ide/user/ide/guide/ui/images/rstudio-panes-labeled.png){width=70%}
+
+**Explore:** [RStudio workspace](https://docs.posit.co/ide/user/ide/guide/ui/ui-panes.html)
+
+### SPSS + dashboard tools
+
+**What it feels like:** SPSS looks like a spreadsheet. Use the **Analyze** menu and dialog boxes. No programming is required. Tableau and Power BI let you build interactive charts by selecting and dragging fields.
+
+**Install:**
+
+- **SPSS:**Buy a **six-month student license** through [IBM GradPack](https://www.ibm.com/products/spss-statistics/gradpack), BASE level is sufficient. Follow the vendor's install and activation steps. See [SPSS Workbook mode](https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=workbook-creating-opening-saving-output).
+- **Dashboard:** Install [Tableau Desktop: Public Edition](https://www.tableau.com/academic/students) (Windows or Mac) or [Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop) (Windows). PowerBI is available in the web browser for Mac. 
+
+:::: {.columns}
+::: {.column width="33%"}
+![IBM SPSS Statistics Data Editor](https://stats.libretexts.org/@api/deki/files/22843/DataEditor_Data_View_.png?revision=1){width=100%}
+
+[SPSS Data Editor](https://stats.libretexts.org/Workbench/Learning_Statistics_with_SPSS_-_A_Tutorial_for_Psychology_Students_and_Other_Beginners/03:_Getting_Started_with_SPSS/3.02:_Getting_Started_in_SPSS)
+:::
+::: {.column width="33%"}
+![Tableau Public dashboard with example charts](https://public.tableau.com/static/images/Su/SuperstoreDashboard_16732894221400/SuperstoreOverview/1.png?width=1300&height=850&deviceScaleFactor=1){width=100%}
+
+[Tableau Public example](https://public.tableau.com/app/profile/ben.butters7853/viz/SuperstoreDashboard_16732894221400/SuperstoreOverview)
+:::
+::: {.column width="34%"}
+![Power BI Desktop report canvas and slicer](https://www.enjoysharepoint.com/wp-content/uploads/2026/10/power-bi-slicer-report-west-selected.png){width=100%}
+
+[Power BI Desktop example](https://www.enjoysharepoint.com/power-bi-slicer/)
+:::
+::::
+
+:::::
+
+## In-class practice: Average study time
+
+[**Download the practice CSV**](../data/ma340-practice-study-time.csv){download="ma340-practice-study-time.csv"}. It contains 12 fictional study sessions. If you're using Quarto, save the CSV beside your practice `.qmd`.
+
+**Question:** How many sessions are in each group, and what is the average study time? 
+
+> Start with the tab for the software you plan to use.
+
+::: {.panel-tabset}
+
+### Python
+
+In Positron, paste this into a **Python** cell in a new Quarto document. Click **Preview**.
+
+```python
+import pandas as pd
+
+data = pd.read_csv("ma340-practice-study-time.csv")
+data.groupby("study_method")["study_minutes"].agg(["count", "mean"])
+```
+
+### R
+
+In RStudio or Positron, paste this into an **R** cell in a new Quarto document. Click **Render** or **Preview**.
+
+```r
+data <- read.csv("ma340-practice-study-time.csv")
+table(data$study_method)
+aggregate(study_minutes ~ study_method, data = data, FUN = mean)
+```
+
+### SPSS
+
+1. Use **File → Import Data → CSV Data**. Open the practice CSV and use the first row for variable names.
+2. Choose **Analyze → Compare Means → Means**. Put `study_minutes` in **Dependent List** and `study_method` in **Independent List**.
+3. Under **Options**, check **Mean** and **Number of Cases (N)**. Click **Continue**, then **OK**. Compare the two groups in the output.
+
+[Explore the Means dialog](https://www.ibm.com/docs/en/SSLVMB_29.0.0/statistics_mainhelp_ddita/spss/base/idh_mean.html)
+
+### Tableau
+
+1. Choose **Connect → Text File** and open the practice CSV.
+2. In a worksheet, drag `study_method` to **Columns** and `study_minutes` to **Rows**. Change **SUM** to **AVG**. Add `session_id` to **Tooltip** as **COUNT**.
+3. Drag `study_method` to **Filters**, keep both groups, and choose **Show Filter** from the field menu. Add the worksheet to a dashboard and select **Solo** on the filter card.
+
+[Explore Tableau dashboards](https://help.tableau.com/current/pro/desktop//en-us/dashboards_create.htm)
+
+### Power BI
+
+1. Choose **Get data → Text/CSV**, open the practice CSV, and click **Load**.
+2. Add a **clustered column chart**. Put `study_method` on the **X-axis** and `study_minutes` on the **Y-axis**, summarized by **Average**. Add `session_id` to **Tooltips** as **Count**.
+3. Add a **Slicer** using `study_method`. Select **Solo**.
+
+[Explore Power BI Report view](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-view?azure-portal=true)
+
+:::
+
+<details>
+<summary>Check your results</summary>
+
+**Solo:** 6 sessions, **25 minutes** on average. **Group:** 6 sessions, **34 minutes** on average. Selecting Solo in the dashboard leaves one bar at **25 minutes**.
+
+</details>

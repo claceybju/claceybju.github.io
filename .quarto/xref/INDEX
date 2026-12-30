@@ -34,5 +34,11 @@
   },
   "project/Project_Instructions.qmd": {
     "Project_Instructions.html": "ab7440fb"
+  },
+  "lectures/Quarto Diagram.qmd": {
+    "Quarto Diagram.html": "096dbf33"
+  },
+  "lectures/Software_Overview_Updated.qmd": {
+    "Software_Overview_Updated.html": "ab5ced5b"
   }
 }

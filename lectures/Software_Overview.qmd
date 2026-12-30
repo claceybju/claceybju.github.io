@@ -24,6 +24,51 @@ resources:
 | **Interactive dashboard** | Quarto Dashboard `.qmd` + rendered `.html`; Tableau packaged workbook `.twbx`; or Power BI report `.pbix` |
 | **Presentation** | Live dashboard (no additional file) or interactive slides, such as Reveal.js `.qmd` + rendered `.html` |
 
+### Understanding Quarto
+
+```{mermaid}
+flowchart LR
+
+    A["**Text & Formatting**<br/>Markdown, HTML, CSS"]
+    B["**Programming**<br/>Python, R, Julia, JavaScript"]
+    C["**Data**<br/>CSV, Excel, Databases"]
+    D["**Visuals & Media**<br/>Charts, Images, Videos, Diagrams"]
+    E["**Math & References**<br/>LaTeX, Citations, Bibliographies"]
+
+    F["**Quarto Document (.qmd)**<br/>Combines Content & Code"]
+    G["**Quarto**<br/>Executes Code & Renders"]
+
+    H["**Reports & Documents**<br/>HTML, PDF, Word"]
+    I["**Slide Decks**<br/>RevealJS, PowerPoint, PDF"]
+    J["**Dashboards**<br/>Interactive Visualizations"]
+    K["**Websites & Blogs**<br/>Online Publishing"]
+    L["**Books**<br/>Textbooks & Technical Books"]
+    M["**Manuscripts**<br/>Research Publications"]
+
+    A --> F
+    B --> F
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G
+
+    G --> H
+    G --> I
+    G --> J
+    G --> K
+    G --> L
+    G --> M
+
+    classDef input fill:#E0F2F1,stroke:#00796B,stroke-width:2px,color:#002B28
+    classDef quarto fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D2850
+    classDef output fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#5D2900
+
+    class A,B,C,D,E input
+    class F,G quarto
+    class H,I,J,K,L,M output
+```
+
 ## Software at a glance
 
 ::: {.panel-tabset}
