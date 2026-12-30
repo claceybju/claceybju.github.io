@@ -6,7 +6,7 @@ project:
   render:
     - "*.qmd"
     - "!files/**"
-    - "!others/**"
+    - "!other/**"
   
 
 website:
@@ -17,7 +17,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: about.qmd
+      - href: project\Project_Instructions.qmd
         text: Project
 
 format:

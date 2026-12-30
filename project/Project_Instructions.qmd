@@ -1,6 +1,4 @@
 ---
-title: "EXP Project Instructions"
-subtitle: "MA 340 Applied Statistics"
 format:
   html:
     toc: true
@@ -11,7 +9,7 @@ format:
     smooth-scroll: true
 ---
 
-![AS EXP Project logo](assets/as-exp-logo.png){fig-alt="AS EXP Project logo" width="520"}
+![](../images/AS%20EXP%20Project%20Logo.png){fig-alt="AS EXP Project logo" width="100%"}
 
 ## The Assignment: 
 
@@ -423,4 +421,4 @@ The ***EXP Reflection*** will address the following four questions:
 
 ### EXP Reflection Rubric
 
-![EXP Summative Reflection Rubric](assets/exp-reflection-rubric.png){width="100%"}
+![EXP Summative Reflection Rubric](../images/exp-reflection-rubric.png){width="100%"}
