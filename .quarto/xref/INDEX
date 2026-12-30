@@ -40,5 +40,9 @@
   },
   "lectures/Software_Overview_Updated.qmd": {
     "Software_Overview_Updated.html": "ab5ced5b"
+  },
+  "project/Project_Instructions_Updated.qmd": {
+    "Project_Instructions_Updated.html": "c8e44ff1",
+    "Project_Instructions_Updated.tex": "2ac978c9"
   }
 }

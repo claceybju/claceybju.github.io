@@ -1,0 +1,583 @@
+---
+format:
+  html:
+    toc: true
+    toc-depth: 2
+  pdf:
+    toc: true
+    geometry: margin=1in
+    colorlinks: true
+format-links: [pdf]
+---
+
+![](<../images/AS EXP Project Logo.png>){width="100%"}
+
+## The Assignment:
+
+This course has been approved for Bruins Engage! EXP credit and addresses each of the five criteria for experiential learning: engagement, mentorship, challenge, ownership, and reflection. To receive EXP and course credit, students must satisfactorily complete all EXP assignments within the required timeframe. This is the primary goal of your EXP work:
+
+> [Analyze the research topic using the available data and statistical tools to understand the sample and draw reasonable conclusions about the population.]{style="color: #1078D1;"}
+
+Review it often and think from the perspective of the decision maker. This will help keep your work on target.
+
+### Goals of this assignment:
+
+1.  Apply the analysis techniques discussed in class.
+2.  Learn to manage larger scale projects.
+3.  Provide you with experience conducting a real statistical analysis.
+4.  Learn to use AI responsibly as a tool while retaining control of the analysis.
+5.  Provide you with a portfolio item to demonstrate your analysis experience/critical thinking/communication skills to potential employers.
+
+### Overview
+
+Conduct a comprehensive, multi-part statistical analysis using real data to address a research topic. The EXP Project will include:
+
+-   Exploring and modeling relationships between relevant variables.
+    -   Descriptive statistics of categorical and quantitative variables.
+    -   Correlation and interaction between variables/groups.
+    -   Inferential statistics comparing sub-populations.
+    -   Predictive Statistics using patterns to predict trends.
+-   Maintaining a consistent project journal and reflecting on what you've learned.
+    -   Systemic records of project/research-related activities.
+    -   Purposeful reflection of work attempted, insight and results gained, and further areas of research/inquiry.
+    -   Documentation of skills gained and personal growth.
+-   Using AI as a tool while you remain the analyst.
+    -   Set boundaries for what AI is permitted to do.
+    -   Verify, challenge, and document AI output.
+-   Meeting with the instructor for feedback.
+    -   See instructions for Parts 2 & 3.
+    -   Schedule other meetings as needed at [calendly.com/clacey-bju](https://calendly.com/clacey-bju).
+-   Producing professional written, verbal, and/or interactive deliverables that clearly communicate data-driven conclusions to a non-technical decision-making audience.
+    -   Use multiple communication methods to share results with an audience.
+    -   Create interactive elements to aid the reader in understanding the data.
+    -   Supply mathematical evidence to support all conclusions.
+
+### AI Guidelines
+
+AI has become an effective tool for the knowledgeable analyst. The following guidelines are intended to help you learn how to use this tool responsibly.
+
+1.  **Professional Requirements:**
+    a.  You must determine what you will allow an AI tool to do for you, not based on what it can generate, but based on what decision making power AI should reasonably and ethically have in the process. AI should not be making decisions between better and worse options.
+    b.  You are responsible for everything you submit regardless of the tools you used to generate the work and be prepared to explain it in detail at any time. You must be knowledgeable enough to identify errors or inadequacies.
+    c.  AI may not run the analysis on your data (do not provide any data to AI).
+        -   In the professional space, AI is an increasingly expensive tool to use. Having AI generate code that you test and run yourself is more efficient than having AI run (and rerun) the code.
+        -   Code that is reusable (data files and variable names are not hard coded in, etc.) is more efficient in the workplace.
+        -   It protects you from possible breaches in confidentiality, both outside and within your company.
+2.  **Academic Requirements:**
+    a.  Presenting compelling evidence of your understanding to the professor is your responsibility. Failure to do so will be penalized at the professor's discretion (up to and including refusing to accept an assignment). Be warned, "I am not convinced" is a sufficient reason from the professor for the penalty.
+    b.  The only AI tool you are permitted to use is Copilot (using your BJU login, with no agents).
+        -   It keeps things fair for all students in the class.
+        -   We understand the likely responses and issues in Copilot and are better able to curate your educational experience.
+        -   Chats are saved for documentation requirements.
+    c.  You must submit documentation for your AI usage with every required submission (including prior to project meetings). Any submission without required documentation will not be accepted and will be awarded the late penalty stated in the syllabus. See **AI Documentation** under [Deliverable Expectations](#deliverable-expectations).
+
+### Grading Expectations
+
+Because you have the opportunity to use a sophisticated tool to help you through the nuances of writing code, you will have the opportunity to spend more time on interpreting the results, generating effective visuals, and incorporating advanced analyses. The following describe the general criteria used for assessing your analysis.
+
+<details>
+<summary>**Grading Expectations: C, B, and A-level Work**</summary>
+
+-   **C-level:** The student ran all the analysis techniques discussed in class; developed a predictive model with satisfactory explanation of its essential elements; presented standard visualizations professionally; gave clear and correct interpretation of results; generated analysis files that are well organized, labeled, and commented.
+-   **B-level:** The student met all of the C-level requirements; added at least one relevant, appropriately applied analysis technique not discussed in class; developed advanced visualizations that had at least some non-standard elements (such as higher order dimensions, interactive components, etc.); made at least some connections from the statistical results to the narrative that provided greater insight into the General Research Questions.
+-   **A-level:** The student met all of the B-level requirements; added a written development of the theoretical/mathematical foundations of the techniques used that were not discussed in class with narrative in the student's own words; developed visualizations that clearly demonstrate intentionality (with robust non-standard elements) and demonstrate research-based communication principles; wrote clear, well-developed narrative that provides actionable information for the decision maker.
+
+Data communication principles can be found in sources such as:
+
+-   *Storytelling with Data* by Cole Nussbaumer Knaflic (available digitally through the library)
+-   "Principles of Effective Data Visualization" by Stephen R. Midway (available online through BJU library access at ScienceDirect)
+-   *Information Dashboard Design* by Stephen Few
+-   *Data Visualization* by Kieran Healy
+
+</details>
+
+### Submission Requirements
+
+All submissions should be made to Canvas unless otherwise instructed. Submissions should include all of the following as relevant, as well as any other files necessary to meet the objective of the submission:
+
+-   Qmd file and rendered HTML file (Python/R) **or** SPSS Output file (.pdf)
+-   Data file
+-   AI documentation
+-   Project journal
+
+### Project Journal
+
+Best practices in research include a systematic method of journaling -- keeping a record of project-related activity including observations, conjectures, results (both positive and negative), insights, and reflections. Your journal should be digital, be able to be submitted as a Word document or a PDF, and should demonstrate the following characteristics.
+
+1.  **Reflection:** The student will succinctly reflect on project activities including work attempted, insights and results gained, and further paths of inquiry to be pursued.
+2.  **Organization:** The student will create a single document (useful to self and others) that will serve as a quick reference of their work.
+3.  **Documentation:** The student will document when (dates) and for how long (approximate elapsed time) course-engagement occurred and how AI was used.
+
+Use your journal as a way to provide compelling evidence that you used AI as a tool but did not let it become the analyst for you.
+
+<details>
+<summary>**Guidelines for Journaling**</summary>
+
+1.  **Style:** As long as all other elements are addressed, the student may use personal style in developing their project journal, although your professor reserves the right to direct changes to improve effectiveness. Journal entries are not meant to be formal pieces of writing. Entries are to be useful rather than polished. Informal writing, abbreviation, and bulleted phrases are all acceptable as long as they can be easily deciphered by another mathematician. Daily entries should take less than five minutes.
+2.  **Frequency:** The student should journal on each day that they engage in project activities.
+3.  **Date/Time:** Each entry should start with the date, an approximation of total elapsed time for that day, and a running total of time spent on the project.
+4.  **Entry:** The entry for a day should be a brief synopsis of and reflection on the project activity. Some prompts that could be addressed are ...
+    -   What was the question you focused on?
+    -   What attempts were made? with what outcomes?
+    -   What did you use AI for and what did it produce? Did you accept, modify, reject, or independently verify the AI output? Did you document this in your analysis file with a rationale?
+    -   What impact might these outcomes have on other avenues of inquiry?
+    -   What questions arose? Do they need immediate attention, future attention, or setting aside? What should you work on next time?
+    -   What challenges appear to be hampering progress? How might these difficulties be resolved?
+    -   Reflect on how your EXP work has connected to your field? How did your career competencies grow? What problems did you solve and how? How did your EXP experience shape your biblical worldview?
+5.  **Submission:** The Project Journal is to be submitted to Canvas (or elsewhere if directed) with each project submission. Submissions should include your name in the file name as well as on the first page of the file. Failure to submit the journal will result in a 0 on that portion of the submission (your professor will not go searching for it).
+
+</details>
+
+### Graded Meetings
+
+Meetings with your professor are one of the ways that you will convince your professor that you understand the analysis you are performing and can discuss its results/implications. Recall your obligations from Academic Requirement 2a. Submit all required files to Canvas prior to your meeting.
+
+Come prepared to give an update on your progress and have at least two questions you have about the project, your project planning, or problems you are or anticipate having. Your grade will be based on your submission (including your journal status), your preparation for the meeting, your completion of work, and your participation in the discussion (the more ownership of this meeting you take, the better your grade will be).
+
+This is a subjective assessment made by the professor and is intended to help you understand how they view your work and progress. Review the rubric in advance and spend time preparing for the meeting (your journal should serve as a prompt for what you need to discuss).
+
+<details>
+<summary>**Grading Rubric: Graded Meetings**</summary>
+
+| Weight | Criteria | A/B | C/D |
+|:-------------|:------------------------|:--------------------------------|:--------------------------------|
+| \_\_\_\_\_\_\_\_/30% | **Analyst Ownership:** meets the criteria of Academic Requirement 2a | *Generally true:* The professor is confident that the student understands all/most of the work they submitted. | *Needs work:* The professor feels that the student does not understand substantial portions of their submission. |
+| \_\_\_\_\_\_\_\_/25% | **Project Process:** Journal maintained, appropriate time invested and progress made | *Good progress:* Journal received by the meeting, time invested was adequate, progress made is sufficient to not be behind. | *Acceptable:* Journal received by the meeting, time invested was less than expected, progress was made but the work is behind schedule. |
+| \_\_\_\_\_\_\_\_/25% | **Journal Quality:** Journal objectives, style, frequency (including date/times), entry quality | *Good document:* Journal objectives are met, style is effective, frequency is complete (including date/times), entries are substantive (work accomplished, narrative/interpretation written, AI use/control/documentation, next steps). | *Adequate:* Some journal objectives are met, style is adequate but can be improved, frequency is incomplete and/or does not include date/times, entries do not address all relevant requirements. |
+| \_\_\_\_\_\_\_\_/10% | **Meeting Preparedness:** Prepared for the meeting with updates of progress and questions | *Well prepared:* Gave a clear update, had specific questions that were relevant and important to the work, had a plan for future work. | *Adequate:* Gave an update, had at least a question but was somewhat superficial/could have been answered by using the text, had some idea for what was next. |
+| \_\_\_\_\_\_\_\_/10% | **Meeting Management:** Managed the meeting well | *Well handled:* Took initiative in the discussion, was comfortable discussing the work accomplished, asked questions clearly, did not need prompting, interaction was comfortable and conversational while still on task. | *Developing:* Participated in the discussion, was somewhat uncertain in places, needed some prompting, interaction did not seem comfortable and conversational or did not stay on task. |
+| \_\_\_\_\_\_\_\_/0% | **Penalty:** Files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted/met late (see syllabus), etc. | | |
+
+</details>
+
+### AI Boundaries and Plan
+
+<details>
+<summary>**AI Boundaries and Plan Instructions**</summary>
+
+Irene Tsapara's "[We Are Asking Students to Manage Something More Knowledgeable Than They Are](https://www.linkedin.com/pulse/we-asking-students-manage-something-more-than-irene-tsapara-ph-d-htynf/)" is a good guide for setting AI boundaries so the analyst retains control over the analysis and protects the interests of the people involved (see also the related [journal article](https://peer.asee.org/ai-as-an-intern-a-curriculum-framework-for-supervising-vibe-coding-in-data-science-education)). The steps and quotations below are from the LinkedIn article.
+
+#### Analysis Project
+
+1.  **Define the assignment:**
+
+    > [The analyst] must first decide what AI is permitted to contribute and which decisions must remain under human control. This requires a clear understanding of the task's purpose, expected outcome, constraints, risks, and boundaries. The question should not be limited to, "What can AI generate?" The more important question is, "What should AI be authorized to do within this task?" (Tsapara)
+
+    a.  Ask AI to describe the process for performing a statistical analysis. Then ask it to describe the process for a statistical analysis that describes a sample and draws conclusions about a population using categorical and quantitative variables. Identify the differences in the responses.
+
+        Asking the right question matters. Recall what Tukey said,
+
+        > Far better an approximate answer to the right question, which is often vague, than an exact answer to the wrong question which can always be made precise. (quoted in *Loss Models* 3rd Edition by Klugman, Panjer, Willmot, page 441)
+
+        The first prompt generates an incomplete and shallow response; learn to recognize this. The second prompt includes many of the techniques we will discuss this semester.
+
+    b.  Ask AI to identify the assumptions made in its process and the potential weaknesses of the analysis. Is this list complete? Are the assumptions met? Use your text throughout the course to check the assumptions for each technique as it is introduced.
+
+    c.  List what AI is not permitted to do (responsibilities you retain as the analyst even though AI will do them if asked).
+
+2.  **Delegate with precision:**
+
+    > Effective delegation requires more than a sophisticated prompt. Students must provide sufficient context, establish expectations, communicate constraints, and describe the form and quality of the expected output. A vague instruction such as "analyze this dataset" transfers too much interpretive authority to the AI system. A well-scoped assignment identifies the analytical objective, relevant variables, permitted methods, required checks, known limitations, and standards for reporting the result. The prompt should be understood as a work order, not merely a question. (Tsapara)
+
+    a.  Use the software selected in Part 1. Review the expectations for your [Mathematical Evidence of Analysis](#deliverable-expectations).
+        -   **Python or R:** Use Copilot to generate the analysis code in a `Qmd` file.
+        -   **SPSS:** Use Copilot to outline the menu and dialog box steps for the analysis.
+    b.  Create a project folder for all your work (data, analysis files, and output).
+
+3.  **Establish standards before judging the output:** How will you evaluate the quality of the AI output? Is it compelling simply because it sounds good? Are fluent language, confident phrasing, clean formatting, and functional code justification for accepting the results? List at least two criteria for evaluating the AI output.
+
+4.  **Verify the work independently:**
+
+    > AI-generated work must be tested against disciplinary knowledge, external evidence, data, theory, and established methods. In data science, this may involve reviewing code, checking assumptions, reproducing results, testing edge cases, examining data leakage, comparing alternative models, and verifying that performance estimates are valid. ... Asking the same AI system whether its first answer is correct does not constitute independent verification. Verification requires evidence that is external to the original generation process. (Tsapara)
+
+    Give yourself a measure to verify the legitimacy of the AI results.
+
+5.  **Challenge, revise, and reject:**
+
+    > Students must learn that supervision includes disagreement. They should be expected to identify weaknesses, request targeted revisions, compare alternatives, and reject recommendations that fail to meet the required standard. ... Students should therefore document not only what AI contributed, but also where they overruled it. (Tsapara)
+
+6.  **Document the decision process:**
+
+    > Supervision should leave a visible and inspectable trace. ... The goal is not more documentation for its own sake. The goal is to make human judgment visible. (Tsapara)
+
+    Use your journal to document the decision-making process in steps 5 and 6.
+
+7.  **Take ownership of the final result:**
+
+    > Students must remain fully accountable for the work they submit. They should be able to explain the method, justify their decisions, reproduce important results, acknowledge limitations, and defend the conclusion without relying on the explanation that "the AI generated it." (Tsapara)
+
+    Use your project meetings, presentations, and written work to demonstrate your understanding of the analysis and its implications. Recall the warning in Academic Requirement 2a.
+
+**Submission:** Answer the AI questions from steps 1--4 in an opening section of your `Qmd` file (SPSS users: a Word document). Save your data set in your project folder, update the code (or SPSS steps) to read it in, run the analysis, and render to HTML (SPSS users: export output to PDF). Submit all required files to Canvas with Part 1.
+
+</details>
+
+<details>
+<summary>**Grading Rubric: AI Boundaries and Plan**</summary>
+
+| Weight | Criteria |
+|:-------------|:----------------------------------------------|
+| \_\_\_\_\_\_\_\_/10% | 1a Identify differences in analyses |
+| \_\_\_\_\_\_\_\_/10% | 1b Analysis of assumptions response (completeness, met) |
+| \_\_\_\_\_\_\_\_/10% | 1c AI is not permitted |
+| \_\_\_\_\_\_\_\_/20% | 2a Analysis file (`Qmd` exists and renders / SPSS output) |
+| \_\_\_\_\_\_\_\_/10% | 3 Criteria to evaluate AI output |
+| \_\_\_\_\_\_\_\_/10% | 4 Measure legitimacy of the AI results |
+| \_\_\_\_\_\_\_\_/5% | Data set selection/Audience |
+| \_\_\_\_\_\_\_\_/15% | General Research Questions and variables |
+| \_\_\_\_\_\_\_\_/10% | Journal |
+| \_\_\_\_\_\_\_\_/0% | **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus), etc. |
+
+</details>
+
+## Part 1: Research Topic, Variables, Software, and Deliverables
+
+Download the [Research Topic, Variables, Software, and Deliverables Template](https://bju-my.sharepoint.com/:w:/g/personal/clacey_bju_edu/IQDcQufm7gvUSocMsY8NzN9MAaukViFpz2aViAiiUIGP7C0?e=iubBEu) from Canvas and complete it. It will guide you through the following steps in the development of your project. Complete the [AI Boundaries and Plan](#ai-boundaries-and-plan) and submit it with Part 1.
+
+### Project Selection
+
+-   Select a data set
+    -   IT Network / Education / Hospital
+    -   See [[AS Student SharePoint]{.underline}](https://bju-my.sharepoint.com/:f:/g/personal/clacey_bju_edu/EoeyR7fo3j1Kv5Xmooq8KB8BgnuU4f9J1PPhrSz7bi55sg?e=CxBptO)
+-   Define/select a general research topic
+    -   Propose two General Research Questions that the data available may be able to address.
+-   Determine Variables
+    -   For each General Research Question, choose at least three variables that you think will be interconnected with the question.
+
+### Audience Analysis
+
+*Storytelling with Data* by Cole Knaflic provides some useful guidance for communicating data driven decision making. Quotations from Knaflic's text are given to provide context and help to you as you answer the questions.
+
+<details>
+<summary>**To whom are you communicating?**</summary>
+
+> "The more specific you can be about who your audience is, the better position you will be in for successful communication. Avoid general audiences, such as "internal and external stakeholders" or "anyone who might be interested" ... It's also helpful to think about the relationship that you have with your audience and how you expect that they will perceive you. ... Do they already trust you as an expert, or do you need to work to establish credibility?" (Knaflic, 21)
+
+</details>
+
+<details>
+<summary>**What do you want your audience to know or do after reading your report?**</summary>
+
+> "... form a clear understanding of why they should care about what you say. You should always want your audience to know or do something. ... This can be an uncomfortable space for many. Often, this discomfort seems to be driven by the belief that the audience knows better than the presenter and therefore should choose whether and how to act on the information presented. This assumption is false. ... When it really isn't appropriate to recommend an action explicitly, encourage discussion toward one." (Knaflic, 22-23)
+
+</details>
+
+<details>
+<summary>**How can you use your data and software to help make your point to your audience?**</summary>
+
+> "Data becomes supporting evidence of the story you will build and tell. We'll discuss much more on how to present this data visually..." (Knaflic, 26)
+
+</details>
+
+### Software Selection
+
+-   **R** (w/ RStudio or Positron): Free programming language designed for statistical computing and data visualization. Supports interactive reports and dashboards.
+-   **Python** (w/ Positron): Free general-purpose programming language. Used for data science, machine learning, and statistical analysis. Supports interactive reports and dashboards. Requires more programming experience.
+-   **SPSS**: Widely used in social sciences. Offers menus and dialog interface. Limited visualization tools. Not free. Only allowed for education and social science majors.
+-   **Tableau** or **Power BI**: Both designed for interactive data visualization, dashboards, and communicating results. Limited statistical analysis tools. Free and paid versions.
+-   **Other**: There are many other statistical software platforms. Contact your professor if you would like to use computational tools not listed above.
+
+### Deliverables
+
+-   **Mathematical Evidence of Analysis:** Submit a well-documented summary of all your analysis and the conclusions you drew from it. (Rendered Qmd file (.html) or SPSS Output file (.pdf))
+-   **Written Report:** Submit a structured report including the research question, data description, methods, results, and interpretation of findings. (Word or Markdown)
+-   **Verbal Presentation**: Deliver a clear oral presentation summarizing the analysis, key results, and conclusions, supported by visuals. (Slide Deck and Video)
+-   **Interactive Deliverable:** (Select one)
+    -   **Dashboard**: Create an interactive dashboard that displays key metrics, trends, and results using appropriate visualizations. (HTML Webpage)
+    -   **Interactive Report**: Produce a report that allows user interaction (e.g., filters, dynamic charts, or embedded code output). (HTML File)
+-   **Executive Summary:** Create a user's guide that shows non-technical users the dashboard's purpose, layout, and how to navigate, interpret, and make decisions using its interactive features. (Word or Markdown)
+-   **Project Journal:** Submitted with every project submission. (Word or PDF)
+-   **AI Documentation:** Submitted with every project submission. (Word)
+
+***Deliverable Overlap:***
+
+-   The Written Report could be combined with the Interactive Report by developing the report as a `Qmd` file rendered to HTML.
+-   The Verbal Presentation could be combined with the Interactive Report by developing a `Qmd` slide presentation.
+-   The Verbal Presentation could be combined with the Dashboad by integrating your Dashboard as a demo presentation.
+-   Other combinations of deliverable must be approved by the professor.
+
+#### Deliverable Expectations
+
+<details>
+<summary>**Mathematical Evidence of Analysis**</summary>
+
+This submission is the heart of your project and the primary submission that evaluates the quality of your analysis. Recall the [Grading Expectations](#grading-expectations).
+
+-   Supporting work to justify your conclusions and models, descriptive statistics, details on your HT/CI/regression models, and any other supporting computational or graphical evidence.
+-   Organize your file clearly using sections/headers (`#`, `##`, etc.) so it can be easily mapped to the work presented in your reports.
+-   Include summary statements/commentary on results above each code chunk or output. One should be able to follow your file and understand your analysis and the conclusion you drew from each piece (even if it doesn't get included in the final report).
+-   Document how you performed the analysis, how to interpret the results, and what to watch out for to avoid mistakes. The goal is for this file to serve as a model for future analysis.
+-   Format text portions so the file renders attractively (LaTeX is helpful here) and is easy to navigate (include a table of contents in HTML files).
+-   Render your file regularly to debug as you go. Save often.
+-   **Format:** Rendered Qmd file (.html) or SPSS Output file (.pdf).
+
+</details>
+
+<details>
+<summary>**Written Report**</summary>
+
+-   Organize the report with the research question, data description, methods, results, and interpretation of findings.
+-   Use descriptives to inform the reader about the data.
+-   If you commented your Mathematical Evidence well, most of your time should be spent integrating your analysis, visuals, and commentary.
+-   Use APA formatting when presenting statistical results.
+-   The average person should be able to read your report and understand what the data says and what your results are, and the statistician should be able to read your report and be convinced based on the statistics that your conclusions are accurate.
+-   Use of AI should be very limited in this submission. Remember the [AI Guidelines](#ai-guidelines).
+-   **Format:** Word or Markdown.
+
+</details>
+
+<details>
+<summary>**Oral Presentation Video**</summary>
+
+-   The presentation should be 10-12 minutes in length.
+-   Summarize your General Research Questions, analysis, and key results with appropriate justification of your conclusions.
+-   Slides are required and should contain human-crafted content. You may use AI to help enhance your visualizations.
+    -   Use slides to enhance your presentation (DO NOT READ THEM), and include significant statistical components.
+    -   Slides are neat, easy to follow, and use good choices regarding coloring/formatting/spacing to promote your message.
+    -   Your interaction with the slides is comfortable and effective.
+-   Tone should be comfortable and conversational (not tense/awkward). This requires understanding the material and practice.
+-   Personal presentation should be appropriate, professional, and compelling.
+-   Make efficient, effective, and appropriate use of your time.
+-   Your grade is based on the quality/clarity of the presentation (presenting poor/unsubstantial content well is nearly impossible).
+-   **Format:** Slide Deck and Video.
+
+</details>
+
+<details>
+<summary>**Interactive Dashboard or Report**</summary>
+
+-   **Dashboard:** Display key metrics, trends, and results using appropriate visualizations. (HTML Webpage)
+-   **Interactive Report:** Allow user interaction (e.g., filters, dynamic charts, or embedded code output). (HTML File)
+-   Build interactive elements with the user in mind to better understand sub-populations and make appropriate decisions.
+-   Include interactive elements through charts, tables, etc. for all relevant variables analyzed.
+
+</details>
+
+<details>
+<summary>**Executive Summary**</summary>
+
+-   A user's guide that shows non-technical users the dashboard's purpose, layout, and how to navigate, interpret, and make decisions using its interactive features.
+-   Write for a decision maker who may read nothing else.
+-   **Format:** Word or Markdown.
+
+</details>
+
+<details>
+<summary>**Project Journal**</summary>
+
+-   A written record of project-related activity including observations, conjectures, results (both positive and negative), insights, and reflections.
+-   Evidence of work/time invested, AI use, and notes for future researchers.
+-   Submitted with every project submission. See [Project Journal](#project-journal).
+-   **Format:** Word or PDF.
+
+</details>
+
+<details>
+<summary>**AI Documentation**</summary>
+
+-   Use the following prompt in Copilot at the end of your chat:
+
+    > "Export this chat to a Word file to document the use of AI, highlight the user prompts and the places where AI provided code, software instructions, or a working analysis file."
+
+-   Submit the updated documentation with every required submission (including prior to project meetings).
+-   Any submission without required documentation will not be accepted and will be awarded the late penalty stated in the syllabus.
+-   **Format:** Word.
+
+</details>
+
+## Part 2: Data Exploration Meeting
+
+Review any feedback on Part 1 from your professor. Focus on the research topic and use the data to explore the General Research Questions developed in Part 1. A thorough analysis will include at least two different perspectives on each General Research Question.
+
+### Run the Analysis
+
+-   Run basic statistics on each variable; be willing to include other variables that may bring understanding to the General Research Question.
+-   Consider how the dependent variable interacts with each of the independent variables by looking at possible groupings, cross-tabs, scatter plots, etc.
+-   Consider possible interactions among independent variables.
+
+### Developing Deliverables
+
+-   Outline/Organize your finding for presenting in your primary deliverable. Key ideas include:
+    -   Variable definitions in English
+    -   Summary of pertinent descriptive for each General Research Question.
+    -   Include tables, charts, and graphs to display descriptives.
+-   As you explore the data, create basic interactive elements to aid your understanding and to use in your secondary deliverable.
+-   Keep in mind the audience you identified during Part 1 of the project.
+
+### Meeting
+
+Schedule a meeting with your professor between February 23 and March 3. This meeting will be graded.
+
+-   Come prepared to give an update on your progress and have at least two questions you have about the project, your project planning, or problems you are or anticipate having.
+-   Your grade will be based on your submission (including your journal status), your preparation for the meeting, your completion of work, and your participation in the discussion (the more ownership of this meeting you take, the better your grade will be).
+
+You will be assessed on your meetings using the [Graded Meetings](#graded-meetings) rubric (also in Canvas). You may find an agenda helpful in preparation for the meeting.
+
+### Meeting Preparation
+
+-   **Journal:** (Required) an up-to-date journal should be submitted to the Canvas meeting assignment 24 hours prior to the meeting.
+-   **AI Documentation:** (Required) updated AI documentation should be submitted with your journal.
+-   **Data Exploration Summary:** Create a concise summary of the descriptive statistics analyzed. This should support discussion of completed work in the meeting.
+-   **Questions:** Data analysis questions or software questions for your professor.
+
+## Part 3: Communication and Inference Meeting
+
+Review any feedback on Part 2 from your professor. Focus on the research topic and use the inferential statistics to address a research question. A thorough analysis will include at least one confidence interval for each General Research Question and a hypothesis test addressing one question.
+
+### Complete the Analysis
+
+-   Use inferential tools to address the research topic/General Research Questions.
+    -   Run confidence intervals to estimate population parameters.
+    -   Conduct at least one hypothesis to address how the dependent variable interacts with an independent variable.
+-   Develop a regression model to predict a dependent variable.
+-   Create interactive visuals to address each General Research Question. OR
+-   Create an automated report for summarizing results for each General Research Question.
+
+### Polishing Deliverables
+
+-   In paragraph format, communicate your findings in a deliverable (Written Report, Interactive Report, or Executive Summary). Include the following ideas:
+    -   Introduce the research topic and General Research Questions.
+    -   Introduce/define variables and comparison groups in English.
+    -   Use data to address each General Research Question.
+    -   Generalize any characteristics of the sample that can be inferred to the population.
+    -   Include tables, charts, and graphs to display descriptives.
+-   Build interactive elements, with the user in mind, to support your analysis. Review the audience you identified during Part 1 of the project.
+-   Create a presentation outline walking the listener/user through the key concepts of your analysis.
+    -   This outline should dictate the logical flow of your presentation, dashboard or executive summary.
+
+### Meeting
+
+Schedule a meeting with your professor between April 1-10. This meeting will be graded.
+
+-   Come prepared to give an update on your progress and have at least two questions you have about the project, your project planning, or problems you are or anticipate having.
+-   Your grade will be based on your submission (including your journal status), your preparation for the meeting, your completion of work, and your participation in the discussion (the more ownership of this meeting you take, the better your grade will be).
+
+You will be assessed on your meetings using the [Graded Meetings](#graded-meetings) rubric (also in Canvas). You should review this in advance and prepare for the meeting.
+
+## Part 4: Written/Verbal/Interactive Deliverables
+
+Review any feedback on Parts 1-3 and review work as appropriate. Be sure your finding and communication focus on the research topic and General Research Questions.
+
+### Deliverable Elements
+
+-   **Mathematical Evidence of Analysis:**
+    -   Supporting work to justify your conclusions and models, descriptive statistics, details on your HT/CI/regression models, and any other supporting computational or graphical evidence are to be submitted in a complied Markdown file (.html) or a SPSS Output file (.pdf).
+    -   It should be a well-documented summary of all the analysis you did, the decisions and conclusions you made and why they were justified. Summary statements before each code chunks should be included. One should be able to follow your file and understand your analysis and the conclusion you drew from each piece (even if it doesn't get included in the final report).
+-   **Report to Decision Maker:**
+    -   These documents should be drafted in parallel with your analysis and align with the set of deliverables selected in Part 1.
+        -   One deliverable should characterize the relevant populations, with all the discussion a non-technical audience needs to understand the analysis and how it can be used, in a professional document.
+        -   Other deliverables should include interactive elements through charts, tables, etc. for all relevant variable analyzed.
+    -   Expected Mathematical Components:
+        -   Relevant/appropriate descriptives using APA formatting and graphs.
+        -   Results from inferential analysis using APA. (aka: HT, CI, and Regression)
+        -   Implications of your conclusions relevant to the research topic.
+    -   Write to a non-technical audience but assume that the reader is well versed in the data and context.
+        -   The audience will need definitions for variables and terms you use but does not spend their time doing statistical analysis.
+        -   The average person should be able to read your report and understand what the results were, and the statistician should be able to read your report and be convinced based on the statistics that your conclusions are accurate.
+-   **Project Journal:**
+    -   A written record of project-related activity including observations, conjectures, results (both positive and negative), insights, and reflections is required.
+        -   Evidence of work/time invested and notes for future researchers.
+-   **AI Documentation:**
+    -   Updated documentation of your AI use. See [Deliverable Expectations](#deliverable-expectations).
+
+### Statistical Elements
+
+Clearly communicate the following list of standard expectations in the report to decision makers. Alternatives to the standard expectations must be approved by the professor.
+
+-   At least two General Research Questions are addressed.
+-   Each General Research Question is addressed from multiple perspectives.
+-   Variable interactions are summarized with descriptive statistics and visualized.
+    -   Deliverables should include at least 4 charts and at least 2 tables.
+    -   Deliverables should include at least 1 interactive table or chart.
+-   Inferential results communicated in English or a well annotated visual.
+    -   At least 1 hypothesis test for means [or]{.underline} proportions
+    -   At least 1 confidence interval for means [and]{.underline} proportions
+-   Predictive model that predicts an variable.
+-   An interactive element designed to better understand sub-populations and make appropriate decisions.
+
+### Grading Rubrics
+
+<details>
+<summary>**Grading Rubric: Mathematical Evidence of Analysis**</summary>
+
+| Weight | Criteria |
+|:-------------|:----------------------------------------------|
+| \_\_\_\_\_\_\_\_/50% | **Robustness of Analysis:** Contains all elements needed to perform a thorough analysis (including appropriate descriptives, HT, CI, and predictive model) and interpret results, including additional relevant analysis (see [Grading Expectations](#grading-expectations)). |
+| \_\_\_\_\_\_\_\_/20% | **Visualizations:** Professional looking, including non-standard elements; employed research-based communication principles. |
+| \_\_\_\_\_\_\_\_/20% | **Well commented:** Text notes/commentary on what is being accomplished and results presented above the code/output; includes notes on tasks needed to perform the analysis, how to run things in your software, how to interpret the results, what to watch out for to avoid problems/mistakes, etc. (a good model for future analysis); well-developed narrative to support actionable conclusions. |
+| \_\_\_\_\_\_\_\_/5% | **AI related:** Clearly documents AI contribution and provides evidence that the analyst retained the decision-making; failure to meet minimum acceptable standards will result in a penalty up to and including refusal to accept the assignment. |
+| \_\_\_\_\_\_\_\_/5% | **Professionalism/well organized:** Easily mapped to the work presented in the reports; use of section labels (`#`, `##`, etc.) with easy to follow structure/hierarchy; easy for the professor to navigate; includes TOC in HTML; text portions render attractively. |
+| \_\_\_\_\_\_\_\_/0% | **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus), etc. |
+
+</details>
+
+<details>
+<summary>**Grading Rubric: Shareable Deliverables (Written Report, Interactive Dashboard or Report, Executive Summary)**</summary>
+
+| Weight | Criteria |
+|:-------------|:----------------------------------------------|
+| \_\_\_\_\_\_\_\_/15% | **General Presentation:** *Overall clarity/cohesiveness* -- easy to follow logic across deliverables, contains all info needed to follow the arguments; *Audience* -- appropriate sections tailored to both decision maker and statistician; *Visuals* -- tables, graphs, and interactive elements are highly intentional, an integral component to communicate the message, clearly constructed, labeled, and referenced; *Appendices* -- include appropriate statistical results appropriately formatted. |
+| \_\_\_\_\_\_\_\_/25% | **Summary and Context:** *Executive Summary* -- clear/concise, appropriate for a decision maker who reads nothing else; shows the dashboard/report's purpose, layout, and how to navigate, interpret, and make decisions using its interactive features; *Intro/problem statement* -- clearly defines the research topic, General Research Questions, and context; *Findings/conclusions* -- clearly recapped and concluded. |
+| \_\_\_\_\_\_\_\_/60% | **Body of Content:** *Description of the data* -- summary statistics and graphs with interpretation; *Inferential results* -- hypothesis tests and confidence intervals presented in APA format and interpreted in appropriate terms for the stated audience; *Predictive model* -- describes the model in appropriate terms for the stated audience and relates it to the General Research Questions and the available data; *Interactive elements* -- allow the user to explore sub-populations for all relevant variables and make appropriate decisions; *Assumptions and limitations* -- includes concerns about the assumptions of the analysis and where/when the conclusions might be suspect; *Identification of issues and corrective steps* -- includes handling missing data, potential outliers/influential points, etc. as appropriate. |
+| \_\_\_\_\_\_\_\_/0% | **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus); figures/tables/equations not clearly constructed, labeled (use table/figure captions and numbering for equations), and discussed/referenced; incorrect APA formatting for statistical items. |
+
+No figure/table/equation should be presented without commentary focusing the reader on how they can understand/interpret what they will see in the figure/table/equation (commentary should start before the figure/etc. is presented and explicitly reference it).
+
+</details>
+
+<details>
+<summary>**Grading Rubric: Oral Presentation Video**</summary>
+
+| Weight | Criteria |
+|:-------------|:----------------------------------------------|
+| \_\_\_\_\_\_\_\_/40% | **Slides/visual aids are used effectively:** Slides are used to complement the presentation (they are NOT read); slides support a statistically robust presentation; neat, easy to follow, good choices regarding coloring/formatting/spacing to promote message; interaction with the slides is comfortable and effective. |
+| \_\_\_\_\_\_\_\_/20% | **Sufficient and appropriate content:** Research topic/context, General Research Questions, key results, justification of conclusions, consideration of other important aspects of the analysis, etc. |
+| \_\_\_\_\_\_\_\_/30% | **Effective oral communication:** Efficient/effective/appropriate use of time to communicate clearly and effectively; tone of presentation is comfortable and conversational (not tense/awkward); engages the viewer throughout the presentation; clear evidence that you understand what you are talking about; inspires confidence in results. |
+| \_\_\_\_\_\_\_\_/10% | **Personal presentation:** Professional, appropriate, and compelling. |
+| \_\_\_\_\_\_\_\_/0% | **Penalty:** Failure to convince the professor of personal ownership of work (see Academic Requirement 2a, 30%+); files submitted are not professionally presented/rendered properly; failure to follow directions; submission did not include all required files (Qmd/HTML or SPSS output, data, AI documentation, journal); submitted late (see syllabus); failed to meet time requirements (10-12 minutes). |
+
+</details>
+
+## Part 5: EXP Reflection
+
+**Reflection** is an important part of your experiential learning. It gives you the opportunity to
+
+-   reflect on your personal growth during this experience and
+-   evaluate how this course fits into your future career path.
+
+The ***EXP Reflection*** will address the following four questions:
+
+> Question 1 -- ***Course Connections***: How has your experience working on a statistical analysis project connected to learning (ideas/theory, facts, skills, applications) you have done in courses (or work-experience) in your chosen field?
+>
+> Question 2 -- ***Career Competencies***: How did your career competencies grow as a result of your statistical analysis project experience? (Use the NACE Career Competencies listed.)
+>
+> NACE Career Competencies:\
+> 1) Critical thinking/problem-solving,\
+> 2) oral/written communication,\
+> 3) teamwork/collaboration,\
+> 4) digital technology,\
+> 5) leadership/initiative,\
+> 6) professionalism/work ethic,\
+> 7) career management, and\
+> 8) global intercultural fluency
+>
+> Question 3 -- ***Critical Thinking***: What problems did you solve related to your statistical analysis project experience? How did you solve the problems?
+>
+> Question 4 -- ***CFR Worldview***: How has your project experience helped you develop an understanding of data analysis and statistical inference that is consistent with the biblical arc of creation-fall-redemption?
+
+**Audience:** Unlike other papers in this course, this paper is to be written in first person. This paper may be read by the course instructors, other EXP faculty members, and members of the administration.
+
+**Format:** This paper is an essay style paper. Each question should comprise its own section (word count per section: 150 - 600) with each section clearly labeled. Title page and page numbering as well as a short introduction and conclusion for the entire paper are expected.
+
+**Submission:** The paper is to be submitted both electronically (via Canvas) and hard copy (via lecture instructor's credenza) no later than the due dates published in the syllabus.
+
+**Grading:** The EXP Reflection will be graded by one or both of your course instructors. Failure to score satisfactorily (28/40 on the attached rubric) on this reflection will result in an F for the course. Students who score less than 28/40 may revise their EXP Reflection one time to meet the minimum standard.
+
+### EXP Reflection Rubric
+
+<details>
+<summary>**Grading Rubric: EXP Reflection**</summary>
+
+![EXP Summative Reflection Rubric](../images/exp-reflection-rubric.png){width="100%"}
+
+</details>
