@@ -1,0 +1,801 @@
+---
+title: "IT Cluster Network Population Generator"
+author: "Charles Lacey"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Purpose
+
+This file builds a **population of server clusters**. Each cluster is a small
+group of application servers that share the same workload. A later sample takes
+one full cluster so a student can study alerts, server metrics, and cluster
+performance together.
+
+The college project asks:
+
+1. How do critical status alerts relate to overall cluster performance?
+2. How effective are those alerts as performance indicators?
+3. When one server is in trouble, how does the rest of the cluster behave?
+
+The old generator drew CPU, latency, and packet loss from separate random
+numbers, then labeled failures independently of those metrics. Real monitoring
+data does not look like that. Load follows the workday, metrics move together,
+problems last longer than one reading, and many failures have warning signs.
+
+Each cluster also has a **repeated network issue** on one server. The same
+fault keeps coming back, becomes more frequent later in the window, and is the
+kind of problem that needs to be fixed rather than treated as a one-time spike.
+
+## Setup
+
+```{r setup}
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(lubridate)
+
+set.seed(340)  # change this to rebuild a different population
+
+# Population size.
+# 12 clusters x 8 servers x 21 days x 1-minute readings.
+n_clusters   <- 12
+n_servers    <- 8
+n_days       <- 21
+interval_min <- 1
+
+# Monitoring window starts on a Monday so weekday and weekend cycles are clear.
+start_time <- as.POSIXct("2026-03-02 00:00:00", tz = "UTC")
+
+# About 100 incidents per cluster. Most are recurrences of one bad NIC.
+n_repeat_incidents <- 89
+
+out_dir <- "generated"
+dir.create(out_dir, showWarnings = FALSE)
+```
+
+## Helper functions
+
+```{r helpers}
+clip <- function(x, lo, hi) {
+  pmax(lo, pmin(hi, x))
+}
+
+# Smooth AR(1) noise so neighboring minutes look related.
+ar1_noise <- function(n, rho = 0.82, sd = 1) {
+  as.numeric(stats::filter(
+    rnorm(n, mean = 0, sd = sd * sqrt(1 - rho^2)),
+    filter = rho,
+    method = "recursive"
+  ))
+}
+
+# Office workload: nights and weekends are quiet, 9-5 is busy, lunch dips.
+workload_index <- function(ts) {
+  hr <- hour(ts) + minute(ts) / 60
+  wd <- wday(ts, week_start = 1)
+  weekend <- wd >= 6
+
+  morning <- plogis((hr - 7.6) / 0.85)
+  evening <- plogis((18.4 - hr) / 0.90)
+  day_curve <- 0.28 + 0.72 * morning * evening
+  lunch <- ifelse(hr >= 12 & hr < 13, 0.86, 1)
+  night_batch <- ifelse(hr >= 1.5 & hr < 2.8, 0.10, 0)
+
+  idx <- day_curve * lunch + night_batch
+  ifelse(weekend, idx * 0.46, idx)
+}
+
+# Convert a clock time into a row range on the minute grid.
+time_index <- function(timestamps, start, duration_min) {
+  i1 <- which(timestamps >= start)[1]
+  if (is.na(i1)) return(integer(0))
+  i2 <- min(length(timestamps), i1 + duration_min - 1)
+  i1:i2
+}
+
+# Linear ramp from 0 to 1 across a window.
+ramp <- function(n) {
+  if (n <= 1) return(1)
+  seq(0, 1, length.out = n)
+}
+
+server_ids <- function(n) sprintf("srv-%02d", seq_len(n))
+cluster_ids <- function(n) sprintf("C%02d", seq_len(n))
+```
+
+## One cluster
+
+Each cluster has its own small personality: typical request volume, a hotter
+server, and a slightly different incident calendar. The incident **types** are
+the same so every student sample has issues to find.
+
+Hidden incident labels are used only inside this generator. They are **not**
+written to the student download file.
+
+```{r generate-cluster}
+generate_cluster <- function(cluster_num, timestamps) {
+  n <- length(timestamps)
+  servers <- server_ids(n_servers)
+  cluster_id <- sprintf("C%02d", cluster_num)
+
+  # Cluster personality.
+  base_rps <- runif(1, 980, 1240)
+  cpu_bias <- rnorm(n_servers, 0, 2.4)
+  lat_bias <- rnorm(n_servers, 0, 1.1)
+  mem_bias <- rnorm(n_servers, 0, 2.0)
+  share_bias <- runif(n_servers, 0.92, 1.08)
+  share_bias <- share_bias / mean(share_bias)
+
+  load <- workload_index(timestamps)
+  cluster_rps <- base_rps * load * (1 + ar1_noise(n, rho = 0.90, sd = 0.04))
+  cluster_rps <- pmax(cluster_rps, 40)
+
+  # Empty metric arrays: rows = minutes, columns = servers.
+  down <- matrix(FALSE, n, n_servers)
+  requests <- matrix(NA_real_, n, n_servers)
+  cpu <- matrix(NA_real_, n, n_servers)
+  memory <- matrix(NA_real_, n, n_servers)
+  net_avg <- matrix(NA_real_, n, n_servers)
+  net_peak <- matrix(NA_real_, n, n_servers)
+  packet_loss <- matrix(NA_real_, n, n_servers)
+  retrans <- matrix(NA_real_, n, n_servers)
+  latency <- matrix(NA_real_, n, n_servers)
+
+  # ------------------------------------------------------------------
+  # Incident calendar. Times are jittered so clusters are not copies.
+  # ------------------------------------------------------------------
+  jitter_min <- function(hours) round(runif(1, -hours, hours) * 60)
+
+  # One server carries the repeated NIC fault. Keep it off the leak and
+  # hardware servers so those patterns stay readable.
+  problem_server <- sample(n_servers, 1)
+  leak_server <- sample(setdiff(seq_len(n_servers), problem_server), 1)
+  flap_server <- sample(setdiff(seq_len(n_servers), c(problem_server, leak_server)), 1)
+  hw_server <- sample(setdiff(seq_len(n_servers), c(problem_server, leak_server, flap_server)), 1)
+  net_server_a <- sample(setdiff(seq_len(n_servers), c(problem_server, leak_server, hw_server)), 1)
+  net_server_b <- flap_server
+  ovl_server_a <- sample(n_servers, 1)
+  ovl_server_b <- sample(setdiff(seq_len(n_servers), ovl_server_a), 1)
+
+  t0 <- start_time
+  events <- list(
+    list(type = "overload", server = ovl_server_a,
+         start = t0 + days(1) + hours(10) + minutes(jitter_min(1.2)),
+         precursor = 25, acute = 50, recover = 15),
+    list(type = "network", server = net_server_a,
+         start = t0 + days(2) + hours(14) + minutes(jitter_min(1.5)),
+         precursor = 70, acute = 35, recover = 18),
+    list(type = "congestion_mild", server = NA,
+         start = t0 + days(4) + hours(11) + minutes(jitter_min(0.8)),
+         precursor = 20, acute = 40, recover = 15),
+    list(type = "hardware", server = hw_server,
+         start = t0 + days(7) + hours(9) + minutes(jitter_min(1.0)),
+         precursor = 180, acute = sample(50:95, 1), recover = 20),
+    list(type = "overload", server = ovl_server_b,
+         start = t0 + days(8) + hours(15) + minutes(jitter_min(1.0)),
+         precursor = 20, acute = 45, recover = 12),
+    list(type = "flaps", server = flap_server,
+         start = t0 + days(10) + hours(10) + minutes(jitter_min(1.0)),
+         precursor = 0, acute = 180, recover = 0),
+    list(type = "network", server = net_server_b,
+         start = t0 + days(11) + hours(13) + minutes(jitter_min(1.2)),
+         precursor = 80, acute = 40, recover = 20),
+    list(type = "congestion", server = NA,
+         start = t0 + days(15) + hours(14) + minutes(jitter_min(0.8)),
+         precursor = 30, acute = 55, recover = 20),
+    list(type = "network",
+         server = sample(setdiff(seq_len(n_servers), problem_server), 1),
+         start = t0 + days(17) + hours(11) + minutes(jitter_min(1.0)),
+         precursor = 55, acute = 28, recover = 16)
+  )
+
+  leak_start <- t0 + days(13) + hours(8)
+  leak_idx <- which(timestamps >= leak_start)
+
+  # Hardware outage and any later crash windows mark the server down.
+  hw_event <- events[[which(vapply(events, function(e) e$type == "hardware", logical(1)))]]
+  hw_down_start <- hw_event$start + minutes(hw_event$precursor)
+  hw_down_idx <- time_index(timestamps, hw_down_start, hw_event$acute)
+  down[hw_down_idx, hw_server] <- TRUE
+
+  # One short overnight reboot on a healthy server, with almost no warning.
+  reboot_server <- sample(setdiff(seq_len(n_servers), hw_server), 1)
+  reboot_start <- t0 + days(5) + hours(2) + minutes(sample(0:40, 1))
+  reboot_idx <- time_index(timestamps, reboot_start, sample(8:14, 1))
+  down[reboot_idx, reboot_server] <- TRUE
+
+  # ------------------------------------------------------------------
+  # Baseline metrics from request load.
+  # ------------------------------------------------------------------
+  n_up <- n_servers - rowSums(down)
+  n_up[n_up < 1] <- 1
+
+  for (s in seq_len(n_servers)) {
+    up <- !down[, s]
+    requests[up, s] <- cluster_rps[up] / n_up[up] * share_bias[s]
+    requests[!up, s] <- 0
+
+    cpu_base <- 12 + 0.34 * requests[, s] + cpu_bias[s] + ar1_noise(n, 0.84, 2.4)
+    mem_base <- 34 + 0.10 * cpu_base + mem_bias[s] + ar1_noise(n, 0.93, 1.3)
+    net_base <- 14 + 0.95 * requests[, s] + ar1_noise(n, 0.80, 7)
+    loss_base <- 0.030 + 0.00045 * cpu_base + abs(ar1_noise(n, 0.75, 0.012))
+    lat_base <- 6.2 + 0.075 * cpu_base + 20 * loss_base + lat_bias[s] +
+      ar1_noise(n, 0.78, 1.2)
+
+    cpu[, s] <- clip(cpu_base, 3, 99)
+    memory[, s] <- clip(mem_base, 18, 97)
+    net_avg[, s] <- pmax(net_base, 1)
+    packet_loss[, s] <- clip(loss_base, 0.005, 0.40)
+    latency[, s] <- pmax(lat_base, 2)
+  }
+
+  # ------------------------------------------------------------------
+  # Apply degradation incidents on top of the baseline.
+  # ------------------------------------------------------------------
+  add_network_event <- function(s, start, precursor, acute, recover) {
+    pre <- time_index(timestamps, start, precursor)
+    acu <- time_index(timestamps, start + minutes(precursor), acute)
+    rec <- time_index(timestamps, start + minutes(precursor + acute), recover)
+
+    if (length(pre) > 0) {
+      f <- ramp(length(pre))
+      packet_loss[pre, s] <<- packet_loss[pre, s] + 0.12 + 1.35 * f
+      latency[pre, s] <<- latency[pre, s] + 3 + 22 * f
+      net_avg[pre, s] <<- net_avg[pre, s] * (1 - 0.08 * f)
+      cpu[pre, s] <<- cpu[pre, s] + 2 * f
+    }
+    if (length(acu) > 0) {
+      packet_loss[acu, s] <<- packet_loss[acu, s] + runif(length(acu), 3.2, 7.5)
+      latency[acu, s] <<- latency[acu, s] + runif(length(acu), 70, 140)
+      net_avg[acu, s] <<- net_avg[acu, s] * runif(length(acu), 0.28, 0.52)
+      cpu[acu, s] <<- clip(cpu[acu, s] - runif(length(acu), 4, 10), 3, 99)
+    }
+    if (length(rec) > 0) {
+      f <- 1 - ramp(length(rec))
+      packet_loss[rec, s] <<- packet_loss[rec, s] + 1.4 * f
+      latency[rec, s] <<- latency[rec, s] + 28 * f
+      net_avg[rec, s] <<- net_avg[rec, s] * (1 - 0.25 * f)
+    }
+  }
+
+  add_overload_event <- function(s, start, precursor, acute, recover) {
+    pre <- time_index(timestamps, start, precursor)
+    acu <- time_index(timestamps, start + minutes(precursor), acute)
+    rec <- time_index(timestamps, start + minutes(precursor + acute), recover)
+
+    if (length(pre) > 0) {
+      f <- ramp(length(pre))
+      cpu[pre, s] <<- clip(cpu[pre, s] + 10 + 12 * f, 3, 99.4)
+      memory[pre, s] <<- clip(memory[pre, s] + 6 * f, 18, 98)
+      latency[pre, s] <<- latency[pre, s] + 4 + 10 * f
+    }
+    if (length(acu) > 0) {
+      cpu[acu, s] <<- clip(pmax(cpu[acu, s], 91) + runif(length(acu), 1, 6), 3, 99.6)
+      memory[acu, s] <<- clip(memory[acu, s] + runif(length(acu), 8, 14), 18, 98.5)
+      latency[acu, s] <<- latency[acu, s] + runif(length(acu), 18, 42)
+      net_avg[acu, s] <<- net_avg[acu, s] * runif(length(acu), 0.78, 0.92)
+      packet_loss[acu, s] <<- packet_loss[acu, s] + runif(length(acu), 0.15, 0.45)
+    }
+    if (length(rec) > 0) {
+      f <- 1 - ramp(length(rec))
+      cpu[rec, s] <<- clip(cpu[rec, s] + 10 * f, 3, 99)
+      latency[rec, s] <<- latency[rec, s] + 12 * f
+    }
+  }
+
+  add_hardware_warning <- function(s, start, precursor) {
+    pre <- time_index(timestamps, start, precursor)
+    if (length(pre) == 0) return()
+    f <- ramp(length(pre))
+    latency[pre, s] <<- latency[pre, s] + 2 + 26 * f
+    memory[pre, s] <<- clip(memory[pre, s] + 4 + 16 * f, 18, 98)
+    packet_loss[pre, s] <<- packet_loss[pre, s] + 0.04 + 0.35 * f
+    cpu[pre, s] <<- clip(cpu[pre, s] + 3 + 8 * f, 3, 99)
+  }
+
+  add_congestion <- function(start, precursor, acute, recover, strength) {
+    pre <- time_index(timestamps, start, precursor)
+    acu <- time_index(timestamps, start + minutes(precursor), acute)
+    rec <- time_index(timestamps, start + minutes(precursor + acute), recover)
+
+    apply_window <- function(idx, factor) {
+      if (length(idx) == 0) return()
+      for (s in seq_len(n_servers)) {
+        if (all(down[idx, s])) next
+        latency[idx, s] <<- latency[idx, s] + strength * 26 * factor
+        packet_loss[idx, s] <<- packet_loss[idx, s] + strength * 0.70 * factor
+        cpu[idx, s] <<- clip(cpu[idx, s] + strength * 6 * factor, 3, 99)
+        net_avg[idx, s] <<- net_avg[idx, s] * (1 - 0.22 * strength * factor)
+      }
+    }
+
+    if (length(pre) > 0) apply_window(pre, mean(ramp(length(pre))))
+    apply_window(acu, 1)
+    if (length(rec) > 0) apply_window(rec, 0.45)
+  }
+
+  add_flaps <- function(s, start, duration) {
+    idx <- time_index(timestamps, start, duration)
+    if (length(idx) == 0) return()
+    # Spikes become more frequent toward the later network failure.
+    n_spikes <- 11
+    spike_at <- sort(sample(idx[10:(length(idx) - 10)], n_spikes))
+    for (k in seq_along(spike_at)) {
+      width <- 2 + k %/% 4
+      spike <- spike_at[k]:min(max(idx), spike_at[k] + width)
+      packet_loss[spike, s] <<- packet_loss[spike, s] + 0.4 + 0.12 * k
+      latency[spike, s] <<- latency[spike, s] + 12 + 2.2 * k
+    }
+  }
+
+  # Shorter copy of the same NIC fault. Later recurrences are stronger.
+  add_repeat_nic <- function(s, start, precursor, acute, recover, severity) {
+    pre <- time_index(timestamps, start, precursor)
+    acu <- time_index(timestamps, start + minutes(precursor), acute)
+    rec <- time_index(timestamps, start + minutes(precursor + acute), recover)
+
+    if (length(pre) > 0) {
+      f <- ramp(length(pre))
+      packet_loss[pre, s] <<- packet_loss[pre, s] + severity * (0.10 + 0.85 * f)
+      latency[pre, s] <<- latency[pre, s] + severity * (2 + 14 * f)
+      net_avg[pre, s] <<- net_avg[pre, s] * (1 - 0.06 * severity * f)
+    }
+    if (length(acu) > 0) {
+      packet_loss[acu, s] <<- packet_loss[acu, s] + severity * runif(length(acu), 2.0, 4.8)
+      latency[acu, s] <<- latency[acu, s] + severity * runif(length(acu), 38, 92)
+      net_avg[acu, s] <<- net_avg[acu, s] * runif(length(acu), 0.40, 0.68)
+    }
+    if (length(rec) > 0) {
+      f <- 1 - ramp(length(rec))
+      packet_loss[rec, s] <<- packet_loss[rec, s] + severity * 0.9 * f
+      latency[rec, s] <<- latency[rec, s] + severity * 16 * f
+    }
+  }
+
+  # Place recurrences at least 55 minutes apart. Later days and busy hours
+  # are more likely, so the unfixed fault gets worse over the window.
+  schedule_repeats <- function(n_events) {
+    day_num <- as.integer(as.numeric(difftime(timestamps, t0, units = "days")))
+    weight <- (0.30 + 0.70 * load) * (0.65 + 0.70 * day_num / max(n_days - 1, 1))
+    weight[(length(timestamps) - 40):length(timestamps)] <- 0
+
+    starts <- integer(0)
+    attempts <- 0
+    while (length(starts) < n_events && attempts < 30000) {
+      attempts <- attempts + 1
+      i <- sample.int(length(timestamps) - 40, 1, prob = weight[seq_len(length(timestamps) - 40)])
+      if (length(starts) == 0 || all(abs(i - starts) >= 55)) {
+        starts <- c(starts, i)
+      }
+    }
+    sort(starts)
+  }
+
+  incident_log <- list()
+  add_incident <- function(type, server, start, duration_min, repeated) {
+    incident_log[[length(incident_log) + 1]] <<- data.frame(
+      cluster_id = cluster_id,
+      incident_type = type,
+      server = ifelse(is.na(server), "cluster", servers[server]),
+      start = start,
+      end = start + minutes(duration_min),
+      repeated_issue = repeated,
+      stringsAsFactors = FALSE
+    )
+  }
+
+  for (ev in events) {
+    if (ev$type == "network") {
+      add_network_event(ev$server, ev$start, ev$precursor, ev$acute, ev$recover)
+    } else if (ev$type == "overload") {
+      add_overload_event(ev$server, ev$start, ev$precursor, ev$acute, ev$recover)
+    } else if (ev$type == "hardware") {
+      add_hardware_warning(ev$server, ev$start, ev$precursor)
+    } else if (ev$type == "congestion") {
+      add_congestion(ev$start, ev$precursor, ev$acute, ev$recover, strength = 1)
+    } else if (ev$type == "congestion_mild") {
+      add_congestion(ev$start, ev$precursor, ev$acute, ev$recover, strength = 0.45)
+    } else if (ev$type == "flaps") {
+      add_flaps(ev$server, ev$start, ev$acute)
+    }
+    add_incident(
+      ev$type,
+      ev$server,
+      ev$start,
+      ev$precursor + ev$acute + ev$recover,
+      repeated = FALSE
+    )
+  }
+
+  # Chronic hint between recurrences: the problem server runs a little worse.
+  day_frac <- as.numeric(difftime(timestamps, t0, units = "days")) / max(n_days - 1, 1)
+  packet_loss[, problem_server] <- packet_loss[, problem_server] + 0.035 + 0.025 * day_frac
+  latency[, problem_server] <- latency[, problem_server] + 0.7 + 0.6 * day_frac
+
+  repeat_starts <- schedule_repeats(n_repeat_incidents)
+  for (k in seq_along(repeat_starts)) {
+    start_k <- timestamps[repeat_starts[k]]
+    day_k <- as.numeric(difftime(start_k, t0, units = "days")) / max(n_days - 1, 1)
+    severity <- 0.72 + 0.50 * day_k
+    precursor <- sample(8:16, 1)
+    acute <- sample(7:15, 1)
+    recover <- sample(6:12, 1)
+    add_repeat_nic(problem_server, start_k, precursor, acute, recover, severity)
+    add_incident(
+      "repeated_nic",
+      problem_server,
+      start_k,
+      precursor + acute + recover,
+      repeated = TRUE
+    )
+  }
+
+  add_incident("reboot", reboot_server, reboot_start, length(reboot_idx), repeated = FALSE)
+  add_incident("memory_leak", leak_server, leak_start, length(leak_idx), repeated = FALSE)
+
+  # Slow memory leak: the server stays up, but the trend is a future risk.
+  if (length(leak_idx) > 0) {
+    f <- ramp(length(leak_idx))
+    memory[leak_idx, leak_server] <- clip(
+      memory[leak_idx, leak_server] + 8 + 36 * f, 18, 96.5
+    )
+    cpu[leak_idx, leak_server] <- clip(
+      cpu[leak_idx, leak_server] + 2 + 11 * f, 3, 99
+    )
+    latency[leak_idx, leak_server] <- latency[leak_idx, leak_server] + 1.5 + 9 * f
+  }
+
+  # Peak-hour latency on the last three weekdays is a bit worse than week 1.
+  late_peak <- which(
+    timestamps >= (t0 + days(16)) &
+      wday(timestamps, week_start = 1) <= 5 &
+      hour(timestamps) >= 10 & hour(timestamps) <= 16
+  )
+  if (length(late_peak) > 0) {
+    latency[late_peak, ] <- latency[late_peak, ] + 2.4
+    packet_loss[late_peak, ] <- packet_loss[late_peak, ] + 0.03
+  }
+
+  # Finish derived metrics, then blank out servers that are down.
+  for (s in seq_len(n_servers)) {
+    packet_loss[, s] <- clip(packet_loss[, s], 0.005, 18)
+    retrans[, s] <- packet_loss[, s] * runif(n, 1.7, 2.4) + abs(ar1_noise(n, 0.6, 0.02))
+    net_peak[, s] <- net_avg[, s] * runif(n, 1.08, 1.22) + retrans[, s] * 3.5
+    latency[, s] <- pmax(latency[, s], 2)
+
+    down_s <- down[, s]
+    cpu[down_s, s] <- NA
+    memory[down_s, s] <- NA
+    net_avg[down_s, s] <- NA
+    net_peak[down_s, s] <- NA
+    packet_loss[down_s, s] <- NA
+    retrans[down_s, s] <- NA
+    latency[down_s, s] <- NA
+    requests[down_s, s] <- 0
+  }
+
+  # ------------------------------------------------------------------
+  # Alerts. Thresholds are noisy, sticky, and sometimes late or wrong.
+  # ------------------------------------------------------------------
+  status <- matrix("ok", n, n_servers)
+
+  for (s in seq_len(n_servers)) {
+    raw <- rep("ok", n)
+    raw[!is.na(cpu[, s]) & (cpu[, s] >= 78 | latency[, s] >= 36 |
+                             packet_loss[, s] >= 0.42 | memory[, s] >= 82)] <- "warning"
+    raw[!is.na(cpu[, s]) & (cpu[, s] >= 92 | latency[, s] >= 68 |
+                             packet_loss[, s] >= 1.7 | memory[, s] >= 93)] <- "critical"
+    raw[down[, s]] <- "critical"
+
+    # Need two neighboring minutes before a warning or critical alert sticks.
+    sticky <- raw
+    for (i in 2:n) {
+      if (raw[i] != "ok" && raw[i - 1] == "ok" && !down[i, s]) {
+        sticky[i] <- "ok"
+      }
+    }
+
+    # Miss some real critical minutes, and raise a few false critical alerts.
+    miss <- sticky == "critical" & !down[, s] & runif(n) < 0.08
+    sticky[miss] <- sample(c("warning", "ok"), sum(miss), replace = TRUE, prob = c(0.7, 0.3))
+
+    # False alerts are uncommon, so they do not hide the real incidents.
+    false_crit <- sticky == "ok" & !down[, s] & runif(n) < 0.00025
+    sticky[false_crit] <- "critical"
+    false_warn <- sticky == "ok" & !down[, s] & runif(n) < 0.0025
+    sticky[false_warn] <- "warning"
+
+    # Alerts often lag the metrics by one minute.
+    delayed <- c("ok", sticky[1:(n - 1)])
+    delayed[down[, s]] <- "critical"
+    sticky <- delayed
+
+    status[, s] <- sticky
+  }
+
+  # Long table for this cluster.
+  cluster_data <- bind_rows(lapply(seq_len(n_servers), function(s) {
+    data.frame(
+      timestamp = timestamps,
+      cluster_id = cluster_id,
+      server = servers[s],
+      status = status[, s],
+      cpu_usage = round(cpu[, s], 1),
+      memory_usage = round(memory[, s], 1),
+      requests_per_sec = round(requests[, s], 1),
+      network_avg = round(net_avg[, s], 1),
+      network_peak = round(net_peak[, s], 1),
+      packet_loss = round(packet_loss[, s], 3),
+      retransmission_rate = round(retrans[, s], 3),
+      latency = round(latency[, s], 1),
+      stringsAsFactors = FALSE
+    )
+  }))
+
+  list(
+    data = cluster_data,
+    incidents = bind_rows(incident_log)
+  )
+}
+```
+
+## Build the population
+
+```{r population}
+timestamps <- seq.POSIXt(
+  from = start_time,
+  by = paste(interval_min, "min"),
+  length.out = n_days * 24 * 60 / interval_min
+)
+
+cluster_list <- lapply(seq_len(n_clusters), function(k) {
+  cat("Generating cluster", sprintf("C%02d", k), "\n")
+  generate_cluster(k, timestamps)
+})
+
+network_population <- bind_rows(lapply(cluster_list, `[[`, "data")) %>%
+  arrange(cluster_id, server, timestamp)
+
+# Instructor log only. This file is not given to students.
+incident_log <- bind_rows(lapply(cluster_list, `[[`, "incidents")) %>%
+  arrange(cluster_id, start)
+
+saveRDS(network_population, file.path(out_dir, "network_population.rds"))
+write.csv(incident_log, file.path(out_dir, "incident_log.csv"), row.names = FALSE)
+
+cluster_summary <- network_population %>%
+  group_by(cluster_id) %>%
+  summarise(
+    n_servers = n_distinct(server),
+    n_rows = n(),
+    start_time = min(timestamp),
+    end_time = max(timestamp),
+    pct_critical = round(100 * mean(status == "critical"), 2),
+    pct_warning = round(100 * mean(status == "warning"), 2),
+    mean_latency = round(mean(latency, na.rm = TRUE), 2),
+    mean_cpu = round(mean(cpu_usage, na.rm = TRUE), 2),
+    .groups = "drop"
+  ) %>%
+  left_join(
+    incident_log %>%
+      group_by(cluster_id) %>%
+      summarise(
+        n_incidents = n(),
+        n_repeated = sum(repeated_issue),
+        .groups = "drop"
+      ),
+    by = "cluster_id"
+  )
+
+write.csv(cluster_summary, file.path(out_dir, "cluster_summary.csv"), row.names = FALSE)
+cluster_summary
+```
+
+## Check the population
+
+These checks stay in the generator. They use one cluster so the patterns are
+easy to see. The student file does not include incident labels.
+
+```{r checks}
+cat("Rows in population:", nrow(network_population), "\n")
+cat("Clusters:", n_distinct(network_population$cluster_id), "\n")
+cat("Servers per cluster:\n")
+print(table(network_population$cluster_id) / (n_days * 24 * 60 / interval_min))
+
+cat("\nStatus mix (%):\n")
+print(round(100 * prop.table(table(network_population$status)), 2))
+
+cat("\nIncidents per cluster:\n")
+print(cluster_summary %>% select(cluster_id, n_incidents, n_repeated))
+cat("\nIncident types in C01:\n")
+print(table(incident_log$incident_type[incident_log$cluster_id == "C01"]))
+
+one <- network_population %>% filter(cluster_id == "C01")
+
+# Weekday office cycle.
+cycle <- one %>%
+  mutate(
+    hour = hour(timestamp),
+    weekend = wday(timestamp, week_start = 1) >= 6
+  ) %>%
+  group_by(weekend, hour) %>%
+  summarise(mean_rps = mean(requests_per_sec), mean_cpu = mean(cpu_usage, na.rm = TRUE),
+            .groups = "drop")
+
+cat("\nWeekday vs weekend mean requests/sec:\n")
+print(
+  one %>%
+    mutate(weekend = wday(timestamp, week_start = 1) >= 6) %>%
+    group_by(weekend) %>%
+    summarise(mean_rps = round(mean(requests_per_sec), 1),
+              mean_cpu = round(mean(cpu_usage, na.rm = TRUE), 1),
+              .groups = "drop")
+)
+
+cat("\nMetric correlations on healthy-looking rows (status == ok):\n")
+ok_rows <- one %>% filter(status == "ok")
+print(round(cor(ok_rows %>%
+                  select(cpu_usage, memory_usage, requests_per_sec,
+                         network_avg, packet_loss, latency),
+                use = "complete.obs"), 2))
+
+cat("\nMean latency by status:\n")
+print(
+  one %>%
+    group_by(status) %>%
+    summarise(
+      n = n(),
+      mean_latency = round(mean(latency, na.rm = TRUE), 2),
+      mean_cpu = round(mean(cpu_usage, na.rm = TRUE), 2),
+      mean_loss = round(mean(packet_loss, na.rm = TRUE), 3),
+      .groups = "drop"
+    )
+)
+
+# Failover: remaining servers should carry more load when a peer is down.
+down_minutes <- one %>%
+  group_by(timestamp) %>%
+  summarise(n_down = sum(is.na(cpu_usage)), .groups = "drop")
+
+failover <- one %>%
+  left_join(down_minutes, by = "timestamp") %>%
+  filter(!is.na(cpu_usage)) %>%
+  mutate(period = ifelse(n_down > 0, "peer_down", "all_up")) %>%
+  group_by(period) %>%
+  summarise(
+    mean_rps = round(mean(requests_per_sec), 1),
+    mean_cpu = round(mean(cpu_usage), 1),
+    mean_latency = round(mean(latency), 2),
+    .groups = "drop"
+  )
+cat("\nHealthy servers when a peer is down vs when all servers are up:\n")
+print(failover)
+
+# Alert effectiveness against a simple latency rule.
+alert_check <- one %>%
+  filter(!is.na(latency)) %>%
+  mutate(
+    bad_latency = latency >= 40,
+    alerted = status %in% c("warning", "critical")
+  )
+cat("\nAlert vs latency >= 40 ms:\n")
+print(table(alerted = alert_check$alerted, bad_latency = alert_check$bad_latency))
+```
+
+```{r plots}
+one <- network_population %>% filter(cluster_id == "C01")
+
+hourly <- one %>%
+  mutate(hour = floor_date(timestamp, "hour")) %>%
+  group_by(hour) %>%
+  summarise(
+    requests_per_sec = mean(requests_per_sec),
+    cpu_usage = mean(cpu_usage, na.rm = TRUE),
+    latency = mean(latency, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot(hourly, aes(x = hour, y = requests_per_sec)) +
+  geom_line() +
+  labs(
+    title = "Cluster C01 request load",
+    x = "Time",
+    y = "Mean requests per second"
+  )
+
+repeat_server <- incident_log %>%
+  filter(cluster_id == "C01", incident_type == "repeated_nic") %>%
+  slice(1) %>%
+  pull(server)
+
+repeat_daily <- one %>%
+  filter(server == repeat_server) %>%
+  mutate(day = as.Date(timestamp)) %>%
+  group_by(day) %>%
+  summarise(
+    max_loss = max(packet_loss, na.rm = TRUE),
+    mean_latency = mean(latency, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot(repeat_daily, aes(x = day, y = max_loss)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = paste("Daily peak packet loss on", repeat_server, "cluster C01"),
+    x = "Date",
+    y = "Maximum packet loss (%)"
+  )
+
+# Show one server across the first network-style disturbance window.
+focus_server <- one %>%
+  filter(timestamp >= start_time + days(2), timestamp < start_time + days(3)) %>%
+  group_by(server) %>%
+  summarise(max_loss = max(packet_loss, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(max_loss)) %>%
+  slice(1) %>%
+  pull(server)
+
+focus <- one %>%
+  filter(
+    server == focus_server,
+    timestamp >= start_time + days(2) + hours(12),
+    timestamp < start_time + days(2) + hours(18)
+  )
+
+ggplot(focus, aes(x = timestamp, y = packet_loss, color = status)) +
+  geom_line() +
+  labs(
+    title = paste("Packet loss on", focus_server, "during a weekday afternoon"),
+    x = "Time",
+    y = "Packet loss (%)",
+    color = "Status"
+  )
+
+ggplot(focus, aes(x = timestamp, y = latency, color = status)) +
+  geom_line() +
+  labs(
+    title = paste("Latency on", focus_server, "during a weekday afternoon"),
+    x = "Time",
+    y = "Latency (ms)",
+    color = "Status"
+  )
+
+# Memory trend on the server with the strongest late-window increase.
+mem_trend <- one %>%
+  mutate(day = as.Date(timestamp)) %>%
+  group_by(server, day) %>%
+  summarise(memory_usage = mean(memory_usage, na.rm = TRUE), .groups = "drop")
+
+ggplot(mem_trend, aes(x = day, y = memory_usage, color = server)) +
+  geom_line() +
+  labs(
+    title = "Daily mean memory by server, cluster C01",
+    x = "Date",
+    y = "Memory usage (%)",
+    color = "Server"
+  )
+
+ggplot(one %>% sample_n(min(8000, nrow(one))),
+       aes(x = cpu_usage, y = latency, color = status)) +
+  geom_point(alpha = 0.25, size = 0.8) +
+  labs(
+    title = "CPU and latency by alert status, cluster C01",
+    x = "CPU usage (%)",
+    y = "Latency (ms)",
+    color = "Status"
+  )
+```
+
+## What to edit
+
+- `n_clusters`, `n_servers`, and `n_days` control the population size.
+- `n_repeat_incidents` controls how often the bad NIC comes back.
+- `set.seed(340)` rebuilds the same population. Change the seed for a new one.
+- After editing, render this file again, then run `create_student_samples.R`.

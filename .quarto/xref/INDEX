@@ -50,5 +50,11 @@
   },
   "project/Project_Grading_Rubrics_Concise.qmd": {
     "Project_Grading_Rubrics_Concise.html": "e06acfab"
+  },
+  "project/IT/generate_population.qmd": {
+    "generate_population.html": "1bba9935"
+  },
+  "project/IT/network_download.qmd": {
+    "network_download.html": "8e4a533d"
   }
 }

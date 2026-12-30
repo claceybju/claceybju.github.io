@@ -1,0 +1,57 @@
+---
+title: "Ma 340 – IT EXP Project"
+format:
+  html:
+    toc: false
+    page-layout: article
+---
+
+## Research Topic
+
+> ***Examine how critical status alerts relate to overall cluster performance, including their effectiveness as performance indicators and their indirect impact on cluster behavior.***
+
+## Data Definitions
+
+**Identification**
+
+- `timestamp` – Date and time of the one-minute measurement.
+- `cluster_id` – Cluster identifier.
+- `server` – Server identifier within the cluster.
+
+**Alert Status**
+
+- `status` – Monitoring alert for that minute: `ok`, `warning`, or `critical`.
+
+**Workload and Host Metrics**
+
+- `requests_per_sec` – Requests handled by the server during the minute.
+- `cpu_usage` – Percent of CPU resources used.
+- `memory_usage` – Percent of memory used.
+
+**Network Metrics**
+
+- `network_avg` – Average network throughput in Mbps.
+- `network_peak` – Highest network throughput observed in the minute, in Mbps.
+- `packet_loss` – Percent of packets lost.
+- `retransmission_rate` – Percent of packets retransmitted.
+- `latency` – Average packet delay in milliseconds.
+
+When a server is unreachable, host and network metrics are blank and `requests_per_sec` is 0.
+
+## Download Your Dataset
+
+Each file is one cluster of servers. Metrics are recorded every minute for 21 days.
+
+```{r}
+#| echo: false
+#| results: asis
+files <- sort(list.files("student_samples", pattern = "_cluster_metrics\\.csv$"))
+if (length(files) == 0) {
+  cat("No student datasets were found. Run `create_student_samples.R` first.\n")
+} else {
+  for (f in files) {
+    last_name <- sub("_cluster_metrics\\.csv$", "", f)
+    cat(sprintf("- [%s](student_samples/%s)\n", last_name, f))
+  }
+}
+```
