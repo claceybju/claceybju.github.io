@@ -113,14 +113,14 @@ Open each tab to see how the software looks and how to get started. You only nee
 
 **Install:**
 
-- **SPSS:**Buy a **six-month student license** through [IBM GradPack](https://www.ibm.com/products/spss-statistics/gradpack), BASE level is sufficient. Follow the vendor's install and activation steps. See [SPSS Workbook mode](https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=workbook-creating-opening-saving-output).
+- **SPSS:** Buy a **six-month student license** through [IBM GradPack](https://www.ibm.com/products/spss-statistics/gradpack), BASE level is sufficient. Follow the vendor's install and activation steps. See [SPSS Workbook mode](https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=workbook-creating-opening-saving-output).
 - **Dashboard:** Install [Tableau Desktop: Public Edition](https://www.tableau.com/academic/students) (Windows or Mac) or [Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop) (Windows). PowerBI is available in the web browser for Mac. 
 
 :::: {.columns}
 ::: {.column width="33%"}
-![IBM SPSS Statistics Data Editor](https://stats.libretexts.org/@api/deki/files/22843/DataEditor_Data_View_.png?revision=1){width=100%}
+![IBM SPSS Statistics Data Editor](https://d2jv02qf7xgjwx.cloudfront.net/accounts/2515/images/spss-statistics_new-data-editor-window_v32_win11.png){width=100%}
 
-[SPSS Data Editor](https://stats.libretexts.org/Workbench/Learning_Statistics_with_SPSS_-_A_Tutorial_for_Psychology_Students_and_Other_Beginners/03:_Getting_Started_with_SPSS/3.02:_Getting_Started_in_SPSS)
+[Getting Started with SPSS](https://libguides.library.kent.edu/SPSS/GettingStarted)
 :::
 ::: {.column width="33%"}
 ![Tableau Public dashboard with example charts](https://public.tableau.com/static/images/Su/SuperstoreDashboard_16732894221400/SuperstoreOverview/1.png?width=1300&height=850&deviceScaleFactor=1){width=100%}
