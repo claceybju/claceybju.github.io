@@ -2,15 +2,27 @@
 format:
   html:
     toc: true
-    toc-depth: 2
+    toc-depth: 3
   pdf:
     toc: true
-    geometry: margin=1in
+    toc-depth: 3
+    geometry: margin=.75in
     colorlinks: true
+    include-before-body:
+      text: |
+        \begin{center}
+        \includegraphics[width= 6in]{../images/AS EXP Project Logo.png}
+        \end{center}
 format-links: [pdf]
 ---
 
+::: {.content-visible when-format="html"}
+
 ![](<../images/AS EXP Project Logo.png>){width="100%"}
+
+:::
+
+{{<pagebreak>}}
 
 ## The Assignment:
 

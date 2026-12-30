@@ -11,20 +11,26 @@ project:
 
 website:
   title: "Ma 340"
+  search: false
   navbar:
     title: false
     logo: images/AS_EXP_Ma340_Logo_Cropped.png
     left:
       - href: index.qmd
         text: Home
-      - href: project\Project_Instructions.qmd
+      - href: project\Project_Instructions_Updated.qmd
         text: Project
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light:
+        - cosmo
+        - brand
+      dark:
+        - darkly
+        - brand
     css: styles.css
     toc: true
     link-external-newwindow: true
+
