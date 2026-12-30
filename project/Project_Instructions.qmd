@@ -15,18 +15,14 @@ format:
 
 This course has been approved for Bruins Engage! EXP credit and addresses each of the five criteria for experiential learning: engagement, mentorship, challenge, ownership, and reflection. To receive EXP and course credit, students must satisfactorily complete all EXP assignments within the required timeframe. This is the primary goal of your EXP work:
 
-> Analyze the research topic using the available data and statistical tools to understand the sample and draw reasonable conclusions about the population.
+> [Analyze the research topic using the available data and statistical tools to understand the sample and draw reasonable conclusions about the population.]{style="color: #1078D1;"}
 
 Review it often and think from the perspective of the decision maker. This will help keep your work on target.
 
 ### Goals of this assignment: 
-
 1.  Apply the analysis techniques discussed in class.
-
 2.  Learn to manage larger scale projects.
-
 3.  Provide you with experience conducting a real statistical analysis.
-
 4.  Provide you with a portfolio item to demonstrate your analysis experience/critical thinking/communication skills to potential employers.
 
 ### Overview
@@ -34,35 +30,23 @@ Review it often and think from the perspective of the decision maker. This will 
 Conduct a comprehensive, multi-part statistical analysis using real data to address a research topic. The EXP Project will include:
 
 - Exploring and modeling relationships between relevant variables.
-
   - Descriptive statistics of categorical and quantitative variables.
-
   - Correlation and interaction between variables/groups.
-
   - Inferential statistics comparing sub-populations.
-
   - Predictive Statistics using patterns to predict trends.
 
 - Maintaining a consistent project journal and reflecting on what you’ve learned.
-
   - Systemic records of project/research-related activities.
-
   - Purposeful reflection of work attempted, insight and results gained, and further areas of research/inquiry.
-
   - Documentation of skills gained and personal growth.
 
 - Meeting with the instructor for feedback.
-
   - See instructions for Parts 2 & 3.
-
   - Schedule other meetings as needed at [calendly.com/clacey-bju](https://calendly.com/clacey-bju).
 
 - Producing professional written, verbal, and/or interactive deliverables that clearly communicate data-driven conclusions to a non-technical decision-making audience.
-
   - Use multiple communication methods to share results with an audience.
-
   - Create interactive elements to aid the reader in understanding the data.
-
   - Supply mathematical evidence to support all conclusions.
 
 ### Project Journal
@@ -70,33 +54,21 @@ Conduct a comprehensive, multi-part statistical analysis using real data to addr
 Best practices in research include a systematic method of journaling – keeping a record of project-related activity including observations, conjectures, results (both positive and negative), insights, and reflections. Your journal should be digital, be able to be submitted as a Word document or a PDF, and should demonstrate the following characteristics.
 
 1.  **Reflection:** The student will succinctly reflect on project activities including work attempted, insights and results gained, and further paths of inquiry to be pursued.
-
 2.  **Organization:** The student will create a single document (useful to self and others) that will serve as a quick reference of their work.
-
 3.  **Documentation:** The student will document when (dates) and for how long (approximate elapsed time) course-engagement occurred.
 
 #### Guidelines for Journaling
 
 1.  **Style:** As long as all other elements are addressed, the student may use personal style in developing their project journal, although your professor reserves the right to direct changes to improve effectiveness. Journal entries are not meant to be formal pieces of writing. Entries are to be useful rather than polished. Informal writing, abbreviation, and bulleted phrases are all acceptable as long as they can be easily deciphered by another mathematician. Daily entries should take less than five minutes.
-
 2.  **Frequency:** The student should journal on each day that they engage in project activities.
-
 3.  **Date/Time:** Each entry should start with the date, an approximation of total elapsed time for that day, and a running total of time spent on the project.
-
 4.  **Entry:** The entry for a day should be a brief synopsis of and reflection on the project activity. Some prompts that could be addressed are …
-
     - What was the question you focused on?
-
     - What attempts were made? with what outcomes?
-
     - What impact might these outcomes have on other avenues of inquiry?
-
     - What questions arose? Do they need immediate attention, future attention, or setting aside? What should you work on next time?
-
     - What challenges appear to be hampering progress? How might these difficulties be resolved?
-
     - Reflect on how your EXP work has connected to your field? How did your career competencies grow? What problems did you solve and how? How did your EXP experience shape your biblical worldview?
-
 5.  **Submission:** The Project Journal is to be submitted to Canvas (or elsewhere if directed) with each project submission. Submissions should include your name in the file name as well as on the first page of the file. Failure to submit the journal will result in a 0 on that portion of the submission (your professor will not go searching for it).
 
 ## Part 1: Research Topic, Variables, Software, and Deliverables
@@ -104,82 +76,52 @@ Best practices in research include a systematic method of journaling – keeping
 Download the [Research Topic, Variables, Software, and Deliverables Template](https://bju-my.sharepoint.com/:w:/g/personal/clacey_bju_edu/IQDcQufm7gvUSocMsY8NzN9MAaukViFpz2aViAiiUIGP7C0?e=iubBEu) from Canvas and complete it. It will guide you through the following steps in the development of your project.
 
 ### Project Selection
-
-Select a data set
-
-IT Network / Education / Hospital
-
-See [<u>AS Student SharePoint</u>](https://bju-my.sharepoint.com/:f:/g/personal/clacey_bju_edu/EoeyR7fo3j1Kv5Xmooq8KB8BgnuU4f9J1PPhrSz7bi55sg?e=CxBptO)
-
-Define/select a general research topic
-
-Propose two general questions that the data available may be able to address.
-
-Determine Variables
-
-For each general question, choose at least three variables that you think will be interconnected with the question.
+- Select a data set
+  - IT Network / Education / Hospital
+  - See [<u>AS Student SharePoint</u>](https://bju-my.sharepoint.com/:f:/g/personal/clacey_bju_edu/EoeyR7fo3j1Kv5Xmooq8KB8BgnuU4f9J1PPhrSz7bi55sg?e=CxBptO)
+- Define/select a general research topic
+  - Propose two general questions that the data available may be able to address.
+- Determine Variables
+  - For each general question, choose at least three variables that you think will be interconnected with the question.
 
 ### Audience Analysis
-
 *Storytelling with Data* by Cole Knaflic provides some useful guidance for communicating data driven decision making. Quotations from Knaflic's text are given to provide context and help to you as you answer the questions.
 
-**To whom are you communicating?**
+- **To whom are you communicating?**  
 
-> “The more specific you can be about who your audience is, the better position you will be in for successful communication. Avoid general audiences, such as “internal and external stakeholders" or “anyone who might be interested" … It's also helpful to think about the relationship that you have with your audience and how you expect that they will perceive you. … Do they already trust you as an expert, or do you need to work to establish credibility?" (Knaflic, 21)
+  > “The more specific you can be about who your audience is, the better position you will be in for successful communication. Avoid general audiences, such as “internal and external stakeholders" or “anyone who might be interested" … It's also helpful to think about the relationship that you have with your audience and how you expect that they will perceive you. … Do they already trust you as an expert, or do you need to work to establish credibility?" (Knaflic, 21)
 
-**What do you want your audience to know or do after reading your report?**
+- **What do you want your audience to know or do after reading your report?**
 
-> “… form a clear understanding of why they should care about what you say. You should always want your audience to know or do something. … This can be an uncomfortable space for many. Often, this discomfort seems to be driven by the belief that the audience knows better than the presenter and therefore should choose whether and how to act on the information presented. This assumption is false. … When it really isn't appropriate to recommend an action explicitly, encourage discussion toward one." (Knaflic, 22-23)
+  > “… form a clear understanding of why they should care about what you say. You should always want your audience to know or do something. … This can be an uncomfortable space for many. Often, this discomfort seems to be driven by the belief that the audience knows better than the presenter and therefore should choose whether and how to act on the information presented. This assumption is false. … When it really isn't appropriate to recommend an action explicitly, encourage discussion toward one." (Knaflic, 22-23)
 
-**How can you use your data and software to help make your point to your audience?**
+- **How can you use your data and software to help make your point to your audience?**
 
-> “Data becomes supporting evidence of the story you will build and tell. We’ll discuss much more on how to present this data visually…" (Knaflic, 26)
+  > “Data becomes supporting evidence of the story you will build and tell. We’ll discuss much more on how to present this data visually…" (Knaflic, 26)
 
 ### Software Selection
 
-- **R/RStudio**: Free programming language specifically designed for statistical computing and data visualization. Supports interactive reports and dashboards.
-
-- **Python**: Free general-purpose programming language. Used for data science, machine learning, automation, and much more. Supports interactive reports, dashboards, and all statistical tools. Requires more programing experience.
-
-- **SPSS**: Widely used in social sciences. Offers menus and dialog interface. Poor visuals tools. Does not support dashboards or interactive plots. Not free.
-
-- **Excel**: Useful for descriptive statistics and basic charts. It has notable limitations for hypothesis testing and regression; it includes fewer statistical options overall.
-
+- **R** (w/ RStudio or Positron): Free programming language designed for statistical computing and data visualization. Supports interactive reports and dashboards.
+- **Python** (w/ Positron): Free general-purpose programming language. Used for data science, machine learning, and statistical analysis. Supports interactive reports and dashboards. Requires more programming experience.
+- **SPSS**: Widely used in social sciences. Offers menus and dialog interface. Limited visualization tools. Not free. Only allowed for education and social science majors.
+- **Tableau** or **Power BI**: Both designed for interactive data visualization, dashboards, and communicating results. Limited statistical analysis tools. Free and paid versions.
 - **Other**: There are many other statistical software platforms. Contact your professor if you would like to use computational tools not listed above.
 
 ### Deliverables
 
 - **Written Report:** Submit a structured report including the research question, data description, methods, results, and interpretation of findings. (Word or Markdown)
-
 - **Verbal Presentation**: Deliver a clear oral presentation summarizing the analysis, key results, and conclusions, supported by visuals. (Slide Deck and Video)
-
-- **Dashboard**: Create an interactive dashboard that displays key metrics, trends, and results using appropriate visualizations. (HTML Webpage)
-
-- **Interactive Report**: Produce a report that allows user interaction (e.g., filters, dynamic charts, or embedded code output). (HTML File)
-
-- **Automated Case Analysis**: Develop a repeatable analysis that automatically processes data and generates results when new data are provided. (HTML or Excel)
-
+- **Interactive Deliverable:** (Select one)
+  - **Dashboard**: Create an interactive dashboard that displays key metrics, trends, and results using appropriate visualizations. (HTML Webpage)
+  - **Interactive Report**: Produce a report that allows user interaction (e.g., filters, dynamic charts, or embedded code output). (HTML File)
 - **Executive Summary:** Create a user’s guide that shows non-technical users the dashboard’s purpose, layout, and how to navigate, interpret, and make decisions using its interactive features. (Word or Markdown)
 
-#### Pick one set of deliverables:
+***Deliverable Overlap:***
 
-- Written Report with an Interactive Report & Dashboard.
-
-- Verbal Presentation with a significant Interactive Report & Dashboard.
-
-- Significant Written Report with an Automated Case Analysis.
-
-- Written Report with a significant Dashboard & demo Presentation.
-
-- Significant Dashboard & Verbal Presentation with Executive Summary
-
+- The Written Report could be combined with the Interactive Report by developing the report as a `Qmd` file rendered to HTML.
+- The Verbal Presentation could be combined with the Interactive Report by developing a `Qmd` slide presentation. 
+- The Verbal Presentation could be combined with the Dashboad by integrating your Dashboard as a demo presentation. 
 - Other combinations of deliverable must be approved by the professor.
-
-### Research Topic, Variables, Software, and Deliverables - Grading Guidelines
-
-- Completion of all questions (60%)
-
-- Clarity/quality of answers (40%)
 
 ## Part 2: Data Exploration Meeting
 
@@ -188,23 +130,16 @@ Review any feedback on Part 1 from your professor. Focus on the research topic a
 ### Run the Analysis
 
 - Run basic statistics on each variable; be willing to include other variables that may bring understanding to the general question.
-
 - Consider how the dependent variable interacts with each of the independent variables by looking at possible groupings, cross-tabs, scatter plots, etc.
-
 - Consider possible interactions among independent variables.
 
 ### Developing Deliverables
 
 - Outline/Organize your finding for presenting in your primary deliverable. Key ideas include:
-
   - Variable definitions in English
-
   - Summary of pertinent descriptive for each general question.
-
   - Include tables, charts, and graphs to display descriptives.
-
 - As you explore the data, create basic interactive elements to aid your understanding and to use in your secondary deliverable.
-
 - Keep in mind the audience you identified during Part 1 of the project.
 
 ### Meeting
@@ -212,7 +147,6 @@ Review any feedback on Part 1 from your professor. Focus on the research topic a
 Schedule a meeting with your professor between February 23 and March 3. This meeting will be graded.
 
 - Come prepared to give an update on your progress and have at least two questions you have about the project, your project planning, or problems you are or anticipate having.
-
 - Your grade will be based on your journal status, your preparation for the meeting, your completion of work, and your participation in the discussion (the more ownership of this meeting you take, the better your grade will be).
 
 You will be assessed on your meetings using the rubric available in Canvas. You may find an agenda helpful in preparation for the meeting.
@@ -220,9 +154,7 @@ You will be assessed on your meetings using the rubric available in Canvas. You 
 ### Meeting Preparation
 
 - **Journal:** (Required) an up-to-date journal should be submitted to the Canvas meeting assignment 24 hours prior to the meeting.
-
 - **Data Exploration Summary:** Create a concise summary of the descriptive statistics analyzed. This should support discussion of completed work in the meeting.
-
 - **Questions:** Data analysis questions or software questions for your professor.
 
 ## Part 3: Communication and Inference Meeting
@@ -232,35 +164,22 @@ Review any feedback on Part 2 from your professor. Focus on the research topic a
 ### Complete the Analysis
 
 - Use inferential tools to address the research topic/general questions.
-
   - Run confidence intervals to estimate population parameters.
-
   - Conduct at least one hypothesis to address how the dependent variable interacts with an independent variable.
-
 - Develop a regression model to predict a dependent variable.
-
 - Create interactive visuals to address each general question. OR
-
 - Create an automated report for summarizing results for each general question.
 
 ### Polishing Deliverables
 
 - In paragraph format, communicate your findings in a deliverable (Written Report, Interactive Report, or Executive Summary). Include the following ideas:
-
   - Introduce the research topic and general questions.
-
   - Introduce/define variables and comparison groups in English.
-
   - Use data to address each general question.
-
   - Generalize any characteristics of the sample that can be inferred to the population.
-
   - Include tables, charts, and graphs to display descriptives.
-
 - Build interactive elements, with the user in mind, to support your analysis. Review the audience you identified during Part 1 of the project.
-
 - Create a presentation outline walking the listener/user through the key concepts of your analysis.
-
   - This outline should dictate the logical flow of your presentation, dashboard or executive summary.
 
 ### Meeting
@@ -268,7 +187,6 @@ Review any feedback on Part 2 from your professor. Focus on the research topic a
 Schedule a meeting with your professor between April 1-10. This meeting will be graded.
 
 - Come prepared to give an update on your progress and have at least two questions you have about the project, your project planning, or problems you are or anticipate having.
-
 - Your grade will be based on your journal status, your preparation for the meeting, your completion of work, and your participation in the discussion (the more ownership of this meeting you take, the better your grade will be).
 
 You will be assessed on your meetings using the rubric available in Canvas. You should review this in advance and prepare for the meeting.
@@ -280,37 +198,22 @@ Review any feedback on Parts 1-3 and review work as appropriate. Be sure your fi
 ### Deliverable Elements
 
 - **Mathematical Evidence of Analysis:**
-
   - Supporting work to justify your conclusions and models, descriptive statistics, details on your HT/CI/regression models, and any other supporting computational or graphical evidence are to be submitted in a complied Markdown file (.html) or a SPSS Output file (.pdf).
-
   - It should be a well-documented summary of all the analysis you did, the decisions and conclusions you made and why they were justified. Summary statements before each code chunks should be included. One should be able to follow your file and understand your analysis and the conclusion you drew from each piece (even if it doesn’t get included in the final report).
-
 - **Report to Decision Maker:**
-
   - These documents should be drafted in parallel with your analysis and align with the set of deliverables selected in Part 1.
-
     - One deliverable should characterize the relevant populations, with all the discussion a non-technical audience needs to understand the analysis and how it can be used, in a professional document.
-
     - Other deliverables should include interactive elements through charts, tables, etc. for all relevant variable analyzed.
-
   - Expected Mathematical Components:
-
     - Relevant/appropriate descriptives using APA formatting and graphs.
-
     - Results from inferential analysis using APA. (aka: HT, CI, and Regression)
-
     - Implications of your conclusions relevant to the research topic.
-
   - Write to a non-technical audience but assume that the reader is well versed in the data and context.
-
     - The audience will need definitions for variables and terms you use but does not spend their time doing statistical analysis.
-
     - The average person should be able to read your report and understand what the results were, and the statistician should be able to read your report and be convinced based on the statistics that your conclusions are accurate.
 
 - **Project Journal:**
-
   - A written record of project-related activity including observations, conjectures, results (both positive and negative), insights, and reflections is required.
-
     - Evidence of work/time invested and notes for future researchers.
 
 ### Statistical Elements
@@ -318,69 +221,39 @@ Review any feedback on Parts 1-3 and review work as appropriate. Be sure your fi
 Clearly communicate the following list of standard expectations in the report to decision makers. Alternatives to the standard expectations must be approved by the professor.
 
 - At least two general questions are addressed.
-
 - Each general question is addressed from multiple perspectives.
-
 - Variable interactions are summarized with descriptive statistics and visualized.
-
   - Deliverables should include at least 4 charts and at least 2 tables.
-
   - Deliverables should include at least 1 interactive table or chart.
-
 - Inferential results communicated in English or a well annotated visual.
-
   - At least 1 hypothesis test for means <u>or</u> proportions
-
   - At least 1 confidence interval for means <u>and</u> proportions
-
 - Predictive model that predicts an variable.
-
 - An interactive element designed to better understand sub-populations and make appropriate decisions.
 
 ### Grading Guidelines
 
 - Mathematical Evidence of Analysis (50%)
-
   - Presentation of mathematical work to an external audience
-
     - Organization / Clarity / Commentary
-
   - Met expectations for the mathematical components
-
     - Mathematical work is comprehensive, compelling, and complete
-
     - Results for descriptives, inferentials, and implications
-
 - Report to Decision Maker (45%)
-
   - Effective use of visuals and clear presentation of data for an external audience.
-
   - Sufficient information was presented on the research topic.
-
   - Clear/compelling narrative:
-
     - Conclusions are explained and justified.
-
     - Easy to read/follow and argument was understandable.
-
     - All necessary information was presented and in a logical order.
-
     - Actionable conclusions were presented.
-
   - At least 2 types of deliverables:
-
     - Written Report of what is most likely true about the population.
-
     - Verbal Presentation with Slide Deck.
-
     - Interactive or automated tools designed for decision-makers.
-
 - Project Journal (5%)
-
   - Well-organized documentation of student’s work
-
   - Consistent engagement and appropriate time devoted to the project
-
   - Tasks attempted and reflection on observed results.
 
 ## Part 5: EXP Reflection
@@ -388,7 +261,6 @@ Clearly communicate the following list of standard expectations in the report to
 **Reflection** is an important part of your experiential learning. It gives you the opportunity to
 
 - reflect on your personal growth during this experience and
-
 - evaluate how this course fits into your future career path.
 
 The ***EXP Reflection*** will address the following four questions:
