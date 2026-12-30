@@ -10,6 +10,7 @@ format:
     theme: simple
     logo: ../images/AS Color Logo.png
     css: ../styles.css
+    auto-stretch: false
 ---
 
 ![](../images/AS_EXP_Ma340_Logo.png)
