@@ -71,7 +71,7 @@ table th:nth-child(4), table td:nth-child(4) {
 | Jan-22 | F | Software Application | <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span> |
 | Jan-25 | M | Measures of Position | |
 | Jan-27 | W | Review | |
-| Jan-28 | Th | *EXP Space* | **EXP - Part 1 Due** |
+| Jan-28 | Th | *EXP Space* | [**EXP - Part 1 Due**](project/Project_Instructions_Updated.qmd#part-1-research-topic-variables-software-and-deliverables) |
 | Jan-29 | F | **Test 1** | <span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span> |
 | Feb-01 | M | Normality | |
 | Feb-03 | W | Probability & CLT | |
