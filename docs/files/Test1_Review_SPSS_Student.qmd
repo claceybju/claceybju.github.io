@@ -1,0 +1,197 @@
+---
+title: "Unit 1 Review"
+subtitle: "Ma 340 Applied Statistics"
+format: docx
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+---
+
+> Complete each task in SPSS using the menus (dialogs). Under each prompt, list the menu steps you used and paste or screenshot the key output.  
+> Data file: `Test 1 Review Data.xlsx`. Save it where you can find it.  
+
+
+# Research Topic&#32;&#160;
+
+> ## Do hotels that require payment in advance charge more/less?&#32;
+
+# Step 1&#32;&#160;
+
+## Variables Needed&#32;&#160;
+
+**Import the data and display the first 5 rows.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+List the primary variables and other factors that may matter.
+
+**Primary Variables:**
+
+-
+
+**Other Factors:**
+
+-
+
+## Data Collection Method&#32;&#160;
+
+Is the data random, representative, and large enough?
+
+**How many observations are in the data?**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+# Step 2&#32;&#160;
+
+## Categorical Variables&#32;&#160;
+
+### Frequency Table&#32;&#160;
+
+**Create a frequency table for deposit_type.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+## Quantitative Variables&#32;&#160;
+
+### Shape&#32;&#160;
+
+**Create a histogram of adr. Describe the shape.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### Center&#32;&#160;
+
+**Find the mean and median of adr.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### Spread&#32;&#160;&#32;
+
+**Find the standard deviation and range of adr.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### Position&#32;&#160;
+
+**Find the 10th, 25th, 50th, 75th, and 90th percentiles of adr.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+## Interaction / Grouping&#32;
+
+### ADR by Deposit_Type
+
+**Find the count, mean, and standard deviation of adr for each deposit_type.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Create a new variable, DepositYN: "No" for No Deposit and "Yes" otherwise.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Find the count, mean, and standard deviation of adr for DepositYN.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Compare the distribution of adr for Deposit and No Deposit.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### ADR by Hotel Type&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel type.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Compare the distribution of adr for City and Resort hotels.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### Deposit by Hotel Types&#32;&#160;
+
+**Create a crosstab of DepositYN by hotel with column percentages.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Create a 100% stacked bar chart of DepositYN by hotel.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+### ADR by Hotel & Deposits&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel and DepositYN combination.**
+
+*Dialog steps:*
+
+
+*Output:*
+
+
+**Create a grouped bar chart of mean adr by hotel and DepositYN.**
+
+*Dialog steps:*
+
+
+*Output:*
+

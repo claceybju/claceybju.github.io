@@ -1,0 +1,165 @@
+---
+title: "Unit 1 Review"
+subtitle: "Ma 340 Applied Statistics — Student Notebook (Python)"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+jupyter: python3
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+---
+
+# Research Topic&#32;&#160;
+
+> ## Do hotels that require payment in advance charge more/less?&#32;
+
+# Step 1&#32;&#160;
+
+## Variables Needed&#32;&#160;
+
+**Import the data and display the first 5 rows.**
+
+```{python}
+
+```
+
+List the primary variables and other factors that may matter.
+
+**Primary Variables:**
+
+-
+
+**Other Factors:**
+
+-
+
+## Data Collection Method&#32;&#160;
+
+Is the data random, representative, and large enough?
+
+**How many observations are in the data?**
+
+```{python}
+
+```
+
+# Step 2&#32;&#160;
+
+## Categorical Variables&#32;&#160;
+
+### Frequency Table&#32;&#160;
+
+**Create a frequency table for deposit_type.**
+
+```{python}
+
+```
+
+## Quantitative Variables&#32;&#160;
+
+### Shape&#32;&#160;
+
+**Create a histogram of adr. Describe the shape.**
+
+```{python}
+
+```
+
+### Center&#32;&#160;
+
+**Find the mean and median of adr.**
+
+```{python}
+
+```
+
+### Spread&#32;&#160;&#32;
+
+**Find the standard deviation and range of adr.**
+
+```{python}
+
+```
+
+### Position&#32;&#160;
+
+**Find the 10th, 25th, 50th, 75th, and 90th percentiles of adr.**
+
+```{python}
+
+```
+
+## Interaction / Grouping&#32;
+
+### ADR by Deposit_Type
+
+**Find the count, mean, and standard deviation of adr for each deposit_type.**
+
+```{python}
+
+```
+
+**Create a new variable, DepositYN: "No" for No Deposit and "Yes" otherwise.**
+
+```{python}
+
+```
+
+**Find the count, mean, and standard deviation of adr for DepositYN.**
+
+```{python}
+
+```
+
+**Compare the distribution of adr for Deposit and No Deposit.**
+
+```{python}
+
+```
+
+### ADR by Hotel Type&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel type.**
+
+```{python}
+
+```
+
+**Compare the distribution of adr for City and Resort hotels.**
+
+```{python}
+
+```
+
+### Deposit by Hotel Types&#32;&#160;
+
+**Create a crosstab of DepositYN by hotel with column percentages.**
+
+```{python}
+
+```
+
+**Create a 100% stacked bar chart of DepositYN by hotel.**
+
+```{python}
+
+```
+
+### ADR by Hotel & Deposits&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel and DepositYN combination.**
+
+```{python}
+
+```
+
+**Create a grouped bar chart of mean adr by hotel and DepositYN.**
+
+```{python}
+
+```

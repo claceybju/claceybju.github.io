@@ -25,6 +25,14 @@ reticulate::use_python(
 )
 ```
 
+### Download the Dataset
+
+Dataset: <a href="../files/Test 1 Review Data.xlsx" download="Test 1 Review Data.xlsx" > Test 1 Review Data</a>  
+
+
+### Download Notebook  
+
+Student Notebooks: <a href="../files/Test1_Review_Python_Student.qmd" download="Test1_Review_Python_Student.qmd" > Python</a>,   <a href="../files/Test1_Review_R_Student.qmd" download="Test1_Review_R_Student.qmd" > R</a>,   <a href="../files/Test1_Review_SPSS_Student.qmd" download="Test1_Review_SPSS_Student.docx" > SPSS</a>
 
 # Study Topics
 
