@@ -1,0 +1,159 @@
+---
+title: "Categorical Software Application (Python)"
+subtitle: "Ma 340 Applied Statistics"
+author: "Student Name"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+  cache: false
+---
+
+## Frequency Tables
+- Number of times each category was observed. 
+- Relative freq = observed / sample size. 
+
+### Basic Python (pandas)
+> **Goal:** Import the data and count how many days had each weather condition.
+>
+> **Tool:** `pd.read_csv()` imports the data; `.value_counts()` counts each category.
+
+```{python}
+
+```
+
+> **Option:** `.to_html()` turns a pandas table into an HTML table. Use `#| output: asis` so the HTML displays as a table.
+
+```{python}
+
+```
+
+### Visual Tables
+tabulate documentation: <https://pypi.org/project/tabulate/>
+
+> **Goal:** Display the counts as a clean, readable table.
+>
+> **Tool:** `tabulate()` with `tablefmt="pipe"` prints a Markdown table; `#| output: asis` lets Quarto display it as a table.
+
+```{python}
+
+```
+
+### Building the Table
+Cheatsheets: <https://opensource.posit.co/resources/cheatsheets/polars/>  
+pandas User Guide: <https://pandas.pydata.org/docs/user_guide/index.html>  
+Textbook: <https://aeturrell.github.io/python4DS>  
+
+> **Goal:** Build a frequency table sorted from most to least common, with a relative frequency column.
+>
+> **Tool:** `.value_counts()` tallies and sorts; `.reset_index()` turns the result into a table with columns.
+
+```{python}
+
+```
+
+### Cumulative Frequency&#32;
+> **Goal:** Add running totals (cumulative frequency and cumulative percent) to the frequency table.
+>
+> **Tool:** `.cumsum()` adds up values down the table; `"{:.1%}".format` shows percentages.
+
+```{python}
+
+```
+
+## Graph Categorical Data
+Plotly: <https://plotly.com/python/bar-charts/>
+
+> **Goal:** Create a bar chart showing the frequency of each weather condition.
+>
+> **Tool:** `px.bar()` from **plotly.express** builds an interactive bar chart; `fig.show()` displays it.
+
+```{python}
+
+```
+
+Pie Charts: <https://plotly.com/python/pie-charts/>
+
+> **Goal:** Create a pie chart showing each condition's share of the days.
+>
+> **Tool:** `px.pie()` uses `names` and `values`.
+
+```{python}
+
+```
+
+## Empirical Probability&#32;
+
+$$ \Large P(\text{event}) = \frac{\text{Number of times the event occurs}}{\text{Total number of trials}} $$ 
+
+- How do you define an "event"?
+
+> **Goal:** Find the probability that a day feels cold.
+>
+> **Tool:** `(df["FeelsLike"] == "Cold").sum()` counts the event; `len(df)` counts all trials.
+
+```{python}
+
+```
+
+## Cross Tables&#32;
+### Basic Table&#32;
+> **Goal:** Count days for each combination of weather condition and how it felt.
+>
+> **Tool:** `pd.crosstab(rows, columns)` builds a two-way (cross) table.
+
+```{python}
+
+```
+
+### Add Totals&#32;
+> **Goal:** Add row and column totals to the cross table.
+>
+> **Tool:** `margins = True` in `pd.crosstab()` adds row and column totals.
+
+```{python}
+
+```
+
+### Print Table&#32;
+> **Goal:** Display the cross table with totals as a clean, readable table.
+>
+> **Tool:** `tabulate()` with `tablefmt="pipe"`; `.reset_index()` turns the condition names into a column.
+
+```{python}
+
+```
+
+### Row & Column Percentage
+> **Goal:** Find the percentages within each row and within each column.
+>
+> **Tool:** `normalize = "index"` (rows) or `normalize = "columns"` in `pd.crosstab()`.
+
+```{python}
+
+```
+
+## Select Cases&#32;
+> **Goal:** Find and count only the days that felt cold.
+>
+> **Tool:** `df[condition]` keeps the rows where the condition is `True`; `len()` counts them.
+
+```{python}
+
+```
+
+### Cases with Multiple Criteria
+> **Goal:** Find and count the days that were both cold and sunny.
+>
+> **Tool:** Combine conditions with `&` (and) or `|` (or). Put each condition in parentheses.
+
+```{python}
+
+```

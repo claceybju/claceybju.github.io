@@ -1,0 +1,594 @@
+---
+title: "Categorical Software Application"
+subtitle: "Ma 340 Applied Statistics"
+author: "Charles Lacey"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+    code-fold: true
+    code-summary: "Show code"
+
+
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+  cache: false
+---
+
+
+```{r}
+#| include: false
+
+
+# Use Anaconda's base environment for the Python chunks
+reticulate::use_python(
+  "C:/Users/clacey/AppData/Local/anaconda3/python.exe",
+  required = TRUE
+)
+```
+
+### Download the Dataset
+
+Dataset: <a href="../files/WeatherConditions.csv" download="WeatherConditions.csv" > Weather Conditions</a>  
+
+### Download Notebook  
+
+Notebook: <a href="../files/Cat_SA_Python_Student.qmd" download="Cat_SA_Python_Student.qmd" > Python</a>,   <a href="../files/Cat_SA_R_Student.qmd" download="Cat_SA_R_Student.qmd" > R</a>,   (open CSV file in SPSS)
+
+### Hands-On  
+
+**Work through each task below. Compare your findings to the code and results below.**  
+
+::: {.panel-tabset group="language"}
+
+## R
+
+### Frequency Tables
+- Number of times each category was observed. 
+- Relative freq = observed / sample size. 
+
+#### Base R
+> **Goal:** Import the data and count how many days had each weather condition.
+>
+> **Tool:** `read.csv()` imports the data; `table()` counts each category.
+
+```{r}
+df = read.csv("../data/WeatherConditions.csv")
+table(df$Conditions)
+```
+
+#### Visual Tables
+> **Goal:** Display the counts as a clean, readable table.
+>
+> **Tool:** `kable()` from **kableExtra** turns a table into a formatted HTML table.
+
+```{r}
+library(kableExtra)
+
+tableData = table(df$Conditions)
+tableData
+kable(tableData)
+```
+
+#### Building the Table
+Cheatsheets: <https://posit.co/resources/cheatsheets/>\
+Textbook: <https://r4ds.hadley.nz/>
+
+> **Goal:** Build a frequency table sorted from most to least common, with a relative frequency column.
+>
+> **Tool:** `count()` tallies categories, `arrange()` sorts, and `mutate()` adds the relative frequency column (**dplyr**).
+
+```{r}
+library(dplyr)
+library(kableExtra)
+
+tab = df |>
+  count(Condition = Conditions, name = "Frequency") |>
+  arrange(desc(Frequency)) |>
+  mutate(`Relative Frequency` = Frequency / sum(Frequency))
+
+kable(tab) |>
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"))
+```
+
+#### Cumulative Frequency 
+> **Goal:** Add running totals (cumulative frequency and cumulative percent) to the frequency table.
+>
+> **Tool:** `cumsum()` adds up values as you move down the table; `percent()` from **scales** formats proportions.
+
+```{r}
+library(dplyr)
+library(kableExtra)
+library(scales)
+
+# Frequency table using dplyr::count
+tab = df |>
+  count(Condition = Conditions, name = "Frequency") |>
+  arrange(desc(Frequency)) |>
+  mutate(
+    `Relative Frequency` = Frequency / sum(Frequency),
+    `Cumulative Frequency` = cumsum(Frequency),
+    `Cumulative Relative` = cumsum(`Relative Frequency`)
+  )
+
+# Render with percentages and styling
+tab |>
+  mutate(
+    `Relative Frequency` = percent(`Relative Frequency`, accuracy = 0.1),
+    `Cumulative Relative` = percent(`Cumulative Relative`, accuracy = 0.1)) |>
+  kable() |> 
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"))
+```
+
+### Graph Categorical Data
+Plotly: <https://plotly.com/r/bar-charts/>
+
+> **Goal:** Create a bar chart showing the frequency of each weather condition.
+>
+> **Tool:** `plot_ly(type = 'bar')` builds an interactive bar chart from the counts.
+
+```{r}
+library(plotly)
+tableData = table(df$Conditions)
+
+plot_ly(x = names(tableData), y = as.vector(tableData), type = 'bar') |> 
+  layout(title = "January & February Weather",
+         xaxis = list(title = "Weather Condition"),
+         yaxis = list(title = "Frequency"))
+```
+
+Pie Charts: <https://plotly.com/r/pie-charts/>
+
+> **Goal:** Create a pie chart showing each condition's share of the days.
+>
+> **Tool:** `plot_ly(type = 'pie')` uses `labels` and `values`.
+
+```{r}
+plot_ly(labels = names(tableData), values = as.vector(tableData), type = 'pie')
+```
+
+### Empirical Probability 
+
+$$ \Large P(\text{event}) = \frac{\text{Number of times the event occurs}}{\text{Total number of trials}} $$ 
+
+- How do you define an "event"?
+
+> **Goal:** Find the probability that a day feels cold.
+>
+> **Tool:** `sum(df$FeelsLike == "Cold")` counts the event; `nrow(df)` counts all trials.
+
+```{r}
+sum(df$FeelsLike == "Cold") / nrow(df)
+```
+
+### Cross Tables 
+#### Basic Table 
+> **Goal:** Count days for each combination of weather condition and how it felt.
+>
+> **Tool:** `table(rows, columns)` builds a two-way (cross) table.
+
+```{r}
+xt = table(df$Conditions, df$FeelsLike)
+xt
+```
+
+#### Add Totals 
+> **Goal:** Add row and column totals to the cross table.
+>
+> **Tool:** `rowSums()` and `colSums()` add the totals; `rbind()` and `cbind()` attach them.
+
+```{r}
+xt_df = as.data.frame.matrix(xt)
+xt_df$Total = rowSums(xt_df)
+xt_df = rbind(xt_df, colSums(xt_df))
+xt_df = cbind(rownames(xt_df), xt_df)
+rownames(xt_df) = NULL
+colnames(xt_df)[1] = "Condition"
+xt_df$Condition[nrow(xt_df)] = "Total"
+xt_df
+```
+
+#### Print Table 
+> **Goal:** Display the cross table with the totals in bold.
+>
+> **Tool:** `row_spec()` and `column_spec()` bold the total row and column.
+
+```{r}
+kable(xt_df) |>
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover")) |>
+  row_spec(nrow(xt_df), bold = TRUE) |>
+  column_spec(ncol(xt_df), bold = TRUE)
+```
+
+#### Row & Column Percentage
+> **Goal:** Find the percentages within each row and within each column.
+>
+> **Tool:** `proportions()` with `margin = 1` (rows) or `margin = 2` (columns).
+
+```{r}
+proportions(xt, margin = 1) # row percentages
+proportions(xt, margin = 2) # column percentages
+```
+
+### Select Cases 
+> **Goal:** Find and count only the days that felt cold.
+>
+> **Tool:** `which()` finds the rows that meet a condition; `df[rows, ]` keeps those rows.
+
+```{r}
+subset = which(df$FeelsLike == "Cold")
+# Number of Cold Days
+length(subset)
+```
+
+```{r}
+df_cold = df[subset, ]
+head(df_cold)
+```
+
+#### Cases with Multiple Criteria
+> **Goal:** Find and count the days that were both cold and sunny.
+>
+> **Tool:** Combine conditions with `&` (and) or `|` (or).
+
+```{r}
+subset = which(df$FeelsLike == "Cold" & df$Conditions == "Sunny")
+length(subset)
+```
+
+```{r}
+head(df[subset, ])
+```
+
+## Python
+
+### Frequency Tables
+- Number of times each category was observed. 
+- Relative freq = observed / sample size. 
+
+#### Basic Python (pandas)
+> **Goal:** Import the data and count how many days had each weather condition.
+>
+> **Tool:** `pd.read_csv()` imports the data; `.value_counts()` counts each category.
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv("../data/WeatherConditions.csv")
+df["Conditions"].value_counts()
+```
+
+> **Option:** `.to_html()` turns a pandas table into an HTML table. Use `#| output: asis` so the HTML displays as a table.
+
+```{python}
+#| output: asis
+tableData = df["Conditions"].value_counts()
+
+print(tableData.to_frame().to_html(border = 0))
+```
+
+#### Visual Tables
+tabulate documentation: <https://pypi.org/project/tabulate/>
+
+> **Goal:** Display the counts as a clean, readable table.
+>
+> **Tool:** `tabulate()` with `tablefmt="pipe"` prints a Markdown table; `#| output: asis` lets Quarto display it as a table.
+
+```{python}
+#| output: asis
+from tabulate import tabulate
+
+print(tabulate(
+    tableData.reset_index(),
+    headers=["Condition", "Count"],
+    tablefmt="pipe",
+    showindex=False
+))
+```
+
+#### Building the Table
+Cheatsheets: <https://opensource.posit.co/resources/cheatsheets/polars/>  
+pandas User Guide: <https://pandas.pydata.org/docs/user_guide/index.html>  
+Textbook: <https://aeturrell.github.io/python4DS>
+
+> **Goal:** Build a frequency table sorted from most to least common, with a relative frequency column.
+>
+> **Tool:** `.value_counts()` tallies and sorts; `.reset_index()` turns the result into a table with columns.
+
+```{python}
+#| output: asis
+tab = (
+    df["Conditions"]
+    .value_counts()                      # counts, sorted largest to smallest
+    .rename_axis("Condition")
+    .reset_index(name = "Frequency")
+)
+tab["Relative Frequency"] = tab["Frequency"] / tab["Frequency"].sum()
+
+print(tabulate(
+    tab,
+    headers="keys",
+    tablefmt="pipe",
+    showindex=False,
+    floatfmt=".4f"
+))
+```
+
+#### Cumulative Frequency 
+> **Goal:** Add running totals (cumulative frequency and cumulative percent) to the frequency table.
+>
+> **Tool:** `.cumsum()` adds up values down the table; `"{:.1%}".format` shows percentages.
+
+```{python}
+#| output: asis
+tab["Cumulative Frequency"] = tab["Frequency"].cumsum()
+tab["Cumulative Relative"]  = tab["Relative Frequency"].cumsum()
+
+# Show proportions as percentages
+tab_print = tab.copy()
+tab_print["Relative Frequency"]  = tab_print["Relative Frequency"].map("{:.1%}".format)
+tab_print["Cumulative Relative"] = tab_print["Cumulative Relative"].map("{:.1%}".format)
+
+print(tabulate(
+    tab_print,
+    headers="keys",
+    tablefmt="pipe",
+    showindex=False
+))
+```
+
+### Graph Categorical Data
+Plotly: <https://plotly.com/python/bar-charts/>
+
+> **Goal:** Create a bar chart showing the frequency of each weather condition.
+>
+> **Tool:** `px.bar()` from **plotly.express** builds an interactive bar chart; `.to_html()` places it in the page.
+
+```{python}
+#| output: asis
+import plotly.express as px
+
+fig = px.bar(x = tableData.index, y = tableData.values,
+             title = "January & February Weather",
+             labels = {"x": "Weather Condition", "y": "Frequency"})
+
+fig.show()
+```
+
+Pie Charts: <https://plotly.com/python/pie-charts/>
+
+> **Goal:** Create a pie chart showing each condition's share of the days.
+>
+> **Tool:** `px.pie()` uses `names` and `values`.
+
+```{python}
+#| output: asis
+fig = px.pie(names = tableData.index, values = tableData.values)
+
+fig.show()
+
+```
+
+### Empirical Probability 
+
+$$ \Large P(\text{event}) = \frac{\text{Number of times the event occurs}}{\text{Total number of trials}} $$ 
+
+- How do you define an "event"?
+
+> **Goal:** Find the probability that a day feels cold.
+>
+> **Tool:** `(df["FeelsLike"] == "Cold").sum()` counts the event; `len(df)` counts all trials.
+
+```{python}
+(df["FeelsLike"] == "Cold").sum() / len(df)
+```
+
+### Cross Tables 
+#### Basic Table 
+> **Goal:** Count days for each combination of weather condition and how it felt.
+>
+> **Tool:** `pd.crosstab(rows, columns)` builds a two-way (cross) table.
+
+```{python}
+xt = pd.crosstab(df["Conditions"], df["FeelsLike"])
+xt
+```
+
+#### Add Totals 
+> **Goal:** Add row and column totals to the cross table.
+>
+> **Tool:** `margins = True` in `pd.crosstab()` adds row and column totals.
+
+```{python}
+xt_df = pd.crosstab(df["Conditions"], df["FeelsLike"],
+                    margins = True, margins_name = "Total")
+xt_df
+```
+
+#### Print Table 
+> **Goal:** Display the cross table with totals as a clean, readable table.
+>
+> **Tool:** `tabulate()` with `tablefmt="pipe"`; `.reset_index()` turns the condition names into a column.
+
+```{python}
+#| output: asis
+print(tabulate(
+    xt_df.reset_index(),
+    headers="keys",
+    tablefmt="pipe",
+    showindex=False
+))
+```
+
+#### Row & Column Percentage
+> **Goal:** Find the percentages within each row and within each column.
+>
+> **Tool:** `normalize = "index"` (rows) or `normalize = "columns"` in `pd.crosstab()`.
+
+```{python}
+# Row percentages (each row adds to 1)
+pd.crosstab(df["Conditions"], df["FeelsLike"], normalize = "index").round(3)
+```
+
+```{python}
+# Column percentages (each column adds to 1)
+pd.crosstab(df["Conditions"], df["FeelsLike"], normalize = "columns").round(3)
+```
+
+### Select Cases 
+> **Goal:** Find and count only the days that felt cold.
+>
+> **Tool:** `df[condition]` keeps the rows where the condition is `True`; `len()` counts them.
+
+```{python}
+df_cold = df[df["FeelsLike"] == "Cold"]
+# Number of Cold Days
+len(df_cold)
+```
+
+```{python}
+df_cold.head()
+```
+
+#### Cases with Multiple Criteria
+> **Goal:** Find and count the days that were both cold and sunny.
+>
+> **Tool:** Combine conditions with `&` (and) or `|` (or). Put each condition in parentheses.
+
+```{python}
+df_cold_sunny = df[(df["FeelsLike"] == "Cold") & (df["Conditions"] == "Sunny")]
+len(df_cold_sunny)
+```
+
+```{python}
+df_cold_sunny.head()
+```
+ 
+
+## SPSS
+
+### Import the Data
+> **Goal:** Open the weather data in SPSS.
+
+1. **File → Import Data → CSV Data…**
+2. Select `WeatherConditions.csv` → **Open**.
+3. Check that **First line contains variable names** is selected → **OK**.
+4. In **Variable View**, set the **Measure** for `Conditions` and `FeelsLike` to **Nominal**.
+
+### Frequency Tables
+- Number of times each category was observed. 
+- Relative freq = observed / sample size. 
+
+#### Frequency Table
+> **Goal:** Count how many days had each weather condition, with percentages.
+
+1. **Analyze → Descriptive Statistics → Frequencies…**
+2. Move `Conditions` into the **Variable(s)** box.
+3. Make sure **Display frequency tables** is checked → **OK**.
+
+The output table shows **Frequency**, **Percent** (relative frequency), **Valid Percent**, and **Cumulative Percent**.
+
+#### Sort the Table (Largest to Smallest)
+> **Goal:** List the conditions from most to least common.
+
+1. In the **Frequencies** dialog, click **Format…**
+2. Under **Order by**, select **Descending counts** → **Continue** → **OK**.
+
+#### Cumulative Frequency
+> **Goal:** Find the running total percentage down the table.
+
+- **Cumulative Percent** is included in the frequency table automatically.
+- SPSS does not show a cumulative *count* column. Add up the **Frequency** column by hand if you need it.
+
+### Graph Categorical Data
+#### Bar Chart
+> **Goal:** Create a bar chart showing the frequency of each weather condition.
+
+1. **Analyze → Descriptive Statistics → Frequencies…**
+2. Move `Conditions` into **Variable(s)**.
+3. Click **Charts…** → select **Bar charts** → choose **Frequencies** → **Continue** → **OK**.
+
+*Alternative:* **Graphs → Legacy Dialogs → Bar… → Simple → Summaries for groups of cases → Define**. Move `Conditions` to **Category Axis** → **OK**.
+
+#### Pie Chart
+> **Goal:** Create a pie chart showing each condition's share of the days.
+
+1. **Analyze → Descriptive Statistics → Frequencies…**
+2. Move `Conditions` into **Variable(s)**.
+3. Click **Charts…** → select **Pie charts** → **Continue** → **OK**.
+
+#### Edit the Chart Title
+> **Goal:** Give the chart a descriptive title.
+
+1. Double-click the chart in the Output window to open the **Chart Editor**.
+2. **Options → Title**, type `January & February Weather`, then close the editor.
+
+### Empirical Probability 
+
+$$ \Large P(\text{event}) = \frac{\text{Number of times the event occurs}}{\text{Total number of trials}} $$ 
+
+- How do you define an "event"?
+
+> **Goal:** Find the probability that a day feels cold.
+
+1. **Analyze → Descriptive Statistics → Frequencies…**
+2. Move `FeelsLike` into **Variable(s)** → **OK**.
+3. Read the **Percent** for **Cold**. Divide by 100 to write it as a probability.
+
+### Cross Tables 
+#### Basic Table with Totals
+> **Goal:** Count days for each combination of weather condition and how it felt, with totals.
+
+1. **Analyze → Descriptive Statistics → Crosstabs…**
+2. Move `Conditions` into **Row(s)** and `FeelsLike` into **Column(s)** → **OK**.
+
+SPSS adds the row and column **Total**s automatically.
+
+#### Row & Column Percentage
+> **Goal:** Find the percentages within each row and within each column.
+
+1. In the **Crosstabs** dialog, click **Cells…**
+2. Under **Percentages**, check **Row** and/or **Column** → **Continue** → **OK**.
+
+#### Clustered Bar Chart (optional)
+> **Goal:** Compare how the days felt within each weather condition.
+
+- In the **Crosstabs** dialog, check **Display clustered bar charts** → **OK**.
+
+### Select Cases 
+> **Goal:** Find and count only the days that felt cold.
+
+1. **Data → Select Cases…**
+2. Choose **If condition is satisfied** → click **If…**
+3. Type the condition (text values need quotes):
+
+    `FeelsLike = "Cold"`
+
+4. **Continue**. Under **Output**, keep **Filter out unselected cases** → **OK**.
+
+Unselected rows are crossed out in **Data View**. The status bar at the bottom shows **Filter On**. Run **Analyze → Descriptive Statistics → Frequencies** on `FeelsLike` to count the cold days.
+
+#### Cases with Multiple Criteria
+> **Goal:** Find and count the days that were both cold and sunny.
+
+1. **Data → Select Cases… → If condition is satisfied → If…**
+2. Type both conditions with `&` (and):
+
+    `FeelsLike = "Cold" & Conditions = "Sunny"`
+
+3. **Continue** → **OK**.
+
+*Use `|` for "or."*
+
+#### Turn the Filter Off
+> **Goal:** Return to using all the days.
+
+- **Data → Select Cases… → All cases → OK**.
+
+Do this before running the next analysis, or SPSS will keep using only the selected cases.
+
+:::

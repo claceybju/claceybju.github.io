@@ -108,7 +108,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-22
   - F
-  - Software Application
+  - Software Application [[Notebook]](lectures/Categorical_Software_Application.qmd){.timed data-show="2027-01-22T00:00"}
   - <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span>
 
 * - Jan-25

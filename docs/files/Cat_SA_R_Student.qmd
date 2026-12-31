@@ -1,0 +1,150 @@
+---
+title: "Categorical Software Application (R)"
+subtitle: "Ma 340 Applied Statistics"
+author: "Student Name"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+  cache: false
+---
+
+## Frequency Tables
+- Number of times each category was observed. 
+- Relative freq = observed / sample size. 
+
+### Base R
+> **Goal:** Import the data and count how many days had each weather condition.
+>
+> **Tool:** `read.csv()` imports the data; `table()` counts each category.
+
+```{r}
+
+```
+
+### Visual Tables
+> **Goal:** Display the counts as a clean, readable table.
+>
+> **Tool:** `kable()` from **kableExtra** turns a table into a formatted HTML table.
+
+```{r}
+
+```
+
+### Building the Table
+Cheatsheets: <https://posit.co/resources/cheatsheets/>\
+Textbook: <https://r4ds.hadley.nz/>
+
+> **Goal:** Build a frequency table sorted from most to least common, with a relative frequency column.
+>
+> **Tool:** `count()` tallies categories, `arrange()` sorts, and `mutate()` adds the relative frequency column (**dplyr**).
+
+```{r}
+
+```
+
+### Cumulative Frequency&#32;
+> **Goal:** Add running totals (cumulative frequency and cumulative percent) to the frequency table.
+>
+> **Tool:** `cumsum()` adds up values as you move down the table; `percent()` from **scales** formats proportions.
+
+```{r}
+
+```
+
+## Graph Categorical Data
+Plotly: <https://plotly.com/r/bar-charts/>
+
+> **Goal:** Create a bar chart showing the frequency of each weather condition.
+>
+> **Tool:** `plot_ly(type = 'bar')` builds an interactive bar chart from the counts.
+
+```{r}
+
+```
+
+Pie Charts: <https://plotly.com/r/pie-charts/>
+
+> **Goal:** Create a pie chart showing each condition's share of the days.
+>
+> **Tool:** `plot_ly(type = 'pie')` uses `labels` and `values`.
+
+```{r}
+
+```
+
+## Empirical Probability&#32;
+
+$$ \Large P(\text{event}) = \frac{\text{Number of times the event occurs}}{\text{Total number of trials}} $$ 
+
+- How do you define an "event"?
+
+> **Goal:** Find the probability that a day feels cold.
+>
+> **Tool:** `sum(df$FeelsLike == "Cold")` counts the event; `nrow(df)` counts all trials.
+
+```{r}
+
+```
+
+## Cross Tables&#32;
+### Basic Table&#32;
+> **Goal:** Count days for each combination of weather condition and how it felt.
+>
+> **Tool:** `table(rows, columns)` builds a two-way (cross) table.
+
+```{r}
+
+```
+
+### Add Totals&#32;
+> **Goal:** Add row and column totals to the cross table.
+>
+> **Tool:** `rowSums()` and `colSums()` add the totals; `rbind()` and `cbind()` attach them.
+
+```{r}
+
+```
+
+### Print Table&#32;
+> **Goal:** Display the cross table with the totals in bold.
+>
+> **Tool:** `row_spec()` and `column_spec()` bold the total row and column.
+
+```{r}
+
+```
+
+### Row & Column Percentage
+> **Goal:** Find the percentages within each row and within each column.
+>
+> **Tool:** `proportions()` with `margin = 1` (rows) or `margin = 2` (columns).
+
+```{r}
+
+```
+
+## Select Cases&#32;
+> **Goal:** Find and count only the days that felt cold.
+>
+> **Tool:** `which()` finds the rows that meet a condition; `df[rows, ]` keeps those rows.
+
+```{r}
+
+```
+
+### Cases with Multiple Criteria
+> **Goal:** Find and count the days that were both cold and sunny.
+>
+> **Tool:** Combine conditions with `&` (and) or `|` (or).
+
+```{r}
+
+```

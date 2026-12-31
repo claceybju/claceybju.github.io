@@ -59,5 +59,23 @@
   },
   "project/Hospital/hospital_download.qmd": {
     "hospital_download.html": "071ec2ee"
+  },
+  "lectures/Categorical_Software_Application.qmd": {
+    "Categorical_Software_Application.html": "4c8ee7d3"
+  },
+  "lectures/Categorical_Software_Application_Prompts.qmd": {
+    "Categorical_Software_Application_Prompts.html": "255b9820"
+  },
+  "lectures/Categorical_Software_Application_revised.qmd": {
+    "Categorical_Software_Application_revised.html": "46fcb5c2"
+  },
+  "lectures/Cat_SA_Python_Student.qmd": {
+    "Cat_SA_Python_Student.html": "afa2dd4c"
+  },
+  "lectures/Cat_SA_R_Student.qmd": {
+    "Cat_SA_R_Student.html": "a05fa9ce"
+  },
+  "lectures/Categorical_Software_Application_Slides.qmd": {
+    "Categorical_Software_Application_Slides.html": "22587ae8"
   }
 }
