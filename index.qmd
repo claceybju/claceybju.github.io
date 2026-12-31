@@ -9,7 +9,10 @@ page-layout: full
 
 ### Course Files
 
-[Ma 340 Syllabus](../files/Ma-242-Syllabus.pdf)
+[Ma 340 Syllabus](files/Ma-242-Syllabus.pdf){target="_blank"}  
+[Office Meeting Scheduler](https://calendly.com/clacey-bju/scheduler){target="_blank"}  
+[Triola Readings and Exercises](files/Triola%20Readings%20and%20Exercises.pdf){target="_blank"}
+
 
 ### Tentative Schedule
 
@@ -62,7 +65,7 @@ table th:nth-child(2), table td:nth-child(2) {
 * - Jan-14
   - Th
   - *EXP Space*
-  - [**Project Overview**](project/Project_Instructions_Updated.qmd#the-assignment)
+  - [Project Overview](project/Project_Instructions_Updated.qmd#the-assignment)
 
 * - Jan-15
   - F
@@ -102,7 +105,7 @@ table th:nth-child(2), table td:nth-child(2) {
 * - Jan-28
   - Th
   - *EXP Space*
-  - [**EXP - Part 1 Due**](project/Project_Instructions_Updated.qmd#part-1-research-topic-variables-software-and-deliverables)
+  - [EXP - Part 1 Due](project/Project_Instructions_Updated.qmd#part-1-research-topic-variables-software-and-deliverables)
 
 * - Jan-29
   - F
