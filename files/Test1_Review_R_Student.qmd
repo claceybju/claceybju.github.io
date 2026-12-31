@@ -1,0 +1,167 @@
+---
+title: "Unit 1 Review"
+subtitle: "Ma 340 Applied Statistics — Student Notebook (R)"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+editor_options: 
+  chunk_output_type: inline
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+---
+
+
+# Research Topic&#32;&#160;
+
+> ## Do hotels that require payment in advance charge more/less?&#32;
+
+# Step 1&#32;&#160;
+
+## Variables Needed&#32;&#160;
+
+**Import the data and display the first 5 rows.**
+
+```{r}
+
+```
+
+List the primary variables and other factors that may matter.
+
+**Primary Variables:**
+
+-
+
+**Other Factors:**
+
+-
+
+## Data Collection Method&#32;&#160;
+
+Is the data random, representative, and large enough?
+
+**How many observations are in the data?**
+
+```{r}
+
+```
+
+# Step 2&#32;&#160;
+
+## Categorical Variables&#32;&#160;
+
+### Frequency Table&#32;&#160;
+
+**Create a frequency table for deposit_type.**
+
+```{r}
+
+```
+
+## Quantitative Variables&#32;&#160;
+
+### Shape&#32;&#160;
+
+**Create a histogram of adr. Describe the shape.**
+
+```{r}
+
+```
+
+### Center&#32;&#160;
+
+**Find the mean and median of adr.**
+
+```{r}
+
+```
+
+### Spread&#32;&#160;&#32;
+
+**Find the standard deviation and range of adr.**
+
+```{r}
+
+```
+
+### Position&#32;&#160;
+
+**Find the 10th, 25th, 50th, 75th, and 90th percentiles of adr.**
+
+```{r}
+
+```
+
+## Interaction / Grouping&#32;
+
+### ADR by Deposit_Type
+
+**Find the count, mean, and standard deviation of adr for each deposit_type.**
+
+```{r}
+
+```
+
+**Create a new variable, DepositYN: "No" for No Deposit and "Yes" otherwise.**
+
+```{r}
+
+```
+
+**Find the count, mean, and standard deviation of adr for DepositYN.**
+
+```{r}
+
+```
+
+**Compare the distribution of adr for Deposit and No Deposit.**
+
+```{r}
+
+```
+
+### ADR by Hotel Type&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel type.**
+
+```{r}
+
+```
+
+**Compare the distribution of adr for City and Resort hotels.**
+
+```{r}
+
+```
+
+### Deposit by Hotel Types&#32;&#160;
+
+**Create a crosstab of DepositYN by hotel with column percentages.**
+
+```{r}
+
+```
+
+**Create a 100% stacked bar chart of DepositYN by hotel.**
+
+```{r}
+
+```
+
+### ADR by Hotel & Deposits&#32;&#160;
+
+**Find the count, mean, and standard deviation of adr for each hotel and DepositYN combination.**
+
+```{r}
+
+```
+
+**Create a grouped bar chart of mean adr by hotel and DepositYN.**
+
+```{r}
+
+```

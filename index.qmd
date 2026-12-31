@@ -118,7 +118,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-27
   - W
-  - Review
+  - Review [[Notebook]](lectures/Test%201%20Review.qmd){.timed data-show="2027-01-27T00:00"}
   -
 
 * - Jan-28
