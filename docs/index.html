@@ -715,6 +715,56 @@ table th:nth-child(4), table td:nth-child(4) {
 </section>
 
 </main> <!-- /main -->
+<!-- toc-mobile.html -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const sidebar = document.querySelector("#quarto-margin-sidebar");
+
+  const mainContent = document.querySelector("main.content");
+
+  if (!sidebar || !mainContent) return;
+
+
+
+  const originalParent = sidebar.parentNode;
+
+  const originalNext = sidebar.nextSibling;
+
+  const mq = window.matchMedia("(max-width: 767.98px)");
+
+
+
+  function moveTOC(e) {
+
+    if (e.matches) {
+
+      // Mobile: move TOC to the top of the main content
+
+      mainContent.insertBefore(sidebar, mainContent.firstChild);
+
+    } else {
+
+      // Desktop: return TOC to the right margin
+
+      originalParent.insertBefore(sidebar, originalNext);
+
+    }
+
+  }
+
+
+
+  moveTOC(mq);
+
+  mq.addEventListener("change", moveTOC);
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
