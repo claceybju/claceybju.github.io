@@ -10,7 +10,7 @@ project:
   
 
 website:
-  title: "Ma 340"
+  title: "Ma 340 Website"
   search: false
   navbar:
     title: false

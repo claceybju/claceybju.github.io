@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Ma 340</title>
+<title>Ma 340 Website</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -283,6 +283,19 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="tentative-schedule" class="level3">
 <h3 class="anchored" data-anchor-id="tentative-schedule">Tentative Schedule</h3>
+<!-- Add or Remove "2027-12-31T08:00" in Date() for testing or overriding timed links. -->
+<style>
+.timed { display: none; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const now = new Date("2027-12-31T08:00");
+  document.querySelectorAll(".timed[data-show]").forEach(el => {
+    const show = new Date(el.dataset.show);
+    if (!isNaN(show) && now >= show) el.style.display = "inline";
+  });
+});
+</script>
 <style>
 /* Table formatting */
 table {
@@ -328,7 +341,7 @@ table th:nth-child(2), table td:nth-child(2) {
 <tr class="odd">
 <td>Jan-13</td>
 <td>W</td>
-<td>Overview of Statistics &amp; Sampling Methods <a href="./lectures/Overview-and-Sampling-Methods.html" target="_blank">[Slides]</a></td>
+<td>Overview of Statistics &amp; Sampling Methods <a href="./lectures/Overview-and-Sampling-Methods.html" class="timed" target="_blank" data-show="2027-01-13T00:00">[Slides]</a></td>
 <td><span style="color:#C00000">BD</span> (Banana Design - Homework)<br>
 Quiz (Content Quiz)<br>
 <span style="color:#00B0F0">NS</span> (Reading Quiz)</td>
@@ -342,19 +355,19 @@ Quiz (Content Quiz)<br>
 <tr class="odd">
 <td>Jan-15</td>
 <td>F</td>
-<td><a href="./lectures/Software_Overview_Updated.html">Software Overview</a></td>
+<td>Software Overview <a href="./lectures/Software_Overview_Updated.html" class="timed" data-show="2027-01-15T00:00">[Notebook]</a></td>
 <td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
 <td>Jan-18</td>
 <td>M</td>
-<td>Qualitative Descriptives/ Empirical Probabilities <a href="./lectures/Describing_Qualitative_Data.html" target="_blank">[Slides]</a></td>
+<td>Qualitative Descriptives/ Empirical Probabilities <a href="./lectures/Describing_Qualitative_Data.html" class="timed" target="_blank" data-show="2027-01-18T00:00">[Slides]</a></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>Jan-20</td>
 <td>W</td>
-<td>Quantitative Descriptives/ Distribution Shape <a href="./lectures/Exploring_Quantitative_Variables_R_Python.html">[Notebook]</a></td>
+<td>Quantitative Descriptives/ Distribution Shape <a href="./lectures/Exploring_Quantitative_Variables_R_Python.html" class="timed" data-show="2027-01-20T00:00">[Notebook]</a></td>
 <td></td>
 </tr>
 <tr class="even">

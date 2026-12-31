@@ -17,6 +17,24 @@ page-layout: full
 
 ### Tentative Schedule
 
+<!-- Add or Remove "2027-12-31T08:00" in Date() for testing or overriding timed links. -->
+
+```{=html}
+<style>
+.timed { display: none; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const now = new Date("2027-12-31T08:00");
+  document.querySelectorAll(".timed[data-show]").forEach(el => {
+    const show = new Date(el.dataset.show);
+    if (!isNaN(show) && now >= show) el.style.display = "inline";
+  });
+});
+</script>
+```
+
+
 <style>
 /* Table formatting */
 table {
@@ -58,7 +76,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-13
   - W
-  - Overview of Statistics & Sampling Methods [[Slides]](lectures/Overview-and-Sampling-Methods.qmd){target="_blank"}
+  - Overview of Statistics & Sampling Methods [[Slides]](lectures/Overview-and-Sampling-Methods.qmd){target="_blank" .timed data-show="2027-01-13T00:00"}
   - <span style="color:#C00000">BD</span> (Banana Design - Homework)\
     Quiz (Content Quiz)\
     <span style="color:#00B0F0">NS</span> (Reading Quiz)
@@ -70,17 +88,17 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-15
   - F
-  - [Software Overview](lectures/Software_Overview_Updated.qmd)
+  - Software Overview [[Notebook]](lectures/Software_Overview_Updated.qmd){.timed data-show="2027-01-15T00:00"}
   - <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span>
 
 * - Jan-18
   - M
-  - Qualitative Descriptives/ Empirical Probabilities [[Slides]](lectures/Describing_Qualitative_Data.qmd){target="_blank"}
+  - Qualitative Descriptives/ Empirical Probabilities [[Slides]](lectures/Describing_Qualitative_Data.qmd){target="_blank" .timed data-show="2027-01-18T00:00"}
   -
 
 * - Jan-20
   - W
-  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd)
+  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd){.timed data-show="2027-01-20T00:00"}
   -
 
 * - Jan-21
