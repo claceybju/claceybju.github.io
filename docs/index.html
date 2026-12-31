@@ -315,25 +315,11 @@ table td:first-child {
   border-left: 1px solid var(--bs-border-color);
 }
 
-/* Preserve column widths and alignment */
-table th:nth-child(1), table td:nth-child(1) {
-  width: 12%;
-  text-align: center;
-  white-space: nowrap;
-}
-
+/* Alignment */
+table th:nth-child(1), table td:nth-child(1),
 table th:nth-child(2), table td:nth-child(2) {
-  width: 8%;
   text-align: center;
   white-space: nowrap;
-}
-
-table th:nth-child(3), table td:nth-child(3) {
-  width: 42%;
-}
-
-table th:nth-child(4), table td:nth-child(4) {
-  width: 38%;
 }
 
 /* Schedule note */
@@ -344,366 +330,370 @@ table th:nth-child(4), table td:nth-child(4) {
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;">Date</th>
-<th style="text-align: center;">Day</th>
-<th style="text-align: left;">Class Topic</th>
-<th style="text-align: left;">Assignments</th>
+<th>Date</th>
+<th>Day</th>
+<th>Class Topic</th>
+<th>Assignments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">Jan-13</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Overview of Statistics &amp; Sampling Methods <a href="./lectures/Overview-and-Sampling-Methods.html" target="_blank">[Slides]</a></td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span> (Banana Design - Homework)<br>Quiz (Content Quiz)<br><span style="color:#00B0F0">NS</span> (Reading Quiz)</td>
+<td>Jan-13</td>
+<td>W</td>
+<td>Overview of Statistics &amp; Sampling Methods <a href="./lectures/Overview-and-Sampling-Methods.html" target="_blank">[Slides]</a></td>
+<td><span style="color:#C00000">BD</span> (Banana Design - Homework)<br>
+Quiz (Content Quiz)<br>
+<span style="color:#00B0F0">NS</span> (Reading Quiz)</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jan-14</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"><a href="./project/Project_Instructions_Updated.html#the-assignment"><strong>Project Overview</strong></a></td>
+<td>Jan-14</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td><a href="./project/Project_Instructions_Updated.html#the-assignment"><strong>Project Overview</strong></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jan-15</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;"><a href="./lectures/Software_Overview_Updated.html">Software Overview</a></td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
+<td>Jan-15</td>
+<td>F</td>
+<td><a href="./lectures/Software_Overview_Updated.html">Software Overview</a></td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jan-18</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Qualitative Descriptives/ Empirical Probabilities <a href="./lectures/Describing_Qualitative_Data.html" target="_blank">[Slides]</a></td>
-<td style="text-align: left;"></td>
+<td>Jan-18</td>
+<td>M</td>
+<td>Qualitative Descriptives/ Empirical Probabilities <a href="./lectures/Describing_Qualitative_Data.html" target="_blank">[Slides]</a></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jan-20</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Quantitative Descriptives/ Distribution Shape <a href="./lectures/Exploring_Quantitative_Variables_R_Python.html">[Notebook]</a></td>
-<td style="text-align: left;"></td>
+<td>Jan-20</td>
+<td>W</td>
+<td>Quantitative Descriptives/ Distribution Shape <a href="./lectures/Exploring_Quantitative_Variables_R_Python.html">[Notebook]</a></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jan-21</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Jan-21</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jan-22</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
+<td>Jan-22</td>
+<td>F</td>
+<td>Software Application</td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jan-25</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Measures of Position</td>
-<td style="text-align: left;"></td>
+<td>Jan-25</td>
+<td>M</td>
+<td>Measures of Position</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jan-27</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Review</td>
-<td style="text-align: left;"></td>
+<td>Jan-27</td>
+<td>W</td>
+<td>Review</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jan-28</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"><a href="./project/Project_Instructions_Updated.html#part-1-research-topic-variables-software-and-deliverables"><strong>EXP - Part 1 Due</strong></a></td>
+<td>Jan-28</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td><a href="./project/Project_Instructions_Updated.html#part-1-research-topic-variables-software-and-deliverables"><strong>EXP - Part 1 Due</strong></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jan-29</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;"><strong>Test 1</strong></td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
+<td>Jan-29</td>
+<td>F</td>
+<td><strong>Test 1</strong></td>
+<td><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-01</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Normality</td>
-<td style="text-align: left;"></td>
+<td>Feb-01</td>
+<td>M</td>
+<td>Normality</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-03</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Probability &amp; CLT</td>
-<td style="text-align: left;"></td>
+<td>Feb-03</td>
+<td>W</td>
+<td>Probability &amp; CLT</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-04</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Feb-04</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-05</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;"><span style="color:#00B0F0">NS</span></td>
+<td>Feb-05</td>
+<td>F</td>
+<td>Software Application</td>
+<td><span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-08</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">CI - Proportions</td>
-<td style="text-align: left;"></td>
+<td>Feb-08</td>
+<td>M</td>
+<td>CI - Proportions</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-10</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">CI - Means</td>
-<td style="text-align: left;"></td>
+<td>Feb-10</td>
+<td>W</td>
+<td>CI - Means</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-11</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Feb-11</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-12</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
+<td>Feb-12</td>
+<td>F</td>
+<td>Software Application</td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-15</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">CI - 2 Populations</td>
-<td style="text-align: left;"></td>
+<td>Feb-15</td>
+<td>M</td>
+<td>CI - 2 Populations</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-17-19</td>
-<td style="text-align: center;">W-F</td>
-<td style="text-align: left;">Bible Conference</td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
+<td>Feb-17-19</td>
+<td>W-F</td>
+<td>Bible Conference</td>
+<td><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-22</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Review</td>
-<td style="text-align: left;"></td>
+<td>Feb-22</td>
+<td>M</td>
+<td>Review</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-24</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;"><strong>Test 2</strong></td>
-<td style="text-align: left;"></td>
+<td>Feb-24</td>
+<td>W</td>
+<td><strong>Test 2</strong></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb-25</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Feb-25</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Feb-26</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;"><span style="color:#00B0F0">NS</span></td>
+<td>Feb-26</td>
+<td>F</td>
+<td>Software Application</td>
+<td><span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-01</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">HT - Proportions (1 pop)</td>
-<td style="text-align: left;"></td>
+<td>Mar-01</td>
+<td>M</td>
+<td>HT - Proportions (1 pop)</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-03</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">HT - Means (1 pop)</td>
-<td style="text-align: left;"></td>
+<td>Mar-03</td>
+<td>W</td>
+<td>HT - Means (1 pop)</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-04</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"><strong>EXP - Part 2: Meeting Due</strong></td>
+<td>Mar-04</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td><strong>EXP - Part 2: Meeting Due</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-05</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
+<td>Mar-05</td>
+<td>F</td>
+<td>Software Application</td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-08</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">HT - Proportions (2 pop)</td>
-<td style="text-align: left;"></td>
+<td>Mar-08</td>
+<td>M</td>
+<td>HT - Proportions (2 pop)</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-10</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">HT - Variance (2 pop)</td>
-<td style="text-align: left;"></td>
+<td>Mar-10</td>
+<td>W</td>
+<td>HT - Variance (2 pop)</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-11</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Mar-11</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-12</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Software Application</td>
-<td style="text-align: left;">Quiz, <span style="color:#00B0F0">NS</span></td>
+<td>Mar-12</td>
+<td>F</td>
+<td>Software Application</td>
+<td>Quiz, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-15</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">HT - Means (2 pop)</td>
-<td style="text-align: left;"></td>
+<td>Mar-15</td>
+<td>M</td>
+<td>HT - Means (2 pop)</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-17</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Review</td>
-<td style="text-align: left;"></td>
+<td>Mar-17</td>
+<td>W</td>
+<td>Review</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-18</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Mar-18</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-19</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;"><strong>Test 3</strong></td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
+<td>Mar-19</td>
+<td>F</td>
+<td><strong>Test 3</strong></td>
+<td><span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar.&nbsp;22-26</td>
-<td style="text-align: center;">&nbsp;</td>
-<td style="text-align: left;"><strong>Spring Break</strong></td>
-<td style="text-align: left;"></td>
+<td>Mar.&nbsp;22-26</td>
+<td></td>
+<td><strong>Spring Break</strong></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar-29</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">HT - ANOVA</td>
-<td style="text-align: left;"></td>
+<td>Mar-29</td>
+<td>M</td>
+<td>HT - ANOVA</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Mar-31</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">HT - ANOVA</td>
-<td style="text-align: left;"></td>
+<td>Mar-31</td>
+<td>W</td>
+<td>HT - ANOVA</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-01</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Apr-01</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-02</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">HT - Independence</td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span></td>
+<td>Apr-02</td>
+<td>F</td>
+<td>HT - Independence</td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-05</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Review / Software Application</td>
-<td style="text-align: left;"><span style="color:#C00000">BD (Short)</span>, Quiz</td>
+<td>Apr-05</td>
+<td>M</td>
+<td>Review / Software Application</td>
+<td><span style="color:#C00000">BD (Short)</span>, Quiz</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-07</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;"><strong>Test 4 (Software Only)</strong></td>
-<td style="text-align: left;"></td>
+<td>Apr-07</td>
+<td>W</td>
+<td><strong>Test 4 (Software Only)</strong></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-08</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Apr-08</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-09</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Correlation / Regression</td>
-<td style="text-align: left;"><span style="color:#00B0F0">NS*</span><br><strong>EXP - Part 3: Meeting Due</strong></td>
+<td>Apr-09</td>
+<td>F</td>
+<td>Correlation / Regression</td>
+<td><span style="color:#00B0F0">NS*</span><br>
+<strong>EXP - Part 3: Meeting Due</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-12</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Regression</td>
-<td style="text-align: left;"></td>
+<td>Apr-12</td>
+<td>M</td>
+<td>Regression</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-14</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">University Service Day</td>
-<td style="text-align: left;"></td>
+<td>Apr-14</td>
+<td>W</td>
+<td>University Service Day</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-15</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Apr-15</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-16</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Special Topics in Regression</td>
-<td style="text-align: left;">Quiz, <span style="color:#00B0F0">NS*</span></td>
+<td>Apr-16</td>
+<td>F</td>
+<td>Special Topics in Regression</td>
+<td>Quiz, <span style="color:#00B0F0">NS*</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-19</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Software Application / Review</td>
-<td style="text-align: left;"></td>
+<td>Apr-19</td>
+<td>M</td>
+<td>Software Application / Review</td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-21</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;"><strong>Test 5</strong></td>
-<td style="text-align: left;"></td>
+<td>Apr-21</td>
+<td>W</td>
+<td><strong>Test 5</strong></td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-22</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span></td>
+<td>Apr-22</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td><span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS*</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-23</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Visual Communication</td>
-<td style="text-align: left;"></td>
+<td>Apr-23</td>
+<td>F</td>
+<td>Visual Communication</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-26</td>
-<td style="text-align: center;">M</td>
-<td style="text-align: left;">Ethics in Data Analysis</td>
-<td style="text-align: left;"><strong>EXP - Final Deliverables Due</strong></td>
+<td>Apr-26</td>
+<td>M</td>
+<td>Ethics in Data Analysis</td>
+<td><strong>EXP - Final Deliverables Due</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-28</td>
-<td style="text-align: center;">W</td>
-<td style="text-align: left;">Review</td>
-<td style="text-align: left;"></td>
+<td>Apr-28</td>
+<td>W</td>
+<td>Review</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Apr-29</td>
-<td style="text-align: center;">Th</td>
-<td style="text-align: left;"><em>EXP Space</em></td>
-<td style="text-align: left;"></td>
+<td>Apr-29</td>
+<td>Th</td>
+<td><em>EXP Space</em></td>
+<td></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Apr-30</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: left;">Review</td>
-<td style="text-align: left;"><span style="color:#00B0F0">NS*</span><br><strong>EXP - Reflection Due</strong></td>
+<td>Apr-30</td>
+<td>F</td>
+<td>Review</td>
+<td><span style="color:#00B0F0">NS*</span><br>
+<strong>EXP - Reflection Due</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">May-04</td>
-<td style="text-align: center;">T</td>
-<td style="text-align: left;"><strong>Final Exam</strong></td>
-<td style="text-align: left;"><strong>9:30–10:40 a.m.</strong></td>
+<td>May-04</td>
+<td>T</td>
+<td><strong>Final Exam</strong></td>
+<td><strong>9:30–10:40 a.m.</strong></td>
 </tr>
 </tbody>
 </table>
