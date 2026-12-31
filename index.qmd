@@ -10,7 +10,7 @@ page-layout: full
 
 ### Course Links
 
-[Ma 340 Syllabus](files/Ma-242-Syllabus.pdf){target="_blank"}  
+[Ma 340 Syllabus](files/Ma 340 - Syllabus.pdf){target="_blank"}  
 [Office Meeting Scheduler](https://calendly.com/clacey-bju/scheduler){target="_blank"}  
 [Triola Readings and Exercises](files/Triola%20Readings%20and%20Exercises.pdf){target="_blank"}
 
