@@ -1,16 +1,21 @@
 ---
-title: "Categorical Software Application"
-subtitle: "Ma 340 Applied Statistics"
-author: "Charles Lacey"
 format: 
   revealjs:
     scrollable: true    # every slide scrolls
-    smaller: true       # smaller text so tables fit
-    slide-number: true
+    smaller: false       # smaller text so tables fit
     html-table-processing: none
     embed-resources: true
     code-fold: true
-
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1920 
+    height: 1080
+    margin: 0.08
+    theme: simple
+    logo: ../images/AS Color Logo.png
+    css: ../styles.css
+    auto-stretch: true
 
 execute:
   echo: true # show code by default
@@ -18,6 +23,13 @@ execute:
   message: false
   cache: false
 ---
+
+<br>
+<br>
+
+![](../images/AS_EXP_Ma340_Logo_Cropped.png){width="60%" .nostretch}
+
+### *Categorical Software Application*
 
 ```{r}
 #| include: false
@@ -67,9 +79,7 @@ df["Conditions"].value_counts()
 tableData = df["Conditions"].value_counts()
 
 # Wrap the table in a raw HTML block so it displays correctly in the page
-print("```{=html}")
 print(tableData.to_frame().to_html(border = 0))
-print("```")
 ```
 
 ### SPSS
@@ -116,7 +126,6 @@ tabulate documentation: <https://pypi.org/project/tabulate/>
 > **Tool:** `tabulate()` with `tablefmt="pipe"` prints a Markdown table; `#| output: asis` lets Quarto display it as a table.
 
 ```{python}
-#| output: asis
 from tabulate import tabulate
 
 print(tabulate(
