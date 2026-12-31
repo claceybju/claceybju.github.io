@@ -1,0 +1,260 @@
+---
+title: "Exploring Quantitative Variables"
+subtitle: "Ma 340 Applied Statistics — Student Notebook (Python)"
+author: "Student Name"
+format: 
+  html:
+    html-table-processing: none
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+jupyter: python3
+
+execute:
+  echo: true # show code by default
+  warning: false # keep HTML tidy
+  message: false
+  cache: false
+---
+
+#### Data Import
+
+```{python}
+# Data Import
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Update the file path to where you saved the data file
+df = pd.read_csv("Greenville_SC_Weather.csv")
+df.head()
+```
+
+
+## Describing Quantitative Data
+
+
+- Shape (modality, symmetry)\
+- Center (mean, median, mode, mid-range)\
+- Variability (standard deviation, IQR, min, max)\
+- Position (z-scores, percentiles, quartiles)\
+- Empirical Rule
+
+
+## Shape
+
+
+Build a histogram of the High Temperature with 25 bars. 
+
+`matplotlib` is the core Python library used for creating data visualizations (such as line graphs, bar charts, and scatter plots).
+
+```{python}
+
+```
+
+
+### Modality
+
+
+Modality refers to the number of peaks ("modes") in a distribution of data. 
+
+> Does modality depend on the number of bars in the histogram?
+
+
+This is an example of a bi-modal with warm and colder temperatures forming 2 peaks. 
+
+```{python}
+plt.hist(df["AvgTemp_F"])
+plt.show()
+```
+
+
+### Symmetry vs Skewness&#32;&#160;
+
+ Symmetry 
+
+ - A distribution is symmetric when its left and right sides are mirror images. 
+ - The mean, median, and mode are all located at the center (we'll calculate each later). 
+ 
+ Example:
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.hist(np.random.normal(size = 1000), bins = "sturges", edgecolor = "black")
+plt.show()
+```
+ 
+ 
+#### Skewness&#32;&#160;
+
+ - Not Symmetric. 
+ - Skewness is a measures the asymmetry. 
+ 
+Skewed Right Example: 
+
+```{python}
+plt.hist(df["Precipitation_in"], bins = 25, edgecolor = "black")
+plt.show()
+```
+
+Skewness is an idea and a numerical measure that describes the asymmetry. 
+
+- Skewness = 0 means perfectly symmetrical. 
+- Positive is skewed right and negative is skewed left. 
+
+```{python}
+
+```
+
+
+## Center&#32;
+### Mean
+The sample mean is denoted with a **$\bar{x}$**
+
+```{python}
+print(df["HighTemp_F"].mean())
+print(df["Precipitation_in"].mean())
+```
+
+
+### Median
+
+```{python}
+df["HighTemp_F"].median()
+```
+
+
+### Mode&#32;&#160;
+Finding the "Mode" of a continuous variable is generally meaningless. Examining the Modality of the distribution through a histogram gives an approximation of the center. 
+
+```{python}
+# Returns the most frequent value(s)
+df["HighTemp_F"].mode()
+```
+
+
+## Variability&#32;&#160;
+
+Also known as **Measures of Spread**.
+
+### Standard Deviation
+
+Average or typical distance from the mean. The sample standard deviation is denoted with an $s$. 
+
+```{python}
+# pandas uses the sample standard deviation (n - 1) by default
+df["HighTemp_F"].std()
+```
+
+
+### Interquartile Range (IQR)&#32;&#160;
+Middle 50% of the data. 
+$$ IQR = Q_3-Q_1 $$
+
+```{python}
+df["HighTemp_F"].quantile(0.75) - df["HighTemp_F"].quantile(0.25)
+```
+
+
+### Range&#32;**or**&#32;Min and Max
+
+```{python}
+print(df["HighTemp_F"].min())
+print(df["HighTemp_F"].max())
+print((df["HighTemp_F"].min(), df["HighTemp_F"].max()))
+```
+ 
+Range = Max - Min = `{python} df["HighTemp_F"].max() - df["HighTemp_F"].min()`
+
+
+## Position
+
+Where does a specific value falls relative to the rest of the data? 
+
+### Z-score
+
+How many standard deviations a value is from the mean? 
+
+$$ z = \frac{Deviation\ from\ the\ mean}{Standard\ deviation} = \frac{x - \bar{x}}{s}$$
+
+- Positive z-score → above mean 
+
+- Negative z-score → below mean 
+
+
+Find the Z-score for the High temperature on 1/1/25:
+
+```{python}
+
+```
+
+
+Find the z-scores for the column of High Temperatures:
+
+```{python}
+(df["HighTemp_F"] - df["HighTemp_F"].mean()) / df["HighTemp_F"].std()
+```
+
+There's a built in function for "scaling a variable":
+
+```{python}
+from scipy.stats import zscore
+scaled_HighTemp = zscore(df["HighTemp_F"], ddof = 1)
+scaled_HighTemp[0:5]
+```
+
+
+### Percentile & Quartiles
+
+- The percentile is the datapoint below which ##% of obervations fall. 
+- The **Quartiles** are the 25th, 50th and 75th percentiles. 
+
+```{python}
+df["HighTemp_F"].quantile([.1, .25, .5, .75, .9])
+```
+
+
+## Empirical Rule (68‑95‑99.7 Rule)
+
+For bell‑shaped, uni-modal, symmetric distributions:
+
+
+- 68% of data fall within 1 standard deviation of the mean 
+- 95% fall within 2 standard deviations 
+- 99.7% fall within 3 standard deviations 
+
+
+# Grouping&#32;&#160;
+Comparing Means for different groups. 
+
+```{python}
+# pandas groupby
+Compare_Means_Base = df.groupby("Conditions", as_index = False)["HighTemp_F"].mean()
+Compare_Means_Base
+```
+
+Bigger Table Example
+
+```{python}
+# pandas groupby with named summaries 
+Compare_Means_Tidy = (
+    df.groupby("Conditions", as_index = False)
+      .agg(mean_High_Temp = ("HighTemp_F", "mean"),
+           Std_Dev = ("HighTemp_F", "std"))
+)
+Compare_Means_Tidy
+```
+
+Visualizing mean High Temperatures across Conditions.
+
+> Note: Appropriate labels need to be added. 
+
+```{python}
+#| output: asis
+# Plotly Graph
+import plotly.express as px
+fig = px.bar(x = Compare_Means_Base["Conditions"], y = Compare_Means_Base["HighTemp_F"])
+
+fig.show()
+```

@@ -25,6 +25,16 @@ reticulate::use_python(
   required = TRUE
 )
 ```
+
+### Download the Dataset
+
+Dataset: <a href="../files/Greenville_SC_Weather.csv" download="Greenville_SC_Weather.csv" > Greenville, SC Weather</a>  
+
+### Download Notebook  
+
+Student Notebooks: <a href="../files/Quant_Vars_Python_Student.qmd" download="Quant_Vars_Python_Student.qmd" > Python</a>,   <a href="../files/Quant_Vars_R_Student.qmd" download="Quant_Vars_R_Student.qmd" > R</a>
+
+
 #### Data Import
 
 ::: {.panel-tabset group="language"}
