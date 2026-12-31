@@ -93,12 +93,12 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-18
   - M
-  - Qualitative Descriptives/ Empirical Probabilities [[Slides]](lectures/Describing_Qualitative_Data.qmd){target="_blank" .timed data-show="2027-01-18T00:00"}
-  -
+  - MLK Jr. Day
+  - No Class
 
 * - Jan-20
   - W
-  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd){.timed data-show="2027-01-20T00:00"}
+  - Qualitative Descriptives/ Empirical Probabilities [[Slides]](lectures/Describing_Qualitative_Data.qmd){target="_blank" .timed data-show="2027-01-20T00:00"}
   -
 
 * - Jan-21
@@ -113,7 +113,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-25
   - M
-  - Measures of Position
+  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd){.timed data-show="2027-01-25T00:00"}
   -
 
 * - Jan-27
@@ -168,7 +168,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Feb-12
   - F
-  - Software Application
+  - Software Application - No Classes
   - <span style="color:#C00000">BD</span>, Quiz, <span style="color:#00B0F0">NS</span>
 
 * - Feb-15
@@ -241,30 +241,30 @@ table th:nth-child(2), table td:nth-child(2) {
   - Software Application
   - Quiz, <span style="color:#00B0F0">NS</span>
 
-* - Mar-15
+* - Mar. 15-19
+  -
+  - **Spring Break**
+  -
+
+* - Mar-22
   - M
   - HT - Means (2 pop)
   -
 
-* - Mar-17
+* - Mar-24
   - W
   - Review
   -
 
-* - Mar-18
+* - Mar-25
   - Th
   - *EXP Space*
   -
 
-* - Mar-19
+* - Mar-26
   - F
   - **Test 3**
   - <span style="color:#C00000">BD</span>, <span style="color:#00B0F0">NS</span>
-
-* - Mar. 22-26
-  -
-  - **Spring Break**
-  -
 
 * - Mar-29
   - M
@@ -298,7 +298,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Apr-08
   - Th
-  - *EXP Space*
+  - Campus Connect Day - *No Lab*
   -
 
 * - Apr-09
