@@ -316,8 +316,13 @@ Download the [Research Topic, Variables, Software, and Deliverables Template](ht
 
 ### Project Selection
 
--   Select a data set
-    -   [IT Network](../project/IT/network_download.qmd) / [Education](../project/Ed/gradebook_download.qmd) / [Hospital](../project/Hospital/hospital_download.qmd)
+- Select a data set
+  - ::: {.content-visible when-format="html"}
+    [IT Network](../project/IT/network_download.qmd) / [Education](../project/Ed/gradebook_download.qmd) / [Hospital](../project/Hospital/hospital_download.qmd)
+    :::
+    ::: {.content-visible when-format="pdf"}
+    [IT Network](../project/IT/network_download.html) / [Education](../project/Ed/gradebook_download.html) / [Hospital](../project/Hospital/hospital_download.html)
+    :::
 -   Define/select a general research topic
     -   Propose two General Research Questions that the data available may be able to address.
 -   Determine Variables
