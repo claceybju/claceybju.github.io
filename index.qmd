@@ -1,5 +1,4 @@
 ---
-title: "*Ma 340 - Applied Statistics*"
 format:
   html:
     toc: false
@@ -7,7 +6,9 @@ format:
 page-layout: full
 ---
 
-### Course Files
+## *Ma 340 - Applied Statistics*
+
+### Course Links
 
 [Ma 340 Syllabus](files/Ma-242-Syllabus.pdf){target="_blank"}  
 [Office Meeting Scheduler](https://calendly.com/clacey-bju/scheduler){target="_blank"}  
