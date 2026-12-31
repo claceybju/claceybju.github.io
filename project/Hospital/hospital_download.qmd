@@ -1,0 +1,64 @@
+---
+title: "Ma 340 – Hospital Project"
+format:
+  html:
+    toc: false
+    page-layout: article
+---
+
+## Research Topics
+
+>***1. Among adult inpatient discharges, how does emergency department involvement relate to length of stay, estimated cost, and discharge home?***   
+> ***2. Among discharges aged 50 or older, how does severity of illness relate to length of stay, estimated cost, and discharge to home or a post-acute facility?***  
+> Note: other variables are necessary to appropriately understand the patients and pattern within the data.
+
+## Data Definitions
+
+**Place**
+
+- `hospital_service_area` – Health service area of the hospital. Blank on some records with enhanced de-identification.
+
+**Patient**
+
+- `age_group` – Age at discharge: `18 to 29`, `30 to 49`, `50 to 69`, or `70 or Older`.
+- `gender` – Patient gender: `F`, `M`, or `U`.
+
+**Stay**
+
+- `length_of_stay` – Number of patient days. Stays of 120 days or more are coded `120 +`.
+- `type_of_admission` – How the patient was admitted: Emergency, Urgent, Elective, Trauma, or Not Available.
+- `emergency_department_indicator` – `Y` if the discharge involved the emergency department, otherwise `N`.
+- `apr_medical_surgical` – Medical, Surgical, or Not Applicable.
+
+**Clinical**
+
+- `ccsr_diagnosis_description` – Primary diagnosis category.
+- `apr_severity_of_illness` – APR severity of illness: Minor, Moderate, Major, or Extreme.
+- `apr_risk_of_mortality` – APR risk of mortality: Minor, Moderate, Major, or Extreme.
+
+**Payer and Outcome**
+
+- `payment_typology_1` – Primary expected payer.
+- `patient_disposition` – Destination or status at discharge.
+- `total_charges` – Total charges for the discharge.
+- `total_costs` – Estimated total cost for the discharge.
+
+Home discharge can be defined as `Home or Self Care` or `Home w/ Home Health Services`. Post-acute facility discharge can be defined as skilled nursing, inpatient rehabilitation, long-term care hospital, custodial care, or Medicaid nursing facility.
+
+## Download Your Dataset
+
+Each file is a representative sample of adult inpatient discharges from New York hospitals in 2022. The row is a discharge, not a unique patient. Choose one question, then narrow the sample further if your sub-questions need a smaller patient group.
+
+```{r}
+#| echo: false
+#| results: asis
+files <- sort(list.files("student_samples", pattern = "_hospital_discharges\\.csv$"))
+if (length(files) == 0) {
+  cat("No student datasets were found. Run `create_student_samples.R` first.\n")
+} else {
+  for (f in files) {
+    last_name <- sub("_hospital_discharges\\.csv$", "", f)
+    cat(sprintf("- [%s](student_samples/%s)\n", last_name, f))
+  }
+}
+```

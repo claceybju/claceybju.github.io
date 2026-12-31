@@ -56,5 +56,8 @@
   },
   "project/IT/network_download.qmd": {
     "network_download.html": "8e4a533d"
+  },
+  "project/Hospital/hospital_download.qmd": {
+    "hospital_download.html": "071ec2ee"
   }
 }
