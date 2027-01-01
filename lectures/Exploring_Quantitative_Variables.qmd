@@ -35,7 +35,7 @@ Dataset: <a href="../files/Greenville_SC_Weather.csv" download="Greenville_SC_We
 
 ### Download Notebook&#32;&#160;
 
-Student Notebooks: <a href="../files/Quant_Vars_Python_Student.qmd" download="Quant_Vars_Python_Student.qmd" > Python</a>, <a href="../files/Quant_Vars_R_Student.qmd" download="Quant_Vars_R_Student.qmd" > R</a>, <a href="../files/Quant_Vars_SPSS_Student.qmd" download="Quant_Vars_SPSS_Student.docx" > SPSS</a>
+Student Notebooks: <a href="../files/Quant_Vars_Python_Student.qmd" download="Quant_Vars_Python_Student.qmd" > Python</a>, <a href="../files/Quant_Vars_R_Student.qmd" download="Quant_Vars_R_Student.qmd" > R</a>, <a href="../files/Quant_Vars_SPSS_Student.docx" download="Quant_Vars_SPSS_Student.docx" > SPSS</a>
 
 
 #### Data Import
