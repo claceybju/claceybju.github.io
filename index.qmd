@@ -113,7 +113,7 @@ table th:nth-child(2), table td:nth-child(2) {
 
 * - Jan-25
   - M
-  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables_R_Python.qmd){.timed data-show="2027-01-25T00:00"}
+  - Quantitative Descriptives/ Distribution Shape [[Notebook]](lectures/Exploring_Quantitative_Variables.qmd){.timed data-show="2027-01-25T00:00"}
   -
 
 * - Jan-27

@@ -9,7 +9,6 @@ format:
     toc-depth: 3
     embed-resources: true
 
-
 execute:
   echo: true # show code by default
   warning: false # keep HTML tidy
