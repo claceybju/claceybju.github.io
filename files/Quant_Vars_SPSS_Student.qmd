@@ -1,0 +1,354 @@
+---
+title: "Exploring Quantitative Variables"
+subtitle: "Ma 340 Applied Statistics — Student Notebook (SPSS)"
+author: "Student Name"
+format: docx
+---
+
+
+> Complete each task in SPSS using the menus (dialogs). Paste your output (tables or charts) under **Your output**. Where no steps are given, list the menu steps you used under **Your dialog steps**.
+
+
+#### Data Import
+
+1. **File > Import Data > CSV Data...**
+2. Find where you saved `Greenville_SC_Weather.csv` > **Open**.
+3. Check **First line contains variable names** > **OK**.
+4. Look at the first few rows in **Data View**. Check variable types in **Variable View**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+## Describing Quantitative Data
+
+
+- Shape (modality, symmetry)
+- Center (mean, median, mode, mid-range)
+- Variability (standard deviation, IQR, min, max)
+- Position (z-scores, percentiles, quartiles)
+- Empirical Rule
+
+
+## Shape
+
+
+Build a histogram of the High Temperature with 25 bars. 
+
+**Your dialog steps:**
+
+&nbsp;
+
+&nbsp;
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Modality
+
+
+Modality refers to the number of peaks ("modes") in a distribution of data. 
+
+> Does modality depend on the number of bars in the histogram?
+
+
+This is an example of a bi-modal with warm and colder temperatures forming 2 peaks. 
+
+1. **Graphs > Legacy Dialogs > Histogram...**
+2. Move `AvgTemp_F` to **Variable** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Symmetry vs Skewness
+
+Symmetry 
+
+- A distribution is symmetric when its left and right sides are mirror images. 
+- The mean, median, and mode are all located at the center (we'll calculate each later). 
+ 
+Example:
+
+1. **Transform > Compute Variable...**
+2. **Target Variable:** `normal_demo`
+3. **Numeric Expression:** `RV.NORMAL(0, 1)` > **OK**.  
+   (One random value is created for each row in the dataset.)
+4. **Graphs > Legacy Dialogs > Histogram...** > move `normal_demo` to **Variable** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+ 
+ 
+#### Skewness
+
+- Not Symmetric. 
+- Skewness is a measures the asymmetry. 
+ 
+Skewed Right Example: 
+
+1. **Graphs > Legacy Dialogs > Histogram...**
+2. Move `Precipitation_in` to **Variable** > **OK**.
+3. Optional: set 25 bars in the **Chart Editor** (double-click chart > double-click bars > **Binning** > **Custom** > 25 > **Apply**).
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+Skewness is an idea and a numerical measure that describes the asymmetry. 
+
+- Skewness = 0 means perfectly symmetrical. 
+- Positive is skewed right and negative is skewed left. 
+
+**Your dialog steps:**
+
+&nbsp;
+
+&nbsp;
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+## Center
+### Mean
+The sample mean is denoted with a $\bar{x}$.
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` and `Precipitation_in` to **Variable(s)**.
+3. Uncheck **Display frequency tables**.
+4. **Statistics...** > check **Mean** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Median
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` to **Variable(s)**. Uncheck **Display frequency tables**.
+3. **Statistics...** > check **Median** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Mode
+Finding the "Mode" of a continuous variable is generally meaningless. Examining the Modality of the distribution through a histogram gives an approximation of the center. 
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` to **Variable(s)**. Uncheck **Display frequency tables**.
+3. **Statistics...** > check **Mode** > **Continue** > **OK**.
+
+> If there is more than one mode, SPSS shows the smallest and adds a footnote.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+## Variability
+
+Also known as **Measures of Spread**.
+
+### Standard Deviation
+
+Average or typical distance from the mean. The sample standard deviation is denoted with an $s$. 
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` to **Variable(s)**. Uncheck **Display frequency tables**.
+3. **Statistics...** > check **Std. deviation** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Interquartile Range (IQR)
+Middle 50% of the data. 
+
+$$ IQR = Q_3-Q_1 $$
+
+1. **Analyze > Descriptive Statistics > Explore...**
+2. Move `HighTemp_F` to **Dependent List**.
+3. **Display:** Statistics > **OK**.
+4. Find **Interquartile Range** in the **Descriptives** table.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Range or Min and Max
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` to **Variable(s)**. Uncheck **Display frequency tables**.
+3. **Statistics...** > check **Minimum**, **Maximum**, and **Range** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+Range = Max - Min = ________
+
+
+## Position
+
+Where does a specific value falls relative to the rest of the data? 
+
+### Z-score
+
+How many standard deviations a value is from the mean? 
+
+$$ z = \frac{Deviation\ from\ the\ mean}{Standard\ deviation} = \frac{x - \bar{x}}{s}$$
+
+- Positive z-score → above mean 
+
+- Negative z-score → below mean 
+
+
+Find the Z-score for the High temperature on 1/1/25:
+
+**Your dialog steps and calculation:**
+
+&nbsp;
+
+&nbsp;
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+Find the z-scores for the column of High Temperatures:
+
+1. **Analyze > Descriptive Statistics > Descriptives...** > move `HighTemp_F` to **Variable(s)** > **OK**. Record the **Mean** and **Std. Deviation**.
+2. **Transform > Compute Variable...**
+3. **Target Variable:** `z_HighTemp`
+4. **Numeric Expression:** `(HighTemp_F - mean) / sd`, typing in your Mean and Std. Deviation values > **OK**.
+5. The new column appears in **Data View**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+There's a built in function for "scaling a variable":
+
+1. **Analyze > Descriptive Statistics > Descriptives...**
+2. Move `HighTemp_F` to **Variable(s)**.
+3. Check **Save standardized values as variables** > **OK**.
+4. A new column, `ZHighTemp_F`, appears in **Data View**. Look at the first 5 rows.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+### Percentile & Quartiles
+
+- The percentile is the datapoint below which ##% of obervations fall. 
+- The **Quartiles** are the 25th, 50th and 75th percentiles. 
+
+1. **Analyze > Descriptive Statistics > Frequencies...**
+2. Move `HighTemp_F` to **Variable(s)**. Uncheck **Display frequency tables**.
+3. **Statistics...** > check **Percentile(s)**. Type each value and click **Add**: 10, 25, 50, 75, 90.
+4. **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+## Empirical Rule (68‑95‑99.7 Rule)
+
+For bell‑shaped, uni-modal, symmetric distributions:
+
+
+- 68% of data fall within 1 standard deviation of the mean 
+- 95% fall within 2 standard deviations 
+- 99.7% fall within 3 standard deviations 
+
+
+# Grouping
+Comparing Means for different groups. 
+
+1. **Analyze > Compare Means and Proportions > Means...**  
+   (Older versions: **Analyze > Compare Means > Means...**)
+2. **Dependent List:** `HighTemp_F`. **Independent List:** `Conditions`.
+3. **Options...** > **Cell Statistics:** keep only **Mean** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+Bigger Table Example
+
+1. **Analyze > Compare Means and Proportions > Means...**
+2. **Dependent List:** `HighTemp_F`. **Independent List:** `Conditions`.
+3. **Options...** > **Cell Statistics:** **Mean** and **Standard Deviation** > **Continue** > **OK**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
+
+
+Visualizing mean High Temperatures across Conditions.
+
+> Note: Appropriate labels need to be added. 
+
+1. **Graphs > Legacy Dialogs > Bar...**
+2. Choose **Simple** and **Summaries for groups of cases** > **Define**.
+3. **Bars Represent:** **Other statistic (e.g., mean)** > move `HighTemp_F` to **Variable** (it shows **MEAN(HighTemp_F)**).
+4. **Category Axis:** `Conditions` > **OK**.
+5. To add labels, double-click the chart and edit the title and axis titles in the **Chart Editor**.
+
+**Your output:**
+
+&nbsp;
+
+&nbsp;
